@@ -1,0 +1,30 @@
+{
+  "qCodes": [
+    { "code": "CQ", "meaning": "Algemene oproep aan alle stations" },
+    { "code": "QTH", "meaning": "Locatie / woonplaats (QTH? = Waar zit je?)" },
+    { "code": "QSL", "meaning": "Ontvangst bevestigd / begrepen" },
+    { "code": "QRS", "meaning": "Zend alstublieft langzamer" },
+    { "code": "QRM", "meaning": "Storing door andere zendstations" },
+    { "code": "QRN", "meaning": "Atmosferische ruis / onweer op de band" },
+    { "code": "QSB", "meaning": "Signaalsterkte varieert (fading)" },
+    { "code": "QRP", "meaning": "Zenden met laag vermogen (≤ 5 W)" },
+    { "code": "RST 599", "meaning": "Signaalrapport: perfect leesbaar, sterk en zuiver" },
+    { "code": "73", "meaning": "Vriendelijke groeten (klassieke CW-afsluiting)" }
+  ],
+  "prosigns": [
+    { "code": "<SOS>", "morse": "...---...", "meaning": "Internationaal noodsignaal (zonder letterpauzes)" },
+    { "code": "<AR>", "morse": ".-.-.", "meaning": "Einde van bericht" },
+    { "code": "<SK>", "morse": "...-.-", "meaning": "Einde van verbinding (Silent Key)" },
+    { "code": "<KN>", "morse": "-.--.", "meaning": "Over — alleen het genoemde station mag antwoorden" },
+    { "code": "<BT>", "morse": "-...-", "meaning": "Pauze / nieuwe alinea (=)" }
+  ],
+  "beacons": [
+    { "id": "SPL", "name": "Schiphol VOR/DME (Amsterdam)", "freq": "108.40 MHz · 1020 Hz" },
+    { "id": "RTM", "name": "Rotterdam VOR/DME", "freq": "110.40 MHz · 1020 Hz" },
+    { "id": "PAM", "name": "Pampus VOR/DME", "freq": "117.80 MHz · 1020 Hz" },
+    { "id": "AMS", "name": "Amsterdam / Schiphol TMA", "freq": "113.95 MHz · 1020 Hz" },
+    { "id": "EEL", "name": "Eelde VOR/DME (Groningen)", "freq": "112.40 MHz · 1020 Hz" },
+    { "id": "SPY", "name": "Spijkerboor VOR/DME", "freq": "113.30 MHz · 1020 Hz" },
+    { "id": "TEST", "name": "Baken in onderhoud — NIET gebruiken!", "freq": "1020 Hz onderhoudssignaal" }
+  ]
+}

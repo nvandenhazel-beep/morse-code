@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""
+Valideert data/morse/worlds.json, data/morse/levels.json en data/morse/dictionary.json
+op schema, sequentiële opvolging, geldige ITU-R M.1677-1 tekens en Koch-vrijgavevolgorde.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+ITU_MORSE = {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.",
+    "G": "--.", "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..",
+    "M": "--", "N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.",
+    "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-",
+    "Y": "-.--", "Z": "--..",
+    "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....",
+    "6": "-....", "7": "--...", "8": "---..", "9": "----.", "0": "-----",
+    ".": ".-.-.-", ",": "--..--", "?": "..--..", "/": "-..-.", "@": ".--.-.",
+    "-": "-....-", "=": "-...-", ":": "---...", "+": ".-.-.",
+    "<SOS>": "...---...", "<AR>": ".-.-.", "<SK>": "...-.-", "<KN>": "-.--.", "<BT>": "-...-",
+}
+
+
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"<[A-Z]+>|[^\s]", text.upper())
+
+
+def main() -> int:
+    worlds = json.loads((ROOT / "data/morse/worlds.json").read_text(encoding="utf-8"))
+    levels = json.loads((ROOT / "data/morse/levels.json").read_text(encoding="utf-8"))
+    dictionary = json.loads((ROOT / "data/morse/dictionary.json").read_text(encoding="utf-8"))
+
+    errors: list[str] = []
+
+    if len(worlds) != 5:
+        errors.append(f"Verwacht 5 werelden, gevonden: {len(worlds)}")
+    if len(levels) != 30:
+        errors.append(f"Verwacht 30 campagnelevels (5x6), gevonden: {len(levels)}")
+
+    world_ids = {w["id"] for w in worlds}
+    seen_ids: set[str] = set()
+    unlocked_tokens: set[str] = set()
+    prev_id: str | None = None
+
+    for idx, lvl in enumerate(levels):
+        lid = lvl.get("id", f"index-{idx}")
+        if lid in seen_ids:
+            errors.append(f"Dubbel level-id: {lid}")
+        seen_ids.add(lid)
+
+        if lvl.get("worldId") not in world_ids:
+            errors.append(f"{lid}: onbekende worldId {lvl.get('worldId')}")
+
+        if idx == 0:
+            if lvl.get("requiresLevelId") is not None:
+                errors.append(f"{lid}: eerste level moet requiresLevelId=null hebben")
+        else:
+            if lvl.get("requiresLevelId") != prev_id:
+                errors.append(f"{lid}: requiresLevelId={lvl.get('requiresLevelId')}, verwacht {prev_id}")
+        prev_id = lid
+
+        for req in ("title", "missionGoal", "scenario", "completionEffect", "charWpm", "farnsworthWpm", "steps"):
+            if not lvl.get(req):
+                errors.append(f"{lid}: ontbrekend verplicht veld '{req}'")
+
+        for tok in lvl.get("newTokens", []):
+            if tok not in ITU_MORSE:
+                errors.append(f"{lid}: ongeldig ITU-teken in newTokens: {tok}")
+            unlocked_tokens.add(tok)
+
+        steps = lvl.get("steps", [])
+        if len(steps) < 4:
+            errors.append(f"{lid}: te weinig stappen ({len(steps)})")
+
+        for s_idx, step in enumerate(steps):
+            sid = step.get("id", f"{lid}-s{s_idx}")
+            stype = step.get("type")
+            if stype not in ("recognize", "translate", "build_code", "key_send"):
+                errors.append(f"{sid}: ongeldig staptype {stype}")
+
+            target = str(step.get("target", ""))
+            toks = tokenize(target)
+            if not toks:
+                errors.append(f"{sid}: lege target")
+            for tok in toks:
+                if tok not in ITU_MORSE:
+                    errors.append(f"{sid}: ongeldig ITU-teken '{tok}' in target '{target}'")
+                elif tok not in unlocked_tokens:
+                    errors.append(f"{sid}: teken '{tok}' in target '{target}' nog niet vrijgespeeld bij {lid}")
+
+            if stype == "recognize":
+                choices = step.get("choices", [])
+                if len(choices) < 2:
+                    errors.append(f"{sid}: recognize vereist minstens 2 keuzes")
+                if step.get("answer", target) not in choices:
+                    errors.append(f"{sid}: antwoord ontbreekt in choices")
+
+            if stype == "build_code":
+                exp = step.get("expectedMorse")
+                real = ITU_MORSE.get(target.upper())
+                if not exp or (real and exp != real):
+                    errors.append(f"{sid}: expectedMorse '{exp}' komt niet overeen met ITU '{real}'")
+
+    # Controleer dat alle 26 letters + 10 cijfers + prosigns zijn vrijgespeeld
+    expected_core = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") | {".", ",", "?", "/", "@", "<SOS>", "<AR>", "<SK>", "<KN>", "<BT>"}
+    missing_core = sorted(expected_core - unlocked_tokens)
+    if missing_core:
+        errors.append(f"Niet alle kerntekens vrijgespeeld over de 30 levels: {missing_core}")
+
+    if not dictionary.get("qCodes") or not dictionary.get("beacons"):
+        errors.append("dictionary.json mist qCodes of beacons")
+
+    if errors:
+        print("VALIDATIE GEFAALD:")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    print(f"OK: {len(worlds)} werelden, {len(levels)} campagnelevels, {len(unlocked_tokens)} ITU-tekens gevalideerd.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

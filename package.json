@@ -1,0 +1,17 @@
+{
+  "name": "morse-code",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Morse-Code — Casual microlearning spel voor hedendaagse morsecode (herkennen, vertalen & zelf uitsturen)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/morse/*.test.mjs",
+    "validate": "python3 tools/validate_morse_content.py",
+    "build:standalone": "python3 tools/build_standalone_html.py"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
