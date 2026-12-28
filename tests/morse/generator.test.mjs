@@ -10,6 +10,7 @@ test('generates deterministic 6-step endless tickets for all 5 worlds', () => {
     assert.deepEqual(a, b);
     assert.equal(a.endless, true);
     assert.equal(a.steps.length, 6);
+    assert.ok(a.steps.some((s) => s.type === 'visual_read'));
     assert.ok(a.steps.some((s) => s.type === 'recognize'));
     assert.ok(a.steps.some((s) => s.type === 'translate'));
     assert.ok(a.steps.some((s) => s.type === 'key_send'));

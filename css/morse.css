@@ -926,9 +926,145 @@ body {
   margin-right: 6px;
 }
 
+.mc-step-type-badge.visual_read {
+  background: rgba(77, 166, 255, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(77, 166, 255, 0.35);
+}
+
 .mc-step-type-badge.key_send {
   background: rgba(61, 220, 151, 0.16);
   color: var(--mc-green);
+}
+
+/* Proportionele 1:3 visuele punt/streep-weergave (Morse Lezen) */
+.mc-visual-morse-stage {
+  width: 100%;
+  padding: 20px 16px 14px;
+  border-radius: var(--mc-radius-md);
+  background: radial-gradient(circle at 50% 0%, #111b28 0%, #080c11 100%);
+  border: 1px solid #2a3a4e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mc-visual-morse-stage.compact {
+  padding: 12px 14px;
+  gap: 0;
+}
+
+.mc-vm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.mc-vm-char-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(24, 33, 44, 0.85);
+  border: 1px solid #2d3d52;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.mc-visual-morse-stage.compact .mc-vm-char-group {
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.mc-vm-word-sep {
+  font-family: var(--mc-font-mono);
+  font-size: 20px;
+  color: var(--mc-ink-dim);
+  padding: 0 4px;
+}
+
+.mc-vm-el {
+  display: inline-block;
+  height: 18px;
+  border-radius: 999px;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease, background 0.06s ease;
+}
+
+.mc-visual-morse-stage.compact .mc-vm-el {
+  height: 13px;
+}
+
+.mc-vm-el.dit {
+  width: 18px;
+  background: var(--mc-green);
+  box-shadow: 0 0 10px rgba(61, 220, 151, 0.35);
+}
+
+.mc-visual-morse-stage.compact .mc-vm-el.dit {
+  width: 13px;
+}
+
+.mc-vm-el.dah {
+  width: 54px; /* Exact 3× de breedte van een dit (ITU 1:3) */
+  background: var(--mc-amber);
+  box-shadow: 0 0 12px rgba(245, 166, 35, 0.35);
+}
+
+.mc-visual-morse-stage.compact .mc-vm-el.dah {
+  width: 39px;
+}
+
+.mc-vm-el.active {
+  transform: scale(1.18);
+  filter: brightness(1.35);
+}
+
+.mc-vm-el.dit.active {
+  background: #a7f3d0;
+  box-shadow: 0 0 22px var(--mc-green), 0 0 40px rgba(61, 220, 151, 0.7);
+}
+
+.mc-vm-el.dah.active {
+  background: #fef08a;
+  box-shadow: 0 0 24px var(--mc-amber), 0 0 44px rgba(245, 166, 35, 0.75);
+}
+
+.mc-vm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 11.5px;
+  color: var(--mc-ink-muted);
+}
+
+.mc-vm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-vm-mini {
+  display: inline-block;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.mc-vm-mini.dit {
+  width: 8px;
+  background: var(--mc-green);
+}
+
+.mc-vm-mini.dah {
+  width: 24px;
+  background: var(--mc-amber);
+}
+
+.mc-visual-aid-wrap {
+  width: 100%;
 }
 
 .mc-step-prompt {

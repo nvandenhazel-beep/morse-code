@@ -13,14 +13,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 6,
-    "missionGoal": "Herken K, M en U direct op hun eigen klankbeeld (18 WPM).",
-    "scenario": "Volgens de Koch-methode leer je vanaf stap één op echte snelheid luisteren — geen puntjes tellen, maar ritmes herkennen als korte melodietjes.",
-    "completionEffect": "Je oren herkennen direct het verschil tussen K (dah-di-dah), M (dah-dah) en U (di-di-dah).",
+    "missionGoal": "Leer K, M en U zowel op zicht (strepen & punten) als op klankbeeld (18 WPM).",
+    "scenario": "Je ziet eerst de exacte 1:3 verhouding van punten (·) en strepen (—) synchroon oplichten met de audio, en oefent daarna direct op gehoor.",
+    "completionEffect": "Je ogen én oren herkennen direct het verschil tussen K (— · —), M (— —) en U (· · —).",
     "steps": [
       {
         "id": "w1-l1-1",
-        "type": "recognize",
-        "prompt": "Luister naar je eerste teken (dah-di-dah)",
+        "type": "visual_read",
+        "prompt": "Bekijk de strepen & punt en hoor je eerste teken (K)",
         "target": "K",
         "answer": "K",
         "focusToken": "K",
@@ -33,8 +33,8 @@
       },
       {
         "id": "w1-l1-2",
-        "type": "recognize",
-        "prompt": "Luister naar het tweede teken (dah-dah)",
+        "type": "visual_read",
+        "prompt": "Twee lange strepen achter elkaar — welke letter is dit?",
         "target": "M",
         "answer": "M",
         "focusToken": "M",
@@ -47,21 +47,8 @@
       },
       {
         "id": "w1-l1-3",
-        "type": "recognize",
-        "prompt": "Welk klankbeeld hoor je?",
-        "target": "K",
-        "answer": "K",
-        "focusToken": "K",
-        "choices": [
-          "K",
-          "M",
-          "U"
-        ]
-      },
-      {
-        "id": "w1-l1-4",
-        "type": "recognize",
-        "prompt": "Nieuw ritme: twee kort, één lang (di-di-dah)",
+        "type": "visual_read",
+        "prompt": "Twee korte punten en één lange streep (U)",
         "target": "U",
         "answer": "U",
         "focusToken": "U",
@@ -71,6 +58,19 @@
           "U"
         ],
         "showIntroToken": "U"
+      },
+      {
+        "id": "w1-l1-4",
+        "type": "recognize",
+        "prompt": "Nu op puur gehoor: welk klankbeeld hoor je?",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "K",
+          "M",
+          "U"
+        ]
       },
       {
         "id": "w1-l1-5",
@@ -110,14 +110,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 6,
-    "missionGoal": "Voeg R, E en S toe en onderscheid korte dits scherp van elkaar.",
-    "scenario": "E is één snelle tik (dit), S zijn drie snelle tikken (di-di-dit) en R is het spiegelbeeld van K (di-dah-dit).",
-    "completionEffect": "Zes basisletters zitten als herkenbare geluidsbeelden in je geheugen.",
+    "missionGoal": "Voeg R, E en S toe door eerst de visuele patronen te lezen en daarna woorden te vertalen.",
+    "scenario": "E is één snelle punt (·), S zijn drie punten (· · ·) en R is het spiegelbeeld van K (· — ·).",
+    "completionEffect": "Zes basisletters zitten zowel als visueel patroon als geluidsbeeld in je geheugen.",
     "steps": [
       {
         "id": "w1-l2-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-dah-dit (R)",
+        "type": "visual_read",
+        "prompt": "Bekijk het spiegelbeeld van K (· — ·)",
         "target": "R",
         "answer": "R",
         "focusToken": "R",
@@ -131,8 +131,8 @@
       },
       {
         "id": "w1-l2-2",
-        "type": "recognize",
-        "prompt": "Het kortste teken van de hele morsecode (dit)",
+        "type": "visual_read",
+        "prompt": "Het kortste teken van de hele morsecode (één punt)",
         "target": "E",
         "answer": "E",
         "focusToken": "E",
@@ -146,8 +146,8 @@
       },
       {
         "id": "w1-l2-3",
-        "type": "recognize",
-        "prompt": "Drie vlotte dits achter elkaar (di-di-dit)",
+        "type": "visual_read",
+        "prompt": "Drie vlotte punten op een rij",
         "target": "S",
         "answer": "S",
         "focusToken": "S",
@@ -171,7 +171,7 @@
       {
         "id": "w1-l2-5",
         "type": "recognize",
-        "prompt": "Scherp luisteren: K of R?",
+        "prompt": "Scherp op gehoor: K of R?",
         "target": "K",
         "answer": "K",
         "focusToken": "K",
@@ -184,8 +184,8 @@
       },
       {
         "id": "w1-l2-6",
-        "type": "translate",
-        "prompt": "Vertaal dit korte 3-letterwoord",
+        "type": "visual_read",
+        "prompt": "Lees de strepen & punten van dit 3-letterwoord",
         "target": "MES",
         "answer": "MES",
         "focusToken": "MES"
@@ -204,14 +204,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 6,
-    "missionGoal": "Leer letter O (dah-dah-dah) en sein zelf met de handseinsleutel.",
+    "missionGoal": "Leer letter O (— — —) en sein zelf met de handseinsleutel.",
     "scenario": "Tijd om zelf uit te sturen! Kort tikken is een dit (1 eenheid), drie keer zo lang vasthouden is een dah (3 eenheden).",
     "completionEffect": "Je eerste handgeseinde signalen verlaten de studio met een herkenbaar 1:3-ritme.",
     "steps": [
       {
         "id": "w1-l3-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken: drie lange dahs (dah-dah-dah)",
+        "type": "visual_read",
+        "prompt": "Bekijk de drie lange strepen (O)",
         "target": "O",
         "answer": "O",
         "focusToken": "O",
@@ -229,20 +229,22 @@
         "prompt": "Sein \"E\" (één korte tik)",
         "target": "E",
         "answer": "E",
-        "focusToken": "E"
+        "focusToken": "E",
+        "showGuide": true
       },
       {
         "id": "w1-l3-3",
         "type": "key_send",
-        "prompt": "Sein \"M\" (twee lange dahs)",
+        "prompt": "Sein \"M\" (twee lange strepen)",
         "target": "M",
         "answer": "M",
-        "focusToken": "M"
+        "focusToken": "M",
+        "showGuide": true
       },
       {
         "id": "w1-l3-4",
         "type": "key_send",
-        "prompt": "Sein \"S\" (drie korte dits)",
+        "prompt": "Sein \"S\" (drie korte punten)",
         "target": "S",
         "answer": "S",
         "focusToken": "S"
@@ -250,7 +252,7 @@
       {
         "id": "w1-l3-5",
         "type": "key_send",
-        "prompt": "Sein \"O\" (drie lange dahs)",
+        "prompt": "Sein \"O\" (drie lange strepen)",
         "target": "O",
         "answer": "O",
         "focusToken": "O"
@@ -258,7 +260,7 @@
       {
         "id": "w1-l3-6",
         "type": "key_send",
-        "prompt": "Sein \"K\" (dah-di-dah)",
+        "prompt": "Sein \"K\" (streep · punt · streep)",
         "target": "K",
         "answer": "K",
         "focusToken": "K"
@@ -275,14 +277,14 @@
     "newTokens": [],
     "charWpm": 18,
     "farnsworthWpm": 6,
-    "missionGoal": "Combineer herkennen, vertalen en zelf seinen met korte Nederlandse woorden.",
-    "scenario": "Met slechts zeven letters (K M U R E S O) kun je al echte woorden ontvangen en terugseinen.",
-    "completionEffect": "Je schakelt soepel tussen ontvangen, vertalen en zelf uitzenden van hele woorden.",
+    "missionGoal": "Combineer visueel lezen, luisteren en zelf seinen met korte Nederlandse woorden.",
+    "scenario": "Met slechts zeven letters (K M U R E S O) kun je al echte woorden lezen, horen en terugseinen.",
+    "completionEffect": "Je schakelt soepel tussen lezen, luisteren en zelf uitzenden van hele woorden.",
     "steps": [
       {
         "id": "w1-l4-1",
-        "type": "translate",
-        "prompt": "Vertaal dit 3-letterwoord",
+        "type": "visual_read",
+        "prompt": "Lees de 3 letterblokken en typ het woord",
         "target": "ROK",
         "answer": "ROK",
         "focusToken": "ROK"
@@ -290,15 +292,15 @@
       {
         "id": "w1-l4-2",
         "type": "translate",
-        "prompt": "Vertaal het ontvangen woord",
+        "prompt": "Vertaal dit woord op gehoor",
         "target": "OOR",
         "answer": "OOR",
         "focusToken": "OOR"
       },
       {
         "id": "w1-l4-3",
-        "type": "recognize",
-        "prompt": "Losse ritme-check",
+        "type": "visual_read",
+        "prompt": "Snelle visuele teken-check",
         "target": "U",
         "answer": "U",
         "focusToken": "U",
@@ -320,7 +322,7 @@
       {
         "id": "w1-l4-5",
         "type": "translate",
-        "prompt": "Vertaal dit woord",
+        "prompt": "Vertaal dit woord op gehoor",
         "target": "SOM",
         "answer": "SOM",
         "focusToken": "SOM"
@@ -345,14 +347,14 @@
     "newTokens": [],
     "charWpm": 18,
     "farnsworthWpm": 7,
-    "missionGoal": "Doorbreek klassieke verwarringsparen (S/U en K/R) zonder fouten.",
-    "scenario": "Storing op de lijn! S (di-di-dit) en U (di-di-dah) verschillen maar één lange eindslag; K en R zijn elkaars spiegelbeeld.",
+    "missionGoal": "Doorbreek klassieke verwarringsparen (S/U en K/R) op zicht én gehoor.",
+    "scenario": "Storing op de lijn! S (· · ·) en U (· · —) verschillen maar één lange eindstreep; K en R zijn elkaars spiegelbeeld.",
     "completionEffect": "De lastigste verwarringsparen uit Wereld 1 breng je feilloos uit elkaar.",
     "steps": [
       {
         "id": "w1-l5-1",
-        "type": "recognize",
-        "prompt": "S of U? Let op de laatste klank!",
+        "type": "visual_read",
+        "prompt": "S of U? Zie & hoor de lange eindstreep!",
         "target": "U",
         "answer": "U",
         "focusToken": "U",
@@ -366,7 +368,7 @@
       {
         "id": "w1-l5-2",
         "type": "recognize",
-        "prompt": "Blijft het kort tot het eind?",
+        "prompt": "Nu op gehoor: blijft het kort tot het eind?",
         "target": "S",
         "answer": "S",
         "focusToken": "S",
@@ -379,8 +381,8 @@
       },
       {
         "id": "w1-l5-3",
-        "type": "recognize",
-        "prompt": "Begint dit met dit of dah?",
+        "type": "visual_read",
+        "prompt": "Begint dit patroon met een punt of streep?",
         "target": "R",
         "answer": "R",
         "focusToken": "R",
@@ -410,7 +412,7 @@
       {
         "id": "w1-l5-6",
         "type": "translate",
-        "prompt": "Vertaal het volledige woord",
+        "prompt": "Vertaal het volledige woord op gehoor",
         "target": "KUS",
         "answer": "KUS",
         "focusToken": "KUS"
@@ -429,14 +431,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 7,
-    "missionGoal": "Herken, vertaal en sein het internationale noodsignaal <SOS> zonder letterpauze.",
-    "scenario": "Het echte <SOS> is een prosign: drie dits, drie dahs, drie dits aan één stuk door — gekozen omdat het ritme zelfs door zware storing onmiskenbaar blijft.",
+    "missionGoal": "Herken, lees en sein het internationale noodsignaal <SOS> zonder letterpauze.",
+    "scenario": "Het echte <SOS> is een prosign: drie punten, drie strepen, drie punten aan één stuk door — onmiskenbaar in beeld én geluid.",
     "completionEffect": "Basispost is operationeel! Je beheerst de eerste 7 letters én het officiële <SOS>-prosign. Eindeloze Basisdienst is vrijgespeeld!",
     "steps": [
       {
         "id": "w1-l6-1",
-        "type": "recognize",
-        "prompt": "Herken het aaneengesloten noodsignaal <SOS>",
+        "type": "visual_read",
+        "prompt": "Bekijk het aaneengesloten noodsignaal <SOS>",
         "target": "<SOS>",
         "answer": "<SOS>",
         "focusToken": "<SOS>",
@@ -498,7 +500,7 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: N = dah-dit (— ·) en A = di-dah (· —). Ze zijn elkaars directe spiegelbeeld!",
+    "workedExampleText": "Voorbeeld: N = streep-punt (— ·) en A = punt-streep (· —). Ze zijn elkaars directe spiegelbeeld!",
     "title": "Nieuwe Bakens",
     "newTokens": [
       "N",
@@ -507,14 +509,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 8,
-    "missionGoal": "Leer N, A en P op klankbeeld en bekijk het spiegelbeeld tussen N en A.",
+    "missionGoal": "Leer N, A en P eerst op zicht (strepen & punten) en daarna in een woord.",
     "scenario": "In het veld telt elke seconde. Met N, A en P open je direct een reeks alledaagse nood- en kompaswoorden.",
     "completionEffect": "Veldpost ontvangt nu helder de eerste drie nieuwe veldletters.",
     "steps": [
       {
         "id": "w2-l1-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken: dah-dit (N)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken: één streep + één punt (N)",
         "target": "N",
         "answer": "N",
         "focusToken": "N",
@@ -528,8 +530,8 @@
       },
       {
         "id": "w2-l1-2",
-        "type": "recognize",
-        "prompt": "Spiegelbeeld van N: di-dah (A)",
+        "type": "visual_read",
+        "prompt": "Spiegelbeeld van N: punt + streep (A)",
         "target": "A",
         "answer": "A",
         "focusToken": "A",
@@ -543,8 +545,8 @@
       },
       {
         "id": "w2-l1-3",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-dah-dah-dit (P)",
+        "type": "visual_read",
+        "prompt": "Symmetrisch patroon: punt · twee strepen · punt (P)",
         "target": "P",
         "answer": "P",
         "focusToken": "P",
@@ -568,7 +570,7 @@
       {
         "id": "w2-l1-5",
         "type": "translate",
-        "prompt": "Vertaal dit 3-letterwoord",
+        "prompt": "Vertaal dit 3-letterwoord op gehoor",
         "target": "PAN",
         "answer": "PAN",
         "focusToken": "PAN"
@@ -597,14 +599,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 8,
-    "missionGoal": "Voeg T, L en W toe en vertaal herkenbare nood- en buitenwoorden.",
-    "scenario": "T is één krachtige dah (—). Samen met L (di-dah-di-dit) en W (di-dah-dah) ontstaat je eerste echte veldvocabulaire.",
-    "completionEffect": "Je decodeert zelfstandig korte Nederlandse hulp- en buitenwoorden.",
+    "missionGoal": "Voeg T, L en W toe via visuele leesoefeningen en vertaal herkenbare noodwoorden.",
+    "scenario": "T is één krachtige streep (—). Samen met L (· — · ·) en W (· — —) ontstaat je eerste echte veldvocabulaire.",
+    "completionEffect": "Je leest en decodeert zelfstandig korte Nederlandse hulp- en buitenwoorden.",
     "steps": [
       {
         "id": "w2-l2-1",
-        "type": "recognize",
-        "prompt": "Eén enkele lange dah (T)",
+        "type": "visual_read",
+        "prompt": "Eén enkele lange streep (T)",
         "target": "T",
         "answer": "T",
         "focusToken": "T",
@@ -618,8 +620,8 @@
       },
       {
         "id": "w2-l2-2",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-dah-di-dit (L)",
+        "type": "visual_read",
+        "prompt": "Bekijk patroon L (· — · ·)",
         "target": "L",
         "answer": "L",
         "focusToken": "L",
@@ -633,8 +635,8 @@
       },
       {
         "id": "w2-l2-3",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-dah-dah (W)",
+        "type": "visual_read",
+        "prompt": "Bekijk patroon W (· — —)",
         "target": "W",
         "answer": "W",
         "focusToken": "W",
@@ -648,8 +650,8 @@
       },
       {
         "id": "w2-l2-4",
-        "type": "translate",
-        "prompt": "Vertaal dit noodvoorwerp",
+        "type": "visual_read",
+        "prompt": "Lees de strepen & punten van dit noodvoorwerp",
         "target": "LAMP",
         "answer": "LAMP",
         "focusToken": "LAMP"
@@ -657,7 +659,7 @@
       {
         "id": "w2-l2-5",
         "type": "translate",
-        "prompt": "Vertaal het binnengekomen veldbericht",
+        "prompt": "Vertaal dit veldbericht op gehoor",
         "target": "WATER",
         "answer": "WATER",
         "focusToken": "WATER"
@@ -665,7 +667,7 @@
       {
         "id": "w2-l2-6",
         "type": "key_send",
-        "prompt": "Sein één loepzuivere \"T\" (dah)",
+        "prompt": "Sein één loepzuivere \"T\" (één lange streep)",
         "target": "T",
         "answer": "T",
         "focusToken": "T"
@@ -684,14 +686,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 8,
-    "missionGoal": "Beheers letter I (di-dit) en sein korte Nederlandse woorden met de handseinsleutel.",
-    "scenario": "E (1 dit), I (2 dits) en S (3 dits) vormen een strakke trap. Oefen je ritme zodat de ontvanger elk woord direct begrijpt.",
+    "missionGoal": "Beheers letter I (· ·) en sein korte Nederlandse woorden met de handseinsleutel.",
+    "scenario": "E (1 punt), I (2 punten) en S (3 punten) vormen een strakke trap. Oefen je ritme zodat de ontvanger elk woord direct begrijpt.",
     "completionEffect": "Je verstuurt korte woorden met duidelijke pauzes tussen de letters.",
     "steps": [
       {
         "id": "w2-l3-1",
-        "type": "recognize",
-        "prompt": "Twee snelle dits (I)",
+        "type": "visual_read",
+        "prompt": "Twee korte punten (I)",
         "target": "I",
         "answer": "I",
         "focusToken": "I",
@@ -709,7 +711,8 @@
         "prompt": "Sein \"I\" (di-dit)",
         "target": "I",
         "answer": "I",
-        "focusToken": "I"
+        "focusToken": "I",
+        "showGuide": true
       },
       {
         "id": "w2-l3-3",
@@ -722,7 +725,7 @@
       {
         "id": "w2-l3-4",
         "type": "translate",
-        "prompt": "Vertaal het korte veldwoord",
+        "prompt": "Vertaal het korte veldwoord op gehoor",
         "target": "WILT",
         "answer": "WILT",
         "focusToken": "WILT"
@@ -755,14 +758,14 @@
     "newTokens": [],
     "charWpm": 18,
     "farnsworthWpm": 8,
-    "missionGoal": "Koppel alle 14 letters uit Wereld 1 en 2 in luister-, vertaal- en seinopdrachten.",
-    "scenario": "Een reddingsteam in de bergen meldt zich met een laag-vermogen zender (QRP). Ontvang hun status en stuur kort een bevestiging terug.",
+    "missionGoal": "Koppel alle 14 letters uit Wereld 1 en 2 in visuele, luister- en seinopdrachten.",
+    "scenario": "Een reddingsteam in de bergen meldt zich met een laag-vermogen zender (QRP). Lees en ontvang hun status en stuur een bevestiging terug.",
     "completionEffect": "Tweerichtingscommunicatie met het veldteam is stabiel opgezet.",
     "steps": [
       {
         "id": "w2-l4-1",
-        "type": "translate",
-        "prompt": "Vertaal de oproep van het veldteam",
+        "type": "visual_read",
+        "prompt": "Lees de eerste oproep van het veldteam",
         "target": "POST",
         "answer": "POST",
         "focusToken": "POST"
@@ -770,7 +773,7 @@
       {
         "id": "w2-l4-2",
         "type": "translate",
-        "prompt": "Vertaal het tweede woord",
+        "prompt": "Vertaal het tweede woord op gehoor",
         "target": "PLAN",
         "answer": "PLAN",
         "focusToken": "PLAN"
@@ -778,7 +781,7 @@
       {
         "id": "w2-l4-3",
         "type": "recognize",
-        "prompt": "Scherpe ritme-check",
+        "prompt": "Scherpe luister-check",
         "target": "W",
         "answer": "W",
         "focusToken": "W",
@@ -832,8 +835,8 @@
     "steps": [
       {
         "id": "w2-l5-1",
-        "type": "recognize",
-        "prompt": "Luister door de fading heen",
+        "type": "visual_read",
+        "prompt": "Lees & luister ondanks het wisselend volume",
         "target": "L",
         "answer": "L",
         "focusToken": "L",
@@ -847,7 +850,7 @@
       {
         "id": "w2-l5-2",
         "type": "recognize",
-        "prompt": "Tel niet — hoor het ritme ondanks QSB",
+        "prompt": "Op gehoor door de QSB-fading heen",
         "target": "I",
         "answer": "I",
         "focusToken": "I",
@@ -926,7 +929,7 @@
       {
         "id": "w2-l6-3",
         "type": "recognize",
-        "prompt": "Snelle tekenverificatie",
+        "prompt": "Snelle tekenverificatie op gehoor",
         "target": "P",
         "answer": "P",
         "focusToken": "P",
@@ -970,7 +973,7 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: VOR-bakens zenden op 1020 Hz. Luister naar de hogere cockpit-toon voor J (di-dah-dah-dah), Z (dah-dah-di-dit) en F (di-di-dah-dit).",
+    "workedExampleText": "Voorbeeld: VOR-bakens zenden op 1020 Hz. Zie én hoor de patronen voor J (· — — —), Z (— — · ·) en F (· · — ·).",
     "title": "Cockpit 1020 Hz",
     "newTokens": [
       "J",
@@ -980,14 +983,14 @@
     "charWpm": 18,
     "farnsworthWpm": 10,
     "toneHz": 1020,
-    "missionGoal": "Wen aan de authentieke 1020 Hz luchtvaarttoon met J, Z en F.",
-    "scenario": "Elke keer dat een piloot een VOR- of ILS-baken afstemt, klinkt de stationscode op 1020 Hz. Je leert nu J, Z en F herkennen op cockpit-frequentie.",
+    "missionGoal": "Wen aan de authentieke 1020 Hz luchtvaarttoon met visuele en auditieve checks voor J, Z en F.",
+    "scenario": "Elke keer dat een piloot een VOR- of ILS-baken afstemt, klinkt de stationscode op 1020 Hz. Leer J, Z en F eerst visueel + auditief.",
     "completionEffect": "Je cockpit-ontvanger staat afgestemd op 1020 Hz en herkent J, Z en F zonder aarzeling.",
     "steps": [
       {
         "id": "w3-l1-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken op 1020 Hz: di-dah-dah-dah (J)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken op 1020 Hz: één punt + drie strepen (J)",
         "target": "J",
         "answer": "J",
         "focusToken": "J",
@@ -1001,8 +1004,8 @@
       },
       {
         "id": "w3-l1-2",
-        "type": "recognize",
-        "prompt": "Nieuw teken: dah-dah-di-dit (Z)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken: twee strepen + twee punten (Z)",
         "target": "Z",
         "answer": "Z",
         "focusToken": "Z",
@@ -1016,8 +1019,8 @@
       },
       {
         "id": "w3-l1-3",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-di-dah-dit (F)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken: twee punten · streep · punt (F)",
         "target": "F",
         "answer": "F",
         "focusToken": "F",
@@ -1041,7 +1044,7 @@
       {
         "id": "w3-l1-5",
         "type": "translate",
-        "prompt": "Vertaal deze 3-letter bakencode",
+        "prompt": "Vertaal deze 3-letter bakencode op gehoor",
         "target": "FIZ",
         "answer": "FIZ",
         "focusToken": "FIZ"
@@ -1072,12 +1075,12 @@
     "toneHz": 1020,
     "missionGoal": "Voeg Y en C toe en identificeer echte Nederlandse luchtvaartbakens (SPL, RTM, SPY).",
     "scenario": "Boven Nederland kruisen piloten dagelijks de VOR-bakens Schiphol (SPL), Rotterdam (RTM), Pampus (PAM), Eelde (EEL) en Spijkerboor (SPY).",
-    "completionEffect": "Je herkent de belangrijkste Nederlandse VOR-bakens direct op het gehoor.",
+    "completionEffect": "Je herkent de belangrijkste Nederlandse VOR-bakens direct in beeld én geluid.",
     "steps": [
       {
         "id": "w3-l2-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken: dah-di-dah-dah (Y)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken: streep · punt · twee strepen (Y)",
         "target": "Y",
         "answer": "Y",
         "focusToken": "Y",
@@ -1091,8 +1094,8 @@
       },
       {
         "id": "w3-l2-2",
-        "type": "recognize",
-        "prompt": "Nieuw teken: dah-di-dah-dit (C)",
+        "type": "visual_read",
+        "prompt": "Nieuw teken: streep · punt · streep · punt (C)",
         "target": "C",
         "answer": "C",
         "focusToken": "C",
@@ -1106,8 +1109,8 @@
       },
       {
         "id": "w3-l2-3",
-        "type": "translate",
-        "prompt": "Identificeer dit baken (Schiphol)",
+        "type": "visual_read",
+        "prompt": "Lees de baken-code van Schiphol (SPL)",
         "target": "SPL",
         "answer": "SPL",
         "focusToken": "SPL"
@@ -1115,7 +1118,7 @@
       {
         "id": "w3-l2-4",
         "type": "translate",
-        "prompt": "Identificeer dit baken (Rotterdam)",
+        "prompt": "Identificeer dit baken op gehoor (Rotterdam)",
         "target": "RTM",
         "answer": "RTM",
         "focusToken": "RTM"
@@ -1123,7 +1126,7 @@
       {
         "id": "w3-l2-5",
         "type": "translate",
-        "prompt": "Identificeer dit baken (Spijkerboor)",
+        "prompt": "Identificeer dit baken op gehoor (Spijkerboor)",
         "target": "SPY",
         "answer": "SPY",
         "focusToken": "SPY"
@@ -1131,7 +1134,7 @@
       {
         "id": "w3-l2-6",
         "type": "key_send",
-        "prompt": "Sein letter \"C\" (dah-di-dah-dit)",
+        "prompt": "Sein letter \"C\" (— · — ·)",
         "target": "C",
         "answer": "C",
         "focusToken": "C"
@@ -1152,14 +1155,14 @@
     "charWpm": 18,
     "farnsworthWpm": 10,
     "toneHz": 1020,
-    "missionGoal": "Leer V (Beethovens 5e: di-di-di-dah!) en G (dah-dah-dit) en sein bakencodes terug.",
-    "scenario": "V heeft het beroemde ritme van Beethovens Vijfde Symfonie (...—). Samen met G zijn nu al 21 van de 26 letters actief!",
+    "missionGoal": "Leer V (Beethovens 5e: · · · —) en G (— — ·) en sein bakencodes terug.",
+    "scenario": "V heeft het beroemde ritme van Beethovens Vijfde Symfonie (· · · —). Samen met G zijn nu al 21 van de 26 letters actief!",
     "completionEffect": "Je identificeert én bevestigt baken-ID's met strak ritme.",
     "steps": [
       {
         "id": "w3-l3-1",
-        "type": "recognize",
-        "prompt": "Nieuw teken: di-di-di-dah (V)",
+        "type": "visual_read",
+        "prompt": "Drie korte punten + één lange streep (V)",
         "target": "V",
         "answer": "V",
         "focusToken": "V",
@@ -1173,8 +1176,8 @@
       },
       {
         "id": "w3-l3-2",
-        "type": "recognize",
-        "prompt": "Nieuw teken: dah-dah-dit (G)",
+        "type": "visual_read",
+        "prompt": "Twee lange strepen + één korte punt (G)",
         "target": "G",
         "answer": "G",
         "focusToken": "G",
@@ -1198,7 +1201,7 @@
       {
         "id": "w3-l3-4",
         "type": "translate",
-        "prompt": "Vertaal dit VOR-baken (Pampus)",
+        "prompt": "Vertaal dit VOR-baken op gehoor (Pampus)",
         "target": "PAM",
         "answer": "PAM",
         "focusToken": "PAM"
@@ -1232,14 +1235,14 @@
     "charWpm": 18,
     "farnsworthWpm": 10,
     "toneHz": 1020,
-    "missionGoal": "Volg een complete Nederlandse vluchtroute langs vijf opeenvolgende navigatiebakens.",
+    "missionGoal": "Volg een complete Nederlandse vluchtroute langs opeenvolgende navigatiebakens.",
     "scenario": "Van Groningen (EEL) via Pampus (PAM) naar Schiphol (SPL) en Rotterdam (RTM): verifieer elk waypoint foutloos.",
     "completionEffect": "De volledige vluchtroute over Nederland is op baken-ID's geverifieerd.",
     "steps": [
       {
         "id": "w3-l4-1",
-        "type": "translate",
-        "prompt": "Waypoint 1: Eelde",
+        "type": "visual_read",
+        "prompt": "Waypoint 1 (visueel + 1020 Hz): Eelde",
         "target": "EEL",
         "answer": "EEL",
         "focusToken": "EEL"
@@ -1247,7 +1250,7 @@
       {
         "id": "w3-l4-2",
         "type": "translate",
-        "prompt": "Waypoint 2: Amsterdam TMA",
+        "prompt": "Waypoint 2 op gehoor: Amsterdam TMA",
         "target": "AMS",
         "answer": "AMS",
         "focusToken": "AMS"
@@ -1303,8 +1306,8 @@
     "steps": [
       {
         "id": "w3-l5-1",
-        "type": "translate",
-        "prompt": "Waarschuwing! Decodeer dit onderhoudssignaal",
+        "type": "visual_read",
+        "prompt": "Waarschuwing! Lees dit onderhoudssignaal",
         "target": "TEST",
         "answer": "TEST",
         "focusToken": "TEST",
@@ -1335,7 +1338,7 @@
       {
         "id": "w3-l5-4",
         "type": "translate",
-        "prompt": "Tweede onderhoudscheck — klopt het signaal?",
+        "prompt": "Tweede onderhoudscheck op gehoor — klopt het signaal?",
         "target": "TEST",
         "answer": "TEST",
         "focusToken": "TEST"
@@ -1437,7 +1440,7 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: H = vier korte dits (····), B = dah + drie dits (—···), D = dah + twee dits (—··). Hiermee is je hele A–Z alfabet compleet!",
+    "workedExampleText": "Voorbeeld: H = vier korte punten (····), B = streep + drie punten (—···), D = streep + twee punten (—··). Hiermee is je hele A–Z alfabet compleet!",
     "title": "Alfabet Compleet",
     "newTokens": [
       "H",
@@ -1448,14 +1451,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 11,
-    "missionGoal": "Leer de laatste 5 letters (H, B, D, X, Q) en maak alle 26 letters van A–Z compleet.",
+    "missionGoal": "Leer de laatste 5 letters (H, B, D, X, Q) met duidelijke strepen & punten en maak A–Z compleet.",
     "scenario": "Met H, B, D, X en Q ken je straks elk letterteken uit de volledige ITU-R M.1677-1 standaard!",
     "completionEffect": "Gefeliciteerd: alle 26 letters van het Internationale Morse-alfabet zijn nu vrijgespeeld!",
     "steps": [
       {
         "id": "w4-l1-1",
-        "type": "recognize",
-        "prompt": "Vier vlotte dits (H)",
+        "type": "visual_read",
+        "prompt": "Vier vlotte punten op een rij (H)",
         "target": "H",
         "answer": "H",
         "focusToken": "H",
@@ -1469,8 +1472,8 @@
       },
       {
         "id": "w4-l1-2",
-        "type": "recognize",
-        "prompt": "Eén dah gevolgd door drie dits (B)",
+        "type": "visual_read",
+        "prompt": "Eén streep gevolgd door drie punten (B)",
         "target": "B",
         "answer": "B",
         "focusToken": "B",
@@ -1484,8 +1487,8 @@
       },
       {
         "id": "w4-l1-3",
-        "type": "recognize",
-        "prompt": "Eén dah gevolgd door twee dits (D)",
+        "type": "visual_read",
+        "prompt": "Eén streep gevolgd door twee punten (D)",
         "target": "D",
         "answer": "D",
         "focusToken": "D",
@@ -1499,8 +1502,8 @@
       },
       {
         "id": "w4-l1-4",
-        "type": "recognize",
-        "prompt": "Symmetrisch: dah-di-di-dah (X)",
+        "type": "visual_read",
+        "prompt": "Symmetrisch: streep · twee punten · streep (X)",
         "target": "X",
         "answer": "X",
         "focusToken": "X",
@@ -1514,8 +1517,8 @@
       },
       {
         "id": "w4-l1-5",
-        "type": "recognize",
-        "prompt": "Klinkt als 'God Save the Queen': dah-dah-di-dah (Q)",
+        "type": "visual_read",
+        "prompt": "Twee strepen · punt · streep (Q)",
         "target": "Q",
         "answer": "Q",
         "focusToken": "Q",
@@ -1530,7 +1533,7 @@
       {
         "id": "w4-l1-6",
         "type": "key_send",
-        "prompt": "Sein de klassieke radioletter \"Q\" (dah-dah-di-dah)",
+        "prompt": "Sein de klassieke radioletter \"Q\" (— — · —)",
         "target": "Q",
         "answer": "Q",
         "focusToken": "Q"
@@ -1544,7 +1547,7 @@
     "order": 2,
     "arcRole": "Shō",
     "workedExample": true,
-    "workedExampleText": "Cijferlogica: Elk cijfer telt exact 5 elementen! 1–5 beginnen met dat aantal dits (1 = ·————, 5 = ·····). 6–0 beginnen met dahs (6 = —····, 0 = —————).",
+    "workedExampleText": "Cijferlogica: Elk cijfer telt exact 5 elementen! 1–5 beginnen met dat aantal punten (1 = ·————, 5 = ·····). 6–0 beginnen met strepen (6 = —····, 0 = —————).",
     "title": "Het Cijferpatroon",
     "newTokens": [
       "1",
@@ -1560,14 +1563,14 @@
     ],
     "charWpm": 18,
     "farnsworthWpm": 12,
-    "missionGoal": "Doorzie het symmetrische 5-elementen cijfersysteem (0–9).",
-    "scenario": "Morse-cijfers zijn verrassend logisch: 1 t/m 5 tellen op in dits, 6 t/m 0 tellen op in dahs. Zo herken je tijd, koers en coördinaten moeiteloos.",
+    "missionGoal": "Zie en doorzie het symmetrische 5-elementen cijfersysteem (0–9).",
+    "scenario": "Morse-cijfers zijn visueel superlogisch: 1 t/m 5 tellen op in punten, 6 t/m 0 tellen op in strepen.",
     "completionEffect": "Alle tien cijfers (0–9) hebben geen geheimen meer voor je.",
     "steps": [
       {
         "id": "w4-l2-1",
-        "type": "recognize",
-        "prompt": "1 dit + 4 dahs = ?",
+        "type": "visual_read",
+        "prompt": "1 punt + 4 strepen = welk cijfer?",
         "target": "1",
         "answer": "1",
         "focusToken": "1",
@@ -1581,8 +1584,8 @@
       },
       {
         "id": "w4-l2-2",
-        "type": "recognize",
-        "prompt": "Vijf snelle dits = ?",
+        "type": "visual_read",
+        "prompt": "Vijf gelijke punten = ?",
         "target": "5",
         "answer": "5",
         "focusToken": "5",
@@ -1596,8 +1599,8 @@
       },
       {
         "id": "w4-l2-3",
-        "type": "recognize",
-        "prompt": "Vijf lange dahs = ?",
+        "type": "visual_read",
+        "prompt": "Vijf lange strepen = ?",
         "target": "0",
         "answer": "0",
         "focusToken": "0",
@@ -1611,8 +1614,8 @@
       },
       {
         "id": "w4-l2-4",
-        "type": "recognize",
-        "prompt": "Twee dahs + drie dits = ?",
+        "type": "visual_read",
+        "prompt": "Twee strepen + drie punten = ?",
         "target": "7",
         "answer": "7",
         "focusToken": "7",
@@ -1738,13 +1741,13 @@
     "farnsworthWpm": 12,
     "lampMode": "both",
     "missionGoal": "Combineer letters en cijfers voor scheepsposities en koersmeldingen.",
-    "scenario": "De kustwacht ontvangt een koers- en positiebericht vanaf de Noordzee (52°N, 04°E). Decodeer de coördinaten en sein de bevestiging.",
+    "scenario": "De kustwacht ontvangt een koers- en positiebericht vanaf de Noordzee (52°N, 04°E). Lees en decodeer de coördinaten en sein de bevestiging.",
     "completionEffect": "Positie en koers staan foutloos op de zeekaart van de kustwacht.",
     "steps": [
       {
         "id": "w4-l4-1",
-        "type": "translate",
-        "prompt": "Vertaal de noorderbreedte",
+        "type": "visual_read",
+        "prompt": "Lees de noorderbreedte (letters + cijfers)",
         "target": "N52",
         "answer": "N52",
         "focusToken": "N52",
@@ -1753,7 +1756,7 @@
       {
         "id": "w4-l4-2",
         "type": "translate",
-        "prompt": "Vertaal de oosterlengte",
+        "prompt": "Vertaal de oosterlengte op gehoor/licht",
         "target": "E04",
         "answer": "E04",
         "focusToken": "E04",
@@ -1769,8 +1772,8 @@
       },
       {
         "id": "w4-l4-4",
-        "type": "recognize",
-        "prompt": "Snel cijfer herkennen",
+        "type": "visual_read",
+        "prompt": "Vier strepen + één punt = ?",
         "target": "9",
         "answer": "9",
         "focusToken": "9",
@@ -1991,14 +1994,14 @@
     ],
     "charWpm": 20,
     "farnsworthWpm": 14,
-    "missionGoal": "Leer moderne leestekens (?, /, @) en essentiële radio-prosigns (<AR>, <SK>, <KN>, <BT>).",
-    "scenario": "Welkom op de 20 WPM kortegolfband! Prosigns sturen het gesprek zonder onnodige woorden, en met @ stuur je zelfs moderne e-mailadressen in morse.",
+    "missionGoal": "Leer moderne leestekens (?, /, @) en radio-prosigns (<AR>, <SK>, <KN>, <BT>) op zicht & geluid.",
+    "scenario": "Welkom op de 20 WPM kortegolfband! Bekijk eerst de langere 5- en 6-elementen patronen duidelijk in beeld.",
     "completionEffect": "Je verstaat de officiële proceduretekens van de moderne amateurradio.",
     "steps": [
       {
         "id": "w5-l1-1",
-        "type": "recognize",
-        "prompt": "Het vraagteken (di-di-dah-dah-di-dit)",
+        "type": "visual_read",
+        "prompt": "Symmetrisch vraagteken: twee punten · twee strepen · twee punten",
         "target": "?",
         "answer": "?",
         "focusToken": "?",
@@ -2012,7 +2015,7 @@
       },
       {
         "id": "w5-l1-2",
-        "type": "recognize",
+        "type": "visual_read",
         "prompt": "Het moderne @-teken uit 2004 (A+C aan elkaar)",
         "target": "@",
         "answer": "@",
@@ -2027,7 +2030,7 @@
       },
       {
         "id": "w5-l1-3",
-        "type": "recognize",
+        "type": "visual_read",
         "prompt": "Prosign: einde bericht (<AR>)",
         "target": "<AR>",
         "answer": "<AR>",
@@ -2042,7 +2045,7 @@
       },
       {
         "id": "w5-l1-4",
-        "type": "recognize",
+        "type": "visual_read",
         "prompt": "Prosign: einde verbinding (<SK>)",
         "target": "<SK>",
         "answer": "<SK>",
@@ -2084,22 +2087,22 @@
     "newTokens": [],
     "charWpm": 20,
     "farnsworthWpm": 15,
-    "missionGoal": "Herken en gebruik de actiefste Q-codes op de band (CQ, QTH, QSL, QRS, 73).",
+    "missionGoal": "Lees, herken en gebruik de actiefste Q-codes op de band (CQ, QTH, QSL, QRS, 73).",
     "scenario": "Met 3-letterige Q-codes communiceren radioamateurs uit Nederland, Japan en Brazilië moeiteloos zonder elkaars moedertaal te spreken.",
     "completionEffect": "Je spreekt de internationale korte-golf-taal van moderne CW-operators.",
     "steps": [
       {
         "id": "w5-l2-1",
-        "type": "translate",
-        "prompt": "Algemene oproep — vertaal deze code",
+        "type": "visual_read",
+        "prompt": "Algemene oproep — lees de strepen & punten",
         "target": "CQ",
         "answer": "CQ",
         "focusToken": "CQ"
       },
       {
         "id": "w5-l2-2",
-        "type": "translate",
-        "prompt": "Vraag naar je locatie — vertaal exact (incl. ?)",
+        "type": "visual_read",
+        "prompt": "Vraag naar je locatie — lees exact (incl. ?)",
         "target": "QTH?",
         "answer": "QTH?",
         "focusToken": "QTH?"
@@ -2107,7 +2110,7 @@
       {
         "id": "w5-l2-3",
         "type": "translate",
-        "prompt": "Ontvangst bevestigd — vertaal",
+        "prompt": "Ontvangst bevestigd — vertaal op gehoor",
         "target": "QSL",
         "answer": "QSL",
         "focusToken": "QSL"
@@ -2115,7 +2118,7 @@
       {
         "id": "w5-l2-4",
         "type": "translate",
-        "prompt": "Vraag om langzamer te seinen — vertaal",
+        "prompt": "Vraag om langzamer te seinen — vertaal op gehoor",
         "target": "QRS",
         "answer": "QRS",
         "focusToken": "QRS"
@@ -2178,8 +2181,8 @@
       },
       {
         "id": "w5-l3-4",
-        "type": "recognize",
-        "prompt": "Herken de slash (bijv. PA3/P voor portable)",
+        "type": "visual_read",
+        "prompt": "Bekijk de slash (— · · — ·, bijv. PA3/P)",
         "target": "/",
         "answer": "/",
         "focusToken": "/",
@@ -2240,7 +2243,7 @@
       },
       {
         "id": "w5-l4-3",
-        "type": "recognize",
+        "type": "visual_read",
         "prompt": "Alleen jij mag antwoorden (<KN>)",
         "target": "<KN>",
         "answer": "<KN>",
@@ -2326,8 +2329,8 @@
       },
       {
         "id": "w5-l5-4",
-        "type": "recognize",
-        "prompt": "Herken de pauzemarkering (<BT>)",
+        "type": "visual_read",
+        "prompt": "Bekijk de pauzemarkering (<BT> = —···—)",
         "target": "<BT>",
         "answer": "<BT>",
         "focusToken": "<BT>",

@@ -81,7 +81,7 @@ def main() -> int:
         for s_idx, step in enumerate(steps):
             sid = step.get("id", f"{lid}-s{s_idx}")
             stype = step.get("type")
-            if stype not in ("recognize", "translate", "build_code", "key_send"):
+            if stype not in ("recognize", "visual_read", "translate", "build_code", "key_send"):
                 errors.append(f"{sid}: ongeldig staptype {stype}")
 
             target = str(step.get("target", ""))
@@ -94,10 +94,10 @@ def main() -> int:
                 elif tok not in unlocked_tokens:
                     errors.append(f"{sid}: teken '{tok}' in target '{target}' nog niet vrijgespeeld bij {lid}")
 
-            if stype == "recognize":
+            if stype == "recognize" or (stype == "visual_read" and step.get("choices") is not None):
                 choices = step.get("choices", [])
                 if len(choices) < 2:
-                    errors.append(f"{sid}: recognize vereist minstens 2 keuzes")
+                    errors.append(f"{sid}: {stype} vereist minstens 2 keuzes")
                 if step.get("answer", target) not in choices:
                     errors.append(f"{sid}: antwoord ontbreekt in choices")
 

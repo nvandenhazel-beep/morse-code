@@ -15,6 +15,7 @@ import {
   getTokenSoundSyllables,
   keyerGetCurrentPattern,
   keyerGetDecodedText,
+  tokenizeMorseText,
 } from '../../engine/morse/index.js';
 import { renderSeindossierModal } from './seindossierView.js';
 import { renderSignalInspector } from './signalInspectorView.js';
@@ -25,6 +26,47 @@ function renderBigStarsHtml(stars) {
     html += `<span class="${i <= stars ? 'mc-star-filled' : 'mc-star-empty'}">★</span>`;
   }
   return html;
+}
+
+/**
+ * Rendert proportionele 1:3 visuele Morse-blokken (ronde groene dit, brede amber dah)
+ * gegroepeerd per teken, met data-morse-el indices voor live audio-synchronisatie.
+ */
+function renderVisualMorseBlocksHtml(targetText, { compact = false } = {}) {
+  const tokens = tokenizeMorseText(targetText);
+  let elIdx = 0;
+  const groups = [];
+
+  for (const tok of tokens) {
+    if (tok === ' ') {
+      groups.push('<span class="mc-vm-word-sep" aria-hidden="true">/</span>');
+      continue;
+    }
+    const pat = getMorsePattern(tok) || '';
+    if (!pat) continue;
+    const elsHtml = pat
+      .split('')
+      .map((sym) => {
+        const cls = sym === '-' ? 'dah' : 'dit';
+        const label = sym === '-' ? 'dah (lang)' : 'dit (kort)';
+        const html = `<span class="mc-vm-el ${cls}" data-morse-el="${elIdx}" aria-label="${label}"></span>`;
+        elIdx += 1;
+        return html;
+      })
+      .join('');
+    groups.push(`<span class="mc-vm-char-group">${elsHtml}</span>`);
+  }
+
+  return `
+    <div class="mc-visual-morse-stage${compact ? ' compact' : ''}" id="mc-visual-morse-stage">
+      <div class="mc-vm-row">${groups.join('')}</div>
+      ${
+        compact
+          ? ''
+          : '<div class="mc-vm-legend"><span><i class="mc-vm-mini dit"></i> dit (1× kort)</span><span><i class="mc-vm-mini dah"></i> dah (3× lang)</span></div>'
+      }
+    </div>
+  `;
 }
 
 export function renderLessonView({
@@ -266,20 +308,22 @@ export function renderLessonView({
     if (level.ftue && session.phase === 'main' && session.mainIndex === 0) {
       const ftue = document.createElement('div');
       ftue.className = 'mc-ftue-tip';
-      ftue.innerHTML = '<strong>Stap 1:</strong> Klik op <em>Afspelen (R)</em> om het klankbeeld te horen en kies daarna de bijbehorende kaart.';
+      ftue.innerHTML = '<strong>Stap 1:</strong> Bekijk de strepen &amp; punten terwijl het geluid meespeelt (of klik op <em>Speel mee (R)</em>) en kies de bijbehorende letter.';
       stepCard.appendChild(ftue);
     }
 
     const promptHead = document.createElement('div');
     promptHead.className = 'mc-step-head';
     const typeLabel =
-      step.type === 'recognize'
-        ? 'HERKENNEN'
-        : step.type === 'translate'
-          ? 'VERTALEN'
-          : step.type === 'build_code'
-            ? 'RITME BOUWEN'
-            : 'ZELF UITSTUREN (STRAIGHT KEY)';
+      step.type === 'visual_read'
+        ? 'MORSE LEZEN · ZIEN + HOREN'
+        : step.type === 'recognize'
+          ? 'HERKENNEN · GEHOOR'
+          : step.type === 'translate'
+            ? 'VERTALEN · GEHOOR'
+            : step.type === 'build_code'
+              ? 'RITME BOUWEN'
+              : 'ZELF UITSTUREN (STRAIGHT KEY)';
 
     promptHead.innerHTML = `
       <span class="mc-step-type-badge ${step.type}">${typeLabel}</span>
@@ -288,12 +332,14 @@ export function renderLessonView({
     `;
     stepCard.appendChild(promptHead);
 
-    // Signaal-console (voor recognize & translate, of voorluisteren)
-    if (step.type === 'recognize' || step.type === 'translate') {
+    // Signaal-console (voor visual_read, recognize & translate)
+    if (step.type === 'visual_read' || step.type === 'recognize' || step.type === 'translate') {
       const sigPanel = document.createElement('div');
       sigPanel.className = 'mc-signal-console';
 
-      if (isLampMode) {
+      if (step.type === 'visual_read') {
+        sigPanel.innerHTML = renderVisualMorseBlocksHtml(step.target);
+      } else if (isLampMode) {
         sigPanel.innerHTML = `
           <div class="mc-aldis-lamp${signalLit ? ' lit' : ''}" id="mc-lesson-lamp">
             <div class="mc-aldis-core"></div>
@@ -318,11 +364,17 @@ export function renderLessonView({
       playBtn.type = 'button';
       playBtn.id = 'mc-replay-signal-btn';
       playBtn.className = 'mc-btn mc-btn-primary';
-      playBtn.textContent = isPlayingSignal ? '🔊 Bezig met zenden…' : isOpticalOnly ? '💡 Flits opnieuw (R)' : '🔊 Speel signaal (R)';
+      playBtn.textContent = isPlayingSignal
+        ? '🔊 Bezig met zenden…'
+        : step.type === 'visual_read'
+          ? '🔊 Speel mee (R)'
+          : isOpticalOnly
+            ? '💡 Flits opnieuw (R)'
+            : '🔊 Speel signaal (R)';
       playBtn.addEventListener('click', onReplaySignal);
       sigControls.appendChild(playBtn);
 
-      if (!step.showIntroToken) {
+      if (step.type !== 'visual_read' && !step.showIntroToken) {
         const aidBtn = document.createElement('button');
         aidBtn.type = 'button';
         aidBtn.id = 'mc-visual-aid-btn';
@@ -335,11 +387,11 @@ export function renderLessonView({
 
       sigPanel.appendChild(sigControls);
 
-      if (showVisualAidForStep) {
-        const aidBox = document.createElement('div');
-        aidBox.className = 'mc-visual-aid-strip mc-mono';
-        aidBox.textContent = formatVisualMorse(encodeToMorse(step.target));
-        sigPanel.appendChild(aidBox);
+      if (step.type !== 'visual_read' && showVisualAidForStep) {
+        const aidWrap = document.createElement('div');
+        aidWrap.className = 'mc-visual-aid-wrap';
+        aidWrap.innerHTML = renderVisualMorseBlocksHtml(step.target, { compact: true });
+        sigPanel.appendChild(aidWrap);
       }
 
       stepCard.appendChild(sigPanel);
@@ -347,8 +399,9 @@ export function renderLessonView({
 
     // === INTERACTIE PER OPDRACHTTYPE ===
     const disabledByFeedback = Boolean(stepFeedback);
+    const hasChoices = Array.isArray(step.choices) && step.choices.length > 0;
 
-    if (step.type === 'recognize') {
+    if (step.type === 'recognize' || (step.type === 'visual_read' && hasChoices)) {
       const grid = document.createElement('div');
       grid.className = 'mc-choice-grid';
       (step.choices || []).forEach((choice, idx) => {
@@ -369,7 +422,7 @@ export function renderLessonView({
         grid.appendChild(btn);
       });
       stepCard.appendChild(grid);
-    } else if (step.type === 'translate') {
+    } else if (step.type === 'translate' || (step.type === 'visual_read' && !hasChoices)) {
       const form = document.createElement('form');
       form.className = 'mc-translate-form';
       form.addEventListener('submit', (ev) => {
@@ -384,7 +437,7 @@ export function renderLessonView({
       input.autocomplete = 'off';
       input.autocapitalize = 'characters';
       input.spellcheck = false;
-      input.placeholder = 'Typ de vertaling (bijv. SPL of QTH?)…';
+      input.placeholder = 'Typ de vertaling (bijv. MES, SPL of QTH?)…';
       input.value = draftInput;
       input.disabled = disabledByFeedback;
       input.addEventListener('input', (ev) => onUpdateDraftInput(ev.target.value.toUpperCase()));
@@ -466,12 +519,16 @@ export function renderLessonView({
                 : ''
             }
             <button type="button" class="mc-btn mc-btn-sm" id="mc-key-hear-example" title="Luister voorbeeldritme">🔊 Voorbeeld</button>
-            <button type="button" class="mc-btn mc-btn-sm${showVisualAidForStep ? ' mc-btn-active' : ''}" id="mc-key-aid-btn">👁 Ritme</button>
+            ${
+              step.showGuide
+                ? ''
+                : `<button type="button" class="mc-btn mc-btn-sm${showVisualAidForStep ? ' mc-btn-active' : ''}" id="mc-key-aid-btn">👁 Ritme</button>`
+            }
           </div>
         </div>
         ${
-          showVisualAidForStep
-            ? `<div class="mc-visual-aid-strip mc-mono">${formatVisualMorse(encodeToMorse(step.target))} · "${escapeMorseHtml(getTokenSoundSyllables(step.target) || 'per letter')}"</div>`
+          step.showGuide || showVisualAidForStep
+            ? renderVisualMorseBlocksHtml(step.target, { compact: true })
             : ''
         }
         <div class="mc-decoded-screen compact">
@@ -497,7 +554,8 @@ export function renderLessonView({
       `;
 
       keyArea.querySelector('#mc-key-hear-example').addEventListener('click', onReplaySignal);
-      keyArea.querySelector('#mc-key-aid-btn').addEventListener('click', onToggleVisualAid);
+      const keyAidBtn = keyArea.querySelector('#mc-key-aid-btn');
+      if (keyAidBtn) keyAidBtn.addEventListener('click', onToggleVisualAid);
 
       const padWrap = document.createElement('div');
       padWrap.className = 'mc-key-stage';

@@ -121,7 +121,7 @@ export async function mountMorseCode(
     commitProgressPct = 0;
   }
 
-  function updateLampDomInPlace(lit) {
+  function updateLampDomInPlace(lit, ev = null) {
     signalLit = lit;
     sandboxLampActive = lit;
     const ids = ['#mc-lesson-lamp', '#mc-carrier-display', '#mc-sandbox-lamp'];
@@ -131,6 +131,15 @@ export async function mountMorseCode(
     }
     const led = container.querySelector('.mc-carrier-led');
     if (led) led.classList.toggle('lit', lit);
+
+    // Synchroniseer individuele visuele punt/streep-blokken (1:3) met de audio
+    const vmEls = container.querySelectorAll('[data-morse-el]');
+    if (vmEls.length > 0) {
+      vmEls.forEach((node) => {
+        const isMatch = lit && ev && Number(node.getAttribute('data-morse-el')) === ev.elementIndex;
+        node.classList.toggle('active', Boolean(isMatch));
+      });
+    }
   }
 
   function findNextSequentialLevel(currentLevel) {
@@ -178,15 +187,20 @@ export async function mountMorseCode(
       qsb: lvl.qsb || 0,
       qrn: lvl.qrn || 0,
       silentOptical: isOpticalOnly,
-      onPulseChange: (lit) => {
-        updateLampDomInPlace(lit);
+      onPulseChange: (lit, ev) => {
+        updateLampDomInPlace(lit, ev);
       },
       onComplete: () => {
         isPlayingSignal = false;
-        updateLampDomInPlace(false);
+        updateLampDomInPlace(false, null);
         const btn = container.querySelector('#mc-replay-signal-btn');
         if (btn) {
-          btn.textContent = isOpticalOnly ? '💡 Flits opnieuw (R)' : '🔊 Speel signaal (R)';
+          btn.textContent =
+            step.type === 'visual_read'
+              ? '🔊 Speel mee (R)'
+              : isOpticalOnly
+                ? '💡 Flits opnieuw (R)'
+                : '🔊 Speel signaal (R)';
         }
         const statusEl = container.querySelector('.mc-carrier-status');
         if (statusEl) statusEl.textContent = 'STANDBY';
@@ -201,9 +215,12 @@ export async function mountMorseCode(
     showDossier = false;
     view = 'lesson';
     render();
-    // Auto-speel bij luister/vertaal-stappen na korte pauze
+    // Auto-speel bij visueel-lezen, luister- en vertaalstappen na korte pauze
     const firstStep = getCurrentLessonStep(session);
-    if (firstStep && (firstStep.type === 'recognize' || firstStep.type === 'translate')) {
+    if (
+      firstStep &&
+      (firstStep.type === 'visual_read' || firstStep.type === 'recognize' || firstStep.type === 'translate')
+    ) {
       setTimeout(() => {
         if (view === 'lesson' && session?.level?.id === level.id) {
           playCurrentStepSignal({ countAsExtra: false });
@@ -317,7 +334,10 @@ export async function mountMorseCode(
 
     render();
     const nextStep = getCurrentLessonStep(session);
-    if (nextStep && (nextStep.type === 'recognize' || nextStep.type === 'translate')) {
+    if (
+      nextStep &&
+      (nextStep.type === 'visual_read' || nextStep.type === 'recognize' || nextStep.type === 'translate')
+    ) {
       setTimeout(() => {
         if (view === 'lesson' && session?.phase !== 'summary' && !stepFeedback) {
           playCurrentStepSignal({ countAsExtra: false });
@@ -903,9 +923,9 @@ export async function mountMorseCode(
       return;
     }
 
-    if (step.type === 'recognize' && !isTypingInField) {
+    if ((step.type === 'recognize' || step.type === 'visual_read') && Array.isArray(step.choices) && !isTypingInField) {
       const idx = Number(ev.key) - 1;
-      if (idx >= 0 && idx < (step.choices || []).length) {
+      if (idx >= 0 && idx < step.choices.length) {
         ev.preventDefault();
         finalizeAnswerEvaluation({ answer: step.choices[idx] });
       }

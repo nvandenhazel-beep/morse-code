@@ -65,6 +65,7 @@ export function buildSignalTimeline(text, { charWpm = 18, farnsworthWpm = charWp
   const events = [];
 
   let cursor = Math.max(0, Number(leadInMs) || 0);
+  let elementIndex = 0;
 
   for (let tIdx = 0; tIdx < tokens.length; tIdx += 1) {
     const tok = tokens[tIdx];
@@ -85,11 +86,13 @@ export function buildSignalTimeline(text, { charWpm = 18, farnsworthWpm = charWp
       events.push({
         token: tok,
         tokenIndex: tIdx,
+        elementIndex,
         symbol,
         startMs: cursor,
         endMs: cursor + durationMs,
         durationMs,
       });
+      elementIndex += 1;
       cursor += durationMs;
       if (eIdx < pattern.length - 1) {
         cursor += timing.intraElementGapMs;

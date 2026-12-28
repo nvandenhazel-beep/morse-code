@@ -65,3 +65,22 @@ test('making a mistake enters drill round at end and requires clean replay (pass
   assert.equal(s.result.stars, 0);
   assert.equal(s.result.drillCount, 1);
 });
+
+test('visual_read steps score 3 stars cleanly without visual-aid penalty', () => {
+  const visualLevel = {
+    id: 'w1-vis',
+    worldId: 'world-1',
+    title: 'Visual Drill',
+    steps: [
+      { id: 'v1', type: 'visual_read', target: 'K', answer: 'K', choices: ['K', 'M', 'U'] },
+      { id: 'v2', type: 'visual_read', target: 'MES', answer: 'MES' },
+    ],
+  };
+  let s = createLessonSession(visualLevel);
+  s = submitLessonAnswer(s, { answer: 'K' });
+  s = submitLessonAnswer(s, { answer: 'MES' });
+  assert.equal(s.phase, 'summary');
+  assert.equal(s.result.passed, true);
+  assert.equal(s.result.stars, 3);
+  assert.equal(s.visualAidUsedCount, 0);
+});

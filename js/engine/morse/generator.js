@@ -106,13 +106,12 @@ export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = cre
   const steps = [
     {
       id: `end-${seed}-1`,
-      type: 'recognize',
-      prompt: isLamp ? 'Lees het lichtsignaal op de seinlamp' : 'Herken dit teken op gehoor',
+      type: 'visual_read',
+      prompt: 'Lees de punten & strepen en kies het juiste teken',
       target: t1,
       answer: t1,
       focusToken: t1,
       choices: buildChoices(rng, t1, cfg.tokens, 4),
-      lampOnly: false,
       showLamp: isLamp,
     },
     {
