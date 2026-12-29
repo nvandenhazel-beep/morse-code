@@ -2,8 +2,8 @@
 
 **Morse-Code** is een interactieve, donkere studio/radio casual microlearning-game voor het **herkennen**, **vertalen** en **zelf uitsturen** van hedendaagse Internationale Morsecode (**ITU-R M.1677-1**), ontworpen als los speelbare webapplicatie (desktop & mobiel) én als host-overlay-module voor de *Casual Games*-suite.
 
-> **Alle rechten voorbehouden (geen open source).**
-> Deze repository is openbaar deelbaar om in te zien, maar de broncode mag niet zonder uitdrukkelijke toestemming van de eigenaar worden gekopieerd, verspreid of commercieel hergebruikt.
+> **Alle rechten voorbehouden (privé-repository, geen open source).**
+> Deze repository is privé; de broncode mag niet zonder uitdrukkelijke toestemming van de eigenaar worden gekopieerd, verspreid of commercieel hergebruikt.
 
 ## Inhoud & Speldidactiek
 - **30 campagnelevels** verspreid over **5 hedendaagse werelden** (6 levels per wereld, opgebouwd volgens **Zaagtandcurve** & ***Kishōtenketsu*** met FTUE, *worked examples*, bruglevels en storings-/twistlevels):
