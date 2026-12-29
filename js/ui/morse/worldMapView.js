@@ -232,7 +232,7 @@ export function renderMorseWorldMapView({
     // Per-teken Meesterschaps-heatmap
     const heatmapWrap = document.createElement('div');
     heatmapWrap.className = 'mc-heatmap-wrap';
-    const heatTokens = [...KOCH_ORDER, '.', ',', '?', '/', '@', '<SOS>', '<AR>', '<SK>'];
+    const heatTokens = [...KOCH_ORDER, '.', ',', '?', '/', '@', '<SOS>', '<AR>', '<SK>', '<KN>', '<BT>'];
     heatmapWrap.innerHTML = `
       <div class="mc-heatmap-head">
         <span><strong>Teken-Meesterschap (Heatmap)</strong> — klik op een teken in het Seindossier om te luisteren</span>

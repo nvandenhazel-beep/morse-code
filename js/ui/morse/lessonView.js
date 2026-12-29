@@ -39,7 +39,7 @@ function renderVisualMorseBlocksHtml(targetText, { compact = false } = {}) {
 
   for (const tok of tokens) {
     if (tok === ' ') {
-      groups.push('<span class="mc-vm-word-sep" aria-hidden="true">/</span>');
+      groups.push('<span class="mc-vm-word-sep" aria-label="woordspatie"></span>');
       continue;
     }
     const pat = getMorsePattern(tok) || '';
@@ -107,6 +107,7 @@ export function renderLessonView({
   onKeyUp,
   onKeyBackspace,
   onKeyCommitChar,
+  onKeyInsertSpace,
   onSubmitKeySend,
   onAdvanceAfterFeedback,
   onRestartLevel,
@@ -119,6 +120,8 @@ export function renderLessonView({
   const step = getCurrentLessonStep(session);
   const isDrill = session.phase === 'drill';
   const effectiveToneHz = level.toneHz || toneHz;
+  const displayMistakes =
+    session.mistakes + (session.phase === 'main' && stepFeedback && !stepFeedback.correct ? 1 : 0);
 
   // 1. Topbar
   const topbar = document.createElement('header');
@@ -141,6 +144,7 @@ export function renderLessonView({
       <strong>${world ? `Wereld ${world.order}` : 'Eindeloos'} · ${escapeMorseHtml(level.title)}</strong>
       ${level.arcRole ? `<span class="mc-arc-badge">${escapeMorseHtml(level.arcRole)}</span>` : ''}
       ${level.toneHz ? `<span class="mc-freq-badge">${level.toneHz} Hz</span>` : ''}
+      ${level.lampMode === 'optical_only' ? '<span class="mc-fx-badge">EMCON · Alleen licht</span>' : ''}
       ${level.qsb ? `<span class="mc-fx-badge">QSB Fading</span>` : ''}
       ${level.qrn ? `<span class="mc-fx-badge">QRN Ruis</span>` : ''}
     </div>
@@ -152,11 +156,11 @@ export function renderLessonView({
 
   const statusChip = document.createElement('div');
   statusChip.id = 'mc-mistake-chip';
-  statusChip.className = `mc-status-chip ${session.mistakes === 0 ? 'clean' : 'has-mistakes'}`;
+  statusChip.className = `mc-status-chip ${displayMistakes === 0 ? 'clean' : 'has-mistakes'}`;
   statusChip.innerHTML =
-    session.mistakes === 0
+    displayMistakes === 0
       ? '<span class="mc-led-dot green"></span> 0 fouten · Foutloos'
-      : `<span class="mc-led-dot amber"></span> ${session.mistakes} fout${session.mistakes === 1 ? '' : 'en'} · Herhaalronde volgt`;
+      : `<span class="mc-led-dot amber"></span> ${displayMistakes} fout${displayMistakes === 1 ? '' : 'en'} · Herhaalronde volgt`;
   right.appendChild(statusChip);
 
   const dossierBtn = document.createElement('button');
@@ -245,7 +249,7 @@ export function renderLessonView({
     <div class="mc-panel-section">
       <div class="mc-kicker">3-Sterren Kwaliteit</div>
       <ul class="mc-quality-list">
-        <li class="${session.mistakes === 0 ? 'ok' : 'warn'}">${session.mistakes === 0 ? '✓' : '↻'} 0 fouten in hoofdronde (vereist)</li>
+        <li class="${displayMistakes === 0 ? 'ok' : 'warn'}">${displayMistakes === 0 ? '✓' : '↻'} 0 fouten in hoofdronde (vereist)</li>
         <li class="${session.visualAidUsedCount === 0 ? 'ok' : 'muted'}">${session.visualAidUsedCount === 0 ? '✓' : '·'} Geen visuele punt-streep spiek-hulp</li>
         <li class="${!session.dossierOpened && session.hintsUsedCount === 0 ? 'ok' : 'muted'}">${!session.dossierOpened && session.hintsUsedCount === 0 ? '✓' : '·'} Zonder Seindossier / hint</li>
       </ul>
@@ -286,6 +290,9 @@ export function renderLessonView({
   if (step && session.phase !== 'summary') {
     const isLampMode = Boolean(step.showLamp || step.lampOnly || level.lampMode);
     const isOpticalOnly = Boolean(step.lampOnly || level.lampMode === 'optical_only');
+    const hasChoices = Array.isArray(step.choices) && step.choices.length > 0;
+    const isTextInputStep = step.type === 'translate' || (step.type === 'visual_read' && !hasChoices);
+    const replayShortcutLabel = isTextInputStep ? 'Alt+R' : 'R';
     const stepCard = document.createElement('div');
     stepCard.className = 'mc-studio-card mc-step-card';
 
@@ -318,12 +325,22 @@ export function renderLessonView({
       step.type === 'visual_read'
         ? 'MORSE LEZEN · ZIEN + HOREN'
         : step.type === 'recognize'
-          ? 'HERKENNEN · GEHOOR'
+          ? isOpticalOnly
+            ? 'HERKENNEN · SEINLAMP (EMCON)'
+            : isLampMode
+              ? 'HERKENNEN · SEINLAMP + GEHOOR'
+              : 'HERKENNEN · GEHOOR'
           : step.type === 'translate'
-            ? 'VERTALEN · GEHOOR'
+            ? isOpticalOnly
+              ? 'VERTALEN · SEINLAMP (EMCON)'
+              : isLampMode
+                ? 'VERTALEN · SEINLAMP + GEHOOR'
+                : 'VERTALEN · GEHOOR'
             : step.type === 'build_code'
               ? 'RITME BOUWEN'
-              : 'ZELF UITSTUREN (STRAIGHT KEY)';
+              : isOpticalOnly
+                ? 'OPTISCH SEINEN (EMCON)'
+                : 'ZELF UITSTUREN (STRAIGHT KEY)';
 
     promptHead.innerHTML = `
       <span class="mc-step-type-badge ${step.type}">${typeLabel}</span>
@@ -365,12 +382,14 @@ export function renderLessonView({
       playBtn.id = 'mc-replay-signal-btn';
       playBtn.className = 'mc-btn mc-btn-primary';
       playBtn.textContent = isPlayingSignal
-        ? '🔊 Bezig met zenden…'
+        ? isOpticalOnly
+          ? '💡 Bezig met flitsen…'
+          : '🔊 Bezig met zenden…'
         : step.type === 'visual_read'
-          ? '🔊 Speel mee (R)'
+          ? `🔊 Speel mee (${replayShortcutLabel})`
           : isOpticalOnly
-            ? '💡 Flits opnieuw (R)'
-            : '🔊 Speel signaal (R)';
+            ? `💡 Flits opnieuw (${replayShortcutLabel})`
+            : `🔊 Speel signaal (${replayShortcutLabel})`;
       playBtn.addEventListener('click', onReplaySignal);
       sigControls.appendChild(playBtn);
 
@@ -399,7 +418,6 @@ export function renderLessonView({
 
     // === INTERACTIE PER OPDRACHTTYPE ===
     const disabledByFeedback = Boolean(stepFeedback);
-    const hasChoices = Array.isArray(step.choices) && step.choices.length > 0;
 
     if (step.type === 'recognize' || (step.type === 'visual_read' && hasChoices)) {
       const grid = document.createElement('div');
@@ -503,6 +521,8 @@ export function renderLessonView({
       const decodedSoFar = keyerGetDecodedText(keyerState);
       const lastPulse = keyerState.allPulses[keyerState.allPulses.length - 1] || null;
       const isSingleToken = !String(step.target).includes(' ') && (String(step.target).length === 1 || String(step.target).startsWith('<'));
+      const hasWordSpaceTarget = String(step.target).includes(' ');
+      const submittedDecoded = stepFeedback ? stepFeedback.actualAnswer || decodedSoFar : decodedSoFar;
 
       const keyArea = document.createElement('div');
       keyArea.className = 'mc-keysend-area';
@@ -534,19 +554,23 @@ export function renderLessonView({
         <div class="mc-decoded-screen compact">
           <div class="mc-decoded-row">
             <span class="mc-muted">Ingevoerd:</span>
-            <strong class="mc-mono mc-decoded-live" id="mc-key-decoded-live">${decodedSoFar ? escapeMorseHtml(decodedSoFar) : '—'}</strong>
-          </div>
-          <div class="mc-decoded-row">
-            <span class="mc-muted">Lopend teken:</span>
-            <strong class="mc-mono mc-pulse-live" id="mc-key-pulse-live">${currentPat ? formatVisualMorse(currentPat) : '·'}</strong>
-            ${
-              lastPulse
-                ? `<span class="mc-pulse-chip ${lastPulse.symbol === '-' ? 'dah' : 'dit'}">${lastPulse.durationMs} ms (${lastPulse.symbol === '-' ? 'dah' : 'dit'})</span>`
-                : ''
-            }
+            <strong class="mc-mono mc-decoded-live" id="mc-key-decoded-live">${submittedDecoded ? escapeMorseHtml(submittedDecoded) : '—'}</strong>
           </div>
           ${
-            commitProgressPct > 0
+            stepFeedback
+              ? ''
+              : `<div class="mc-decoded-row">
+                  <span class="mc-muted">Lopend teken:</span>
+                  <strong class="mc-mono mc-pulse-live" id="mc-key-pulse-live">${currentPat ? formatVisualMorse(currentPat) : '·'}</strong>
+                  ${
+                    lastPulse
+                      ? `<span class="mc-pulse-chip ${lastPulse.symbol === '-' ? 'dah' : 'dit'}">${lastPulse.durationMs} ms (${lastPulse.symbol === '-' ? 'dah' : 'dit'})</span>`
+                      : ''
+                  }
+                </div>`
+          }
+          ${
+            commitProgressPct > 0 && !stepFeedback
               ? `<div class="mc-commit-track"><div class="mc-commit-fill" style="width:${commitProgressPct}%"></div></div>`
               : ''
           }
@@ -602,6 +626,17 @@ export function renderLessonView({
         commitBtn.disabled = disabledByFeedback || !currentPat;
         commitBtn.addEventListener('click', onKeyCommitChar);
         keyActions.appendChild(commitBtn);
+      }
+
+      if (hasWordSpaceTarget && onKeyInsertSpace) {
+        const spaceBtn = document.createElement('button');
+        spaceBtn.type = 'button';
+        spaceBtn.id = 'mc-key-space';
+        spaceBtn.className = 'mc-btn';
+        spaceBtn.textContent = 'Woordspatie';
+        spaceBtn.disabled = disabledByFeedback || (!currentPat && !decodedSoFar);
+        spaceBtn.addEventListener('click', onKeyInsertSpace);
+        keyActions.appendChild(spaceBtn);
       }
 
       const backKeyBtn = document.createElement('button');

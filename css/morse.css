@@ -172,6 +172,7 @@ body {
   font-weight: 600;
   padding: 8px 13px;
   border-radius: var(--mc-radius-sm);
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -980,10 +981,17 @@ body {
 }
 
 .mc-vm-word-sep {
-  font-family: var(--mc-font-mono);
-  font-size: 20px;
-  color: var(--mc-ink-dim);
-  padding: 0 4px;
+  display: inline-block;
+  width: 2px;
+  height: 30px;
+  margin: 0 8px;
+  border-left: 2px dashed #475569;
+  opacity: 0.75;
+}
+
+.mc-visual-morse-stage.compact .mc-vm-word-sep {
+  height: 22px;
+  margin: 0 6px;
 }
 
 .mc-vm-el {
@@ -1990,6 +1998,11 @@ body {
   .mc-workbench-layout,
   .mc-workbench-layout.with-inspector {
     grid-template-columns: 1fr;
+    padding: 14px 12px 32px;
+    gap: 14px;
+  }
+  .mc-lesson-stage {
+    order: -1;
   }
   .mc-sandbox-layout {
     grid-template-columns: 1fr;
@@ -2001,7 +2014,26 @@ body {
 
 @media (max-width: 600px) {
   .mc-topbar {
-    padding: 10px 14px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .mc-topbar-actions {
+    gap: 6px;
+  }
+  .mc-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .mc-lesson-head-title {
+    font-size: 13.5px;
+    gap: 5px;
+  }
+  .mc-status-chip {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .mc-lesson-progress-bar {
+    padding: 8px 12px 10px;
   }
   .mc-hero-bar {
     padding: 16px;
@@ -2020,9 +2052,12 @@ body {
     display: none;
   }
   .mc-studio-card {
-    padding: 16px;
+    padding: 15px;
+  }
+  .mc-step-prompt {
+    font-size: 18px;
   }
   .mc-straight-key {
-    min-height: 132px;
+    min-height: 124px;
   }
 }

@@ -2031,6 +2031,36 @@
       {
         "id": "w5-l1-3",
         "type": "visual_read",
+        "prompt": "De punt: drie keer afwisselend punt-streep (·—·—·—)",
+        "target": ".",
+        "answer": ".",
+        "focusToken": ".",
+        "choices": [
+          ".",
+          ",",
+          "?",
+          "/"
+        ],
+        "showIntroToken": "."
+      },
+      {
+        "id": "w5-l1-4",
+        "type": "visual_read",
+        "prompt": "De komma: twee strepen · twee punten · twee strepen (——··——)",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ",",
+          ".",
+          "?",
+          "@"
+        ],
+        "showIntroToken": ","
+      },
+      {
+        "id": "w5-l1-5",
+        "type": "visual_read",
         "prompt": "Prosign: einde bericht (<AR>)",
         "target": "<AR>",
         "answer": "<AR>",
@@ -2044,7 +2074,7 @@
         "showIntroToken": "<AR>"
       },
       {
-        "id": "w5-l1-4",
+        "id": "w5-l1-6",
         "type": "visual_read",
         "prompt": "Prosign: einde verbinding (<SK>)",
         "target": "<SK>",
@@ -2059,7 +2089,7 @@
         "showIntroToken": "<SK>"
       },
       {
-        "id": "w5-l1-5",
+        "id": "w5-l1-7",
         "type": "build_code",
         "prompt": "Bouw het ritme van het vraagteken \"?\"",
         "target": "?",
@@ -2068,7 +2098,7 @@
         "focusToken": "?"
       },
       {
-        "id": "w5-l1-6",
+        "id": "w5-l1-8",
         "type": "key_send",
         "prompt": "Sein het prosign \"<AR>\" aaneengesloten",
         "target": "<AR>",

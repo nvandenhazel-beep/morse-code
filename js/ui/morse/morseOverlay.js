@@ -142,6 +142,17 @@ export async function mountMorseCode(
     }
   }
 
+  function resetScrollPosition() {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    if (container) {
+      container.scrollTop = 0;
+      const frame = container.closest?.('.mc-overlay-frame');
+      if (frame) frame.scrollTop = 0;
+    }
+  }
+
   function findNextSequentialLevel(currentLevel) {
     if (!currentLevel || currentLevel.endless) return null;
     const idx = levels.findIndex((l) => l.id === currentLevel.id);
@@ -178,6 +189,9 @@ export async function mountMorseCode(
       leadInMs: 60,
     });
     const isOpticalOnly = Boolean(step.lampOnly || lvl.lampMode === 'optical_only');
+    const hasChoices = Array.isArray(step.choices) && step.choices.length > 0;
+    const shortcutLabel =
+      step.type === 'translate' || (step.type === 'visual_read' && !hasChoices) ? 'Alt+R' : 'R';
 
     isPlayingSignal = true;
     render();
@@ -197,10 +211,10 @@ export async function mountMorseCode(
         if (btn) {
           btn.textContent =
             step.type === 'visual_read'
-              ? '🔊 Speel mee (R)'
+              ? `🔊 Speel mee (${shortcutLabel})`
               : isOpticalOnly
-                ? '💡 Flits opnieuw (R)'
-                : '🔊 Speel signaal (R)';
+                ? `💡 Flits opnieuw (${shortcutLabel})`
+                : `🔊 Speel signaal (${shortcutLabel})`;
         }
         const statusEl = container.querySelector('.mc-carrier-status');
         if (statusEl) statusEl.textContent = 'STANDBY';
@@ -215,6 +229,7 @@ export async function mountMorseCode(
     showDossier = false;
     view = 'lesson';
     render();
+    resetScrollPosition();
     // Auto-speel bij visueel-lezen, luister- en vertaalstappen na korte pauze
     const firstStep = getCurrentLessonStep(session);
     if (
@@ -290,6 +305,12 @@ export async function mountMorseCode(
 
     pendingStepCommit = { answer, passedOverride, keyingQuality, feedback: stepFeedback };
     render();
+    requestAnimationFrame(() => {
+      const fbEl = container.querySelector('#mc-step-feedback');
+      if (fbEl && typeof fbEl.scrollIntoView === 'function') {
+        fbEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
   }
 
   function advanceAfterFeedback() {
@@ -333,6 +354,7 @@ export async function mountMorseCode(
     }
 
     render();
+    resetScrollPosition();
     const nextStep = getCurrentLessonStep(session);
     if (
       nextStep &&
@@ -381,6 +403,7 @@ export async function mountMorseCode(
       step?.type === 'key_send' &&
       !target.startsWith('<') &&
       target.length > 1;
+    const lessonHasWordSpace = isMultiCharLesson && target.includes(' ');
 
     // Auto-commit teken na letterpauze in Sandbox en bij meer-letterige woorden in les
     if (view === 'sandbox' || isMultiCharLesson) {
@@ -391,7 +414,7 @@ export async function mountMorseCode(
         commitTimer = null;
         render();
 
-        if (view === 'sandbox') {
+        if (view === 'sandbox' || lessonHasWordSpace) {
           wordSpaceTimer = setTimeout(() => {
             keyerState = keyerInsertWordSpace(keyerState);
             wordSpaceTimer = null;
@@ -596,6 +619,7 @@ export async function mountMorseCode(
           resetStepLocalState();
           view = 'sandbox';
           render();
+          resetScrollPosition();
         },
         onOpenDossier: (wId) => {
           dossierWorldId = wId || 'world-1';
@@ -659,6 +683,7 @@ export async function mountMorseCode(
           clearKeyerTimers();
           view = 'map';
           render();
+          resetScrollPosition();
         },
         onToggleAudio: () => {
           const m = audio.toggleMute();
@@ -755,6 +780,7 @@ export async function mountMorseCode(
         resetStepLocalState();
         view = 'map';
         render();
+        resetScrollPosition();
       },
       onToggleDossier: () => {
         showDossier = !showDossier;
@@ -832,6 +858,17 @@ export async function mountMorseCode(
         keyerState = keyerCommitCurrent(keyerState, expectedToks[idx] || null);
         render();
       },
+      onKeyInsertSpace: () => {
+        clearKeyerTimers();
+        const step = getCurrentLessonStep(session);
+        const expectedToks = String(step?.target || '').match(/<[A-Z]+>|[^\s]/g) || [];
+        const idx = keyerState.decodedTokens.filter((t) => t !== ' ').length;
+        if (keyerGetCurrentPattern(keyerState)) {
+          keyerState = keyerCommitCurrent(keyerState, expectedToks[idx] || null);
+        }
+        keyerState = keyerInsertWordSpace(keyerState);
+        render();
+      },
       onSubmitKeySend: handleSubmitKeySend,
       onAdvanceAfterFeedback: advanceAfterFeedback,
       onRestartLevel: () => {
@@ -859,7 +896,7 @@ export async function mountMorseCode(
     }
   }
 
-  // Globale toetsenbord-sneltoetsen (Space voor Straight Key, R voor replay, 1-4 voor keuzes, Enter, Esc)
+  // Globale toetsenbord-sneltoetsen (Space voor Straight Key, R / Alt+R voor replay, 1-4 voor keuzes, Enter, Esc)
   function onWindowKeyDown(ev) {
     const tag = ev.target?.tagName;
     const isTypingInField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
@@ -917,7 +954,7 @@ export async function mountMorseCode(
       return;
     }
 
-    if ((ev.key === 'r' || ev.key === 'R') && !isTypingInField) {
+    if ((ev.key === 'r' || ev.key === 'R') && (ev.altKey || !isTypingInField)) {
       ev.preventDefault();
       playCurrentStepSignal({ countAsExtra: true });
       return;

@@ -46,6 +46,7 @@ def main() -> int:
     world_ids = {w["id"] for w in worlds}
     seen_ids: set[str] = set()
     unlocked_tokens: set[str] = set()
+    practiced_tokens: set[str] = set()
     prev_id: str | None = None
 
     for idx, lvl in enumerate(levels):
@@ -93,6 +94,8 @@ def main() -> int:
                     errors.append(f"{sid}: ongeldig ITU-teken '{tok}' in target '{target}'")
                 elif tok not in unlocked_tokens:
                     errors.append(f"{sid}: teken '{tok}' in target '{target}' nog niet vrijgespeeld bij {lid}")
+                else:
+                    practiced_tokens.add(tok)
 
             if stype == "recognize" or (stype == "visual_read" and step.get("choices") is not None):
                 choices = step.get("choices", [])
@@ -107,11 +110,14 @@ def main() -> int:
                 if not exp or (real and exp != real):
                     errors.append(f"{sid}: expectedMorse '{exp}' komt niet overeen met ITU '{real}'")
 
-    # Controleer dat alle 26 letters + 10 cijfers + prosigns zijn vrijgespeeld
+    # Controleer dat alle 26 letters + 10 cijfers + prosigns zijn vrijgespeeld én geoefend
     expected_core = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") | {".", ",", "?", "/", "@", "<SOS>", "<AR>", "<SK>", "<KN>", "<BT>"}
     missing_core = sorted(expected_core - unlocked_tokens)
     if missing_core:
         errors.append(f"Niet alle kerntekens vrijgespeeld over de 30 levels: {missing_core}")
+    unpracticed = sorted(expected_core - practiced_tokens)
+    if unpracticed:
+        errors.append(f"Niet alle kerntekens actief geoefend in de 30 levels: {unpracticed}")
 
     if not dictionary.get("qCodes") or not dictionary.get("beacons"):
         errors.append("dictionary.json mist qCodes of beacons")

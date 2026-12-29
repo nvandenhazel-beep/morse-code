@@ -108,7 +108,12 @@ export function evaluateMorseQuality(session) {
 
   if (session.visualAidUsedCount > 0) {
     penalties += 1;
-    tips.push('Speel zonder visuele punt-streep spiek-hulp (luister op klankbeeld) voor 3 sterren.');
+    const isOptical = session.level?.lampMode === 'optical_only';
+    tips.push(
+      isOptical
+        ? 'Speel zonder visuele punt-streep spiek-hulp (lees rechtstreeks van de seinlamp) voor 3 sterren.'
+        : 'Speel zonder visuele punt-streep spiek-hulp (luister op klankbeeld) voor 3 sterren.'
+    );
   }
 
   if (session.dossierOpened) {
