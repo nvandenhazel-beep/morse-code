@@ -1004,13 +1004,21 @@ export async function mountMorseCode(
       return;
     }
 
-    if ((ev.key === 'r' || ev.key === 'R') && (ev.altKey || !isTypingInField)) {
+    if (
+      (ev.key === 'r' || ev.key === 'R') &&
+      (ev.altKey || !isTypingInField) &&
+      (step.type === 'visual_read' || step.type === 'recognize' || step.type === 'translate' || step.type === 'key_send')
+    ) {
       ev.preventDefault();
       playCurrentStepSignal({ countAsExtra: true });
       return;
     }
 
-    if ((step.type === 'recognize' || step.type === 'visual_read') && Array.isArray(step.choices) && !isTypingInField) {
+    if (
+      (step.type === 'recognize' || step.type === 'visual_read' || step.type === 'pattern_pick') &&
+      Array.isArray(step.choices) &&
+      !isTypingInField
+    ) {
       const idx = Number(ev.key) - 1;
       if (idx >= 0 && idx < step.choices.length) {
         ev.preventDefault();

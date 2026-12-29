@@ -83,23 +83,24 @@ function buildChoices(rng, correct, pool, count = 4) {
 }
 
 /**
- * Genereert een deterministisch eindeloos ticket (6 gevarieerde micro-opdrachten) voor een wereld.
+ * Genereert een deterministisch eindeloos ticket (10 gevarieerde micro-opdrachten over alle 6 variaties) voor een wereld.
  */
 export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = createRng, progress = null) {
   const cfg = ENDLESS_WORLD_POOLS[worldId] || ENDLESS_WORLD_POOLS['world-1'];
   const rng = rngFactory(`morse:${worldId}:${seed}`);
 
   // Prioriteer zwakkere tekens voor spaced retrieval
-  const weak = progress ? pickWeakTokens(progress, cfg.tokens, 4) : [];
+  const weak = progress ? pickWeakTokens(progress, cfg.tokens, 5) : [];
   const tokenPool = [...new Set([...weak, ...rng.shuffle(cfg.tokens)])];
   const wordPool = rng.shuffle(cfg.words);
 
   const t1 = tokenPool[0] || cfg.tokens[0];
   const t2 = tokenPool[1] || cfg.tokens[1 % cfg.tokens.length];
+  const t3 = tokenPool[2] || cfg.tokens[2 % cfg.tokens.length];
   const w1 = wordPool[0] || 'SOS';
   const w2 = wordPool[1] || wordPool[0] || 'CQ';
-  const t3 = tokenPool[2] || cfg.tokens[2 % cfg.tokens.length];
   const w3 = wordPool[2] || w1;
+  const sendWord = w2.length <= 4 ? w2 : w3.slice(0, 3);
 
   const isLamp = cfg.mode === 'lamp';
 
@@ -116,22 +117,22 @@ export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = cre
     },
     {
       id: `end-${seed}-2`,
-      type: 'recognize',
-      prompt: isLamp ? 'Welk teken flitst hier over de brug?' : 'Welk klankbeeld hoor je?',
+      type: 'pattern_pick',
+      prompt: `Welk punt-streep patroon hoort bij "${t2}"?`,
       target: t2,
       answer: t2,
       focusToken: t2,
       choices: buildChoices(rng, t2, cfg.tokens, 4),
-      lampOnly: false,
-      showLamp: isLamp,
     },
     {
       id: `end-${seed}-3`,
-      type: 'translate',
-      prompt: 'Vertaal het ontvangen signaal',
-      target: w1,
-      answer: w1,
-      focusToken: w1,
+      type: 'recognize',
+      prompt: isLamp ? 'Welk teken flitst hier over de brug?' : 'Welk klankbeeld hoor je?',
+      target: t1,
+      answer: t1,
+      focusToken: t1,
+      choices: buildChoices(rng, t1, cfg.tokens, 4),
+      lampOnly: false,
       showLamp: isLamp,
     },
     {
@@ -154,11 +155,49 @@ export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = cre
     },
     {
       id: `end-${seed}-6`,
+      type: 'translate',
+      prompt: 'Vertaal het ontvangen signaal',
+      target: w1,
+      answer: w1,
+      focusToken: w1,
+      showLamp: isLamp,
+    },
+    {
+      id: `end-${seed}-7`,
+      type: 'pattern_pick',
+      prompt: `Kies het juiste patroon voor "${t3}"`,
+      target: t3,
+      answer: t3,
+      focusToken: t3,
+      choices: buildChoices(rng, t3, cfg.tokens, 4),
+    },
+    {
+      id: `end-${seed}-8`,
+      type: 'recognize',
+      prompt: isLamp ? 'Herken dit lichtsignaal' : 'Herken dit tweede teken op gehoor',
+      target: t2,
+      answer: t2,
+      focusToken: t2,
+      choices: buildChoices(rng, t2, cfg.tokens, 4),
+      lampOnly: false,
+      showLamp: isLamp,
+    },
+    {
+      id: `end-${seed}-9`,
+      type: 'build_code',
+      prompt: `Bouw nu zelf het ritme van "${t2}"`,
+      target: t2,
+      answer: t2,
+      expectedMorse: getMorsePattern(t2) || '.-',
+      focusToken: t2,
+    },
+    {
+      id: `end-${seed}-10`,
       type: 'key_send',
-      prompt: `Sluit het ticket af: sein "${w2.length <= 4 ? w2 : w3.slice(0, 3)}"`,
-      target: w2.length <= 4 ? w2 : w3.slice(0, 3),
-      answer: w2.length <= 4 ? w2 : w3.slice(0, 3),
-      focusToken: w2.length <= 4 ? w2 : w3.slice(0, 3),
+      prompt: `Sluit het ticket af: sein "${sendWord}"`,
+      target: sendWord,
+      answer: sendWord,
+      focusToken: sendWord,
       showLamp: isLamp,
     },
   ];
@@ -170,7 +209,7 @@ export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = cre
     endless: true,
     seed,
     title: `${cfg.title} #${seed - 1000}`,
-    missionGoal: 'Voltooi 6 wisselende signalen (herkennen, vertalen & seinen) foutloos voor je reeks.',
+    missionGoal: 'Voltooi 10 gevarieerde signalen (lezen, patroon kiezen, luisteren, bouwen, vertalen & seinen) foutloos voor je reeks.',
     scenario: cfg.scenario,
     completionEffect: cfg.completionEffect,
     charWpm: cfg.charWpm,

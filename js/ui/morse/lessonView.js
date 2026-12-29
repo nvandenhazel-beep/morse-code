@@ -32,7 +32,7 @@ function renderBigStarsHtml(stars) {
  * Rendert proportionele 1:3 visuele Morse-blokken (ronde groene dit, brede amber dah)
  * gegroepeerd per teken, met data-morse-el indices voor live audio-synchronisatie.
  */
-function renderVisualMorseBlocksHtml(targetText, { compact = false } = {}) {
+function renderVisualMorseBlocksHtml(targetText, { compact = false, asCard = false } = {}) {
   const tokens = tokenizeMorseText(targetText);
   let elIdx = 0;
   const groups = [];
@@ -49,12 +49,17 @@ function renderVisualMorseBlocksHtml(targetText, { compact = false } = {}) {
       .map((sym) => {
         const cls = sym === '-' ? 'dah' : 'dit';
         const label = sym === '-' ? 'dah (lang)' : 'dit (kort)';
-        const html = `<span class="mc-vm-el ${cls}" data-morse-el="${elIdx}" aria-label="${label}"></span>`;
+        const dataAttr = asCard ? '' : ` data-morse-el="${elIdx}"`;
+        const html = `<span class="mc-vm-el ${cls}"${dataAttr} aria-label="${label}"></span>`;
         elIdx += 1;
         return html;
       })
       .join('');
     groups.push(`<span class="mc-vm-char-group">${elsHtml}</span>`);
+  }
+
+  if (asCard) {
+    return `<div class="mc-pattern-blocks" aria-label="Morse-patroon">${groups.join('')}</div>`;
   }
 
   return `
@@ -339,23 +344,25 @@ export function renderLessonView({
     const typeLabel =
       step.type === 'visual_read'
         ? 'MORSE LEZEN · ZIEN + HOREN'
-        : step.type === 'recognize'
-          ? isOpticalOnly
-            ? 'HERKENNEN · SEINLAMP (EMCON)'
-            : isLampMode
-              ? 'HERKENNEN · SEINLAMP + GEHOOR'
-              : 'HERKENNEN · GEHOOR'
-          : step.type === 'translate'
+        : step.type === 'pattern_pick'
+          ? 'PATROON KIEZEN · TEKST → MORSE'
+          : step.type === 'recognize'
             ? isOpticalOnly
-              ? 'VERTALEN · SEINLAMP (EMCON)'
+              ? 'HERKENNEN · SEINLAMP (EMCON)'
               : isLampMode
-                ? 'VERTALEN · SEINLAMP + GEHOOR'
-                : 'VERTALEN · GEHOOR'
-            : step.type === 'build_code'
-              ? 'RITME BOUWEN'
-              : isOpticalOnly
-                ? 'OPTISCH SEINEN (EMCON)'
-                : 'ZELF UITSTUREN (STRAIGHT KEY)';
+                ? 'HERKENNEN · SEINLAMP + GEHOOR'
+                : 'HERKENNEN · GEHOOR'
+            : step.type === 'translate'
+              ? isOpticalOnly
+                ? 'VERTALEN · SEINLAMP (EMCON)'
+                : isLampMode
+                  ? 'VERTALEN · SEINLAMP + GEHOOR'
+                  : 'VERTALEN · GEHOOR'
+              : step.type === 'build_code'
+                ? 'RITME BOUWEN'
+                : isOpticalOnly
+                  ? 'OPTISCH SEINEN (EMCON)'
+                  : 'ZELF UITSTUREN (STRAIGHT KEY)';
 
     promptHead.innerHTML = `
       <span class="mc-step-type-badge ${step.type}">${typeLabel}</span>
@@ -450,6 +457,44 @@ export function renderLessonView({
         btn.innerHTML = `
           <span class="mc-choice-kbd">${idx + 1}</span>
           <span class="mc-choice-val">${escapeMorseHtml(choice)}</span>
+        `;
+        btn.addEventListener('click', () => onSubmitChoice(choice));
+        grid.appendChild(btn);
+      });
+      stepCard.appendChild(grid);
+    } else if (step.type === 'pattern_pick') {
+      const targetBox = document.createElement('div');
+      targetBox.className = 'mc-pattern-target-box';
+      targetBox.innerHTML = `
+        <span class="mc-kicker">Zoek het morse-patroon voor</span>
+        <div class="mc-pattern-target-char mc-mono" id="mc-pattern-target">${escapeMorseHtml(step.target)}</div>
+        <div class="mc-vm-legend">
+          <span><i class="mc-vm-mini dit"></i> dit (1× kort)</span>
+          <span><i class="mc-vm-mini dah"></i> dah (3× lang)</span>
+        </div>
+      `;
+      stepCard.appendChild(targetBox);
+
+      const grid = document.createElement('div');
+      grid.className = 'mc-pattern-grid';
+      (step.choices || []).forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mc-pattern-card';
+        btn.dataset.choice = choice;
+        btn.disabled = disabledByFeedback;
+        if (stepFeedback) {
+          if (choice === step.answer) btn.classList.add('correct');
+          else if (choice === stepFeedback.actualAnswer) btn.classList.add('wrong');
+        }
+        btn.innerHTML = `
+          <span class="mc-choice-kbd">${idx + 1}</span>
+          ${renderVisualMorseBlocksHtml(choice, { asCard: true })}
+          ${
+            stepFeedback
+              ? `<span class="mc-pattern-reveal mc-mono">${escapeMorseHtml(choice)}</span>`
+              : ''
+          }
         `;
         btn.addEventListener('click', () => onSubmitChoice(choice));
         grid.appendChild(btn);

@@ -41,3 +41,36 @@ test('every level target only uses valid ITU-R M.1677-1 tokens unlocked up to th
     }
   }
 });
+
+test('every level has at least 14 steps and all 46 core ITU tokens appear in all 5 core variations', () => {
+  const coreVariations = ['visual_read', 'pattern_pick', 'recognize', 'build_code', 'key_send'];
+  const coverage = new Map();
+
+  for (const lvl of levels) {
+    assert.ok(
+      lvl.steps.length >= 14,
+      `Level ${lvl.id} moet minimaal 14 opdrachten hebben (heeft er ${lvl.steps.length})`
+    );
+    for (const tok of lvl.newTokens || []) {
+      if (!coverage.has(tok)) coverage.set(tok, new Set());
+    }
+    for (const step of lvl.steps) {
+      if (!coreVariations.includes(step.type)) continue;
+      const toks = tokenizeMorseText(step.target).filter((t) => t !== ' ');
+      if (toks.length === 1 && coverage.has(toks[0])) {
+        coverage.get(toks[0]).add(step.type);
+      }
+    }
+  }
+
+  assert.equal(coverage.size, 46, `Verwacht 46 kern-ITU tekens, kreeg ${coverage.size}`);
+  for (const [tok, seen] of coverage.entries()) {
+    for (const variation of coreVariations) {
+      assert.ok(
+        seen.has(variation),
+        `Teken "${tok}" mist kernvariatie "${variation}" (gevonden: ${[...seen].join(', ')})`
+      );
+    }
+  }
+});
+

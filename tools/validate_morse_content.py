@@ -47,7 +47,10 @@ def main() -> int:
     seen_ids: set[str] = set()
     unlocked_tokens: set[str] = set()
     practiced_tokens: set[str] = set()
+    token_variations: dict[str, set[str]] = {}
     prev_id: str | None = None
+
+    CORE_VARIATIONS = {"visual_read", "pattern_pick", "recognize", "build_code", "key_send"}
 
     for idx, lvl in enumerate(levels):
         lid = lvl.get("id", f"index-{idx}")
@@ -76,13 +79,13 @@ def main() -> int:
             unlocked_tokens.add(tok)
 
         steps = lvl.get("steps", [])
-        if len(steps) < 4:
-            errors.append(f"{lid}: te weinig stappen ({len(steps)})")
+        if len(steps) < 14:
+            errors.append(f"{lid}: te weinig opdrachten ({len(steps)}, minimaal 14 vereist)")
 
         for s_idx, step in enumerate(steps):
             sid = step.get("id", f"{lid}-s{s_idx}")
             stype = step.get("type")
-            if stype not in ("recognize", "visual_read", "translate", "build_code", "key_send"):
+            if stype not in ("recognize", "visual_read", "pattern_pick", "translate", "build_code", "key_send"):
                 errors.append(f"{sid}: ongeldig staptype {stype}")
 
             target = str(step.get("target", ""))
@@ -96,13 +99,18 @@ def main() -> int:
                     errors.append(f"{sid}: teken '{tok}' in target '{target}' nog niet vrijgespeeld bij {lid}")
                 else:
                     practiced_tokens.add(tok)
+                    if len(toks) == 1:
+                        token_variations.setdefault(tok, set()).add(stype)
 
-            if stype == "recognize" or (stype == "visual_read" and step.get("choices") is not None):
+            if stype in ("recognize", "pattern_pick") or (stype == "visual_read" and step.get("choices") is not None):
                 choices = step.get("choices", [])
                 if len(choices) < 2:
                     errors.append(f"{sid}: {stype} vereist minstens 2 keuzes")
                 if step.get("answer", target) not in choices:
                     errors.append(f"{sid}: antwoord ontbreekt in choices")
+                for c in choices:
+                    if str(c).upper() not in ITU_MORSE and stype == "pattern_pick":
+                        errors.append(f"{sid}: ongeldige pattern_pick keuze '{c}'")
 
             if stype == "build_code":
                 exp = step.get("expectedMorse")
@@ -110,7 +118,7 @@ def main() -> int:
                 if not exp or (real and exp != real):
                     errors.append(f"{sid}: expectedMorse '{exp}' komt niet overeen met ITU '{real}'")
 
-    # Controleer dat alle 26 letters + 10 cijfers + prosigns zijn vrijgespeeld én geoefend
+    # Controleer dat alle 26 letters + 10 cijfers + leestekens + prosigns zijn vrijgespeeld én in ALLE 5 kernvariaties geoefend
     expected_core = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") | {".", ",", "?", "/", "@", "<SOS>", "<AR>", "<SK>", "<KN>", "<BT>"}
     missing_core = sorted(expected_core - unlocked_tokens)
     if missing_core:
@@ -119,16 +127,25 @@ def main() -> int:
     if unpracticed:
         errors.append(f"Niet alle kerntekens actief geoefend in de 30 levels: {unpracticed}")
 
+    for tok in sorted(expected_core):
+        got_vars = token_variations.get(tok, set())
+        missing_vars = sorted(CORE_VARIATIONS - got_vars)
+        if missing_vars:
+            errors.append(f"Teken '{tok}' mist verplichte variatie(s): {missing_vars}")
+
     if not dictionary.get("qCodes") or not dictionary.get("beacons"):
         errors.append("dictionary.json mist qCodes of beacons")
 
     if errors:
         print("VALIDATIE GEFAALD:")
-        for e in errors:
+        for e in errors[:40]:
             print("  -", e)
+        if len(errors) > 40:
+            print(f"  ... en nog {len(errors) - 40} fouten")
         return 1
 
-    print(f"OK: {len(worlds)} werelden, {len(levels)} campagnelevels, {len(unlocked_tokens)} ITU-tekens gevalideerd.")
+    total_steps = sum(len(l["steps"]) for l in levels)
+    print(f"OK: {len(worlds)} werelden, {len(levels)} levels, {total_steps} opdrachten, 46/46 tekens in alle 5 kernvariaties gevalideerd.")
     return 0
 
 

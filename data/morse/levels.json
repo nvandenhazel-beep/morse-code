@@ -13,56 +13,152 @@
     ],
     "charWpm": 9,
     "farnsworthWpm": 5,
-    "missionGoal": "Leer K, M en U zowel op zicht (strepen & punten) als op klankbeeld (9 WPM).",
-    "scenario": "Je ziet eerst de exacte 1:3 verhouding van punten (·) en strepen (—) synchroon oplichten met de audio, en oefent daarna direct op gehoor.",
-    "completionEffect": "Je ogen én oren herkennen direct het verschil tussen K (— · —), M (— —) en U (· · —).",
+    "missionGoal": "Leer K, M en U door en door met alle 5 oefenvormen: zicht, patroonkaart, gehoor, bouwen en zelf seinen.",
+    "scenario": "Je begint rustig op 9 WPM (Farnsworth 5 WPM). Eerst zie je de 1:3 verhouding van punten en strepen, daarna kies, hoor, bouw én sein je K, M en U.",
+    "completionEffect": "K (— · —), M (— —) en U (· · —) zitten nu stevig in je ogen, oren én vingers.",
     "steps": [
       {
         "id": "w1-l1-1",
         "type": "visual_read",
-        "prompt": "Bekijk de strepen & punt en hoor je eerste teken (K)",
+        "prompt": "Nieuw teken K (— · —): bekijk de strepen & punt en hoor het ritme",
         "target": "K",
         "answer": "K",
         "focusToken": "K",
         "choices": [
-          "K",
           "M",
-          "U"
+          "U",
+          "K"
         ],
         "showIntroToken": "K"
       },
       {
         "id": "w1-l1-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"K\"?",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "U",
+          "K",
+          "M"
+        ]
+      },
+      {
+        "id": "w1-l1-3",
         "type": "visual_read",
-        "prompt": "Twee lange strepen achter elkaar — welke letter is dit?",
+        "prompt": "Nieuw teken M (— —): twee lange strepen achter elkaar",
         "target": "M",
         "answer": "M",
         "focusToken": "M",
         "choices": [
-          "K",
           "M",
+          "K",
           "U"
         ],
         "showIntroToken": "M"
       },
       {
-        "id": "w1-l1-3",
+        "id": "w1-l1-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"M\"?",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "M",
+          "K",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l1-5",
         "type": "visual_read",
-        "prompt": "Twee korte punten en één lange streep (U)",
+        "prompt": "Nieuw teken U (· · —): twee korte punten en één lange streep",
         "target": "U",
         "answer": "U",
         "focusToken": "U",
         "choices": [
-          "K",
           "M",
+          "K",
           "U"
         ],
         "showIntroToken": "U"
       },
       {
-        "id": "w1-l1-4",
+        "id": "w1-l1-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"U\"?",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "choices": [
+          "U",
+          "M",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l1-7",
         "type": "recognize",
-        "prompt": "Nu op puur gehoor: welk klankbeeld hoor je?",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "U",
+          "M",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l1-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"U\"",
+        "target": "U",
+        "answer": "U",
+        "expectedMorse": "..-",
+        "focusToken": "U"
+      },
+      {
+        "id": "w1-l1-9",
+        "type": "visual_read",
+        "prompt": "Herhaling: lees de twee lange strepen",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "U",
+          "K",
+          "M"
+        ]
+      },
+      {
+        "id": "w1-l1-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "choices": [
+          "K",
+          "U",
+          "M"
+        ]
+      },
+      {
+        "id": "w1-l1-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"M\"",
+        "target": "M",
+        "answer": "M",
+        "expectedMorse": "--",
+        "focusToken": "M"
+      },
+      {
+        "id": "w1-l1-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
         "target": "K",
         "answer": "K",
         "focusToken": "K",
@@ -73,26 +169,64 @@
         ]
       },
       {
-        "id": "w1-l1-5",
+        "id": "w1-l1-13",
         "type": "build_code",
-        "prompt": "Bouw het ritme voor \"K\"",
+        "prompt": "Bouw het morse-ritme voor \"K\"",
         "target": "K",
         "answer": "K",
         "expectedMorse": "-.-",
         "focusToken": "K"
       },
       {
-        "id": "w1-l1-6",
-        "type": "recognize",
-        "prompt": "Laatste luistercheck van deze ronde",
-        "target": "M",
-        "answer": "M",
-        "focusToken": "M",
+        "id": "w1-l1-14",
+        "type": "key_send",
+        "prompt": "Sein \"U\" met de handseinsleutel",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "showGuide": true
+      },
+      {
+        "id": "w1-l1-15",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies de patroonkaart voor \"K\"",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
         "choices": [
-          "K",
           "M",
+          "U",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l1-16",
+        "type": "key_send",
+        "prompt": "Sein \"K\" met de handseinsleutel",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K"
+      },
+      {
+        "id": "w1-l1-17",
+        "type": "recognize",
+        "prompt": "Slotcheck op gehoor: herken dit ritme",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "choices": [
+          "M",
+          "K",
           "U"
         ]
+      },
+      {
+        "id": "w1-l1-18",
+        "type": "key_send",
+        "prompt": "Sein \"M\" met de handseinsleutel",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M"
       }
     ],
     "requiresLevelId": null
@@ -110,85 +244,219 @@
     ],
     "charWpm": 9,
     "farnsworthWpm": 5,
-    "missionGoal": "Voeg R, E en S toe door eerst de visuele patronen te lezen en daarna woorden te vertalen.",
-    "scenario": "E is één snelle punt (·), S zijn drie punten (· · ·) en R is het spiegelbeeld van K (· — ·).",
-    "completionEffect": "Zes basisletters zitten zowel als visueel patroon als geluidsbeeld in je geheugen.",
+    "missionGoal": "Beheers R, E en S in alle 5 oefenvormen en herhaal K, M en U in korte combinaties.",
+    "scenario": "E is één snelle punt (·), S zijn drie punten (· · ·) en R is het spiegelbeeld van K (· — ·). Je oefent elke letter in elke variatie én leest je eerste woord!",
+    "completionEffect": "Zes basisletters zitten als visueel patroon, klankbeeld én seinslag in je geheugen.",
     "steps": [
       {
         "id": "w1-l2-1",
         "type": "visual_read",
-        "prompt": "Bekijk het spiegelbeeld van K (· — ·)",
+        "prompt": "Nieuw teken R (· — ·): het spiegelbeeld van K",
         "target": "R",
         "answer": "R",
         "focusToken": "R",
         "choices": [
           "R",
+          "E",
           "K",
-          "M",
-          "U"
+          "S"
         ],
         "showIntroToken": "R"
       },
       {
         "id": "w1-l2-2",
-        "type": "visual_read",
-        "prompt": "Het kortste teken van de hele morsecode (één punt)",
-        "target": "E",
-        "answer": "E",
-        "focusToken": "E",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"R\"?",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
         "choices": [
-          "E",
           "S",
-          "U",
-          "M"
-        ],
-        "showIntroToken": "E"
+          "E",
+          "R",
+          "K"
+        ]
       },
       {
         "id": "w1-l2-3",
         "type": "visual_read",
-        "prompt": "Drie vlotte punten op een rij",
-        "target": "S",
-        "answer": "S",
-        "focusToken": "S",
+        "prompt": "Nieuw teken E (·): het allerkortste teken van de morsecode",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
+        "choices": [
+          "U",
+          "R",
+          "E",
+          "S"
+        ],
+        "showIntroToken": "E"
+      },
+      {
+        "id": "w1-l2-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"E\"?",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
         "choices": [
           "S",
           "E",
           "U",
           "R"
+        ]
+      },
+      {
+        "id": "w1-l2-5",
+        "type": "visual_read",
+        "prompt": "Nieuw teken S (· · ·): drie vlotte punten op een rij",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "U",
+          "R",
+          "E",
+          "S"
         ],
         "showIntroToken": "S"
       },
       {
-        "id": "w1-l2-4",
+        "id": "w1-l2-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"S\"?",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "R",
+          "E",
+          "S",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l2-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
+        "choices": [
+          "R",
+          "E",
+          "U",
+          "S"
+        ]
+      },
+      {
+        "id": "w1-l2-8",
         "type": "build_code",
-        "prompt": "Bouw het ritme van \"R\" (spiegelbeeld van K)",
+        "prompt": "Bouw het morse-ritme voor \"S\"",
+        "target": "S",
+        "answer": "S",
+        "expectedMorse": "...",
+        "focusToken": "S"
+      },
+      {
+        "id": "w1-l2-9",
+        "type": "recognize",
+        "prompt": "Contrast-check op gehoor: K of R?",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "R",
+          "K",
+          "S",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l2-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "U",
+          "E",
+          "S",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l2-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"E\"",
+        "target": "E",
+        "answer": "E",
+        "expectedMorse": ".",
+        "focusToken": "E"
+      },
+      {
+        "id": "w1-l2-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
+        "choices": [
+          "K",
+          "E",
+          "S",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l2-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"R\"",
         "target": "R",
         "answer": "R",
         "expectedMorse": ".-.",
         "focusToken": "R"
       },
       {
-        "id": "w1-l2-5",
-        "type": "recognize",
-        "prompt": "Scherp op gehoor: K of R?",
-        "target": "K",
-        "answer": "K",
-        "focusToken": "K",
-        "choices": [
-          "K",
-          "R",
-          "S",
-          "U"
-        ]
+        "id": "w1-l2-14",
+        "type": "key_send",
+        "prompt": "Sein \"S\" met de handseinsleutel",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S"
       },
       {
-        "id": "w1-l2-6",
+        "id": "w1-l2-15",
         "type": "visual_read",
         "prompt": "Lees de strepen & punten van dit 3-letterwoord",
         "target": "MES",
         "answer": "MES",
         "focusToken": "MES"
+      },
+      {
+        "id": "w1-l2-16",
+        "type": "key_send",
+        "prompt": "Sein \"R\" met de handseinsleutel",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R"
+      },
+      {
+        "id": "w1-l2-17",
+        "type": "translate",
+        "prompt": "Vertaal dit korte 3-letterwoord op gehoor",
+        "target": "KUR",
+        "answer": "KUR",
+        "focusToken": "KUR"
+      },
+      {
+        "id": "w1-l2-18",
+        "type": "key_send",
+        "prompt": "Sein \"E\" met de handseinsleutel",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E"
       }
     ],
     "requiresLevelId": "w1-l1"
@@ -204,27 +472,92 @@
     ],
     "charWpm": 9,
     "farnsworthWpm": 5,
-    "missionGoal": "Leer letter O (— — —) en sein zelf met de handseinsleutel.",
-    "scenario": "Tijd om zelf uit te sturen! Kort tikken is een dit (1 eenheid), drie keer zo lang vasthouden is een dah (3 eenheden).",
-    "completionEffect": "Je eerste handgeseinde signalen verlaten de studio met een herkenbaar 1:3-ritme.",
+    "missionGoal": "Leer letter O (— — —) in alle 5 variaties en verdiep je handseinsleutel-ritme met K, M, U, R, E en S.",
+    "scenario": "Kort tikken is een dit (1 eenheid), drie keer zo lang vasthouden is een dah (3 eenheden). Na O herhaal je alle zeven letters afwisselend.",
+    "completionEffect": "Je zeven eerste letters klinken en seinen met een strak, herkenbaar 1:3-ritme.",
     "steps": [
       {
         "id": "w1-l3-1",
         "type": "visual_read",
-        "prompt": "Bekijk de drie lange strepen (O)",
+        "prompt": "Nieuw teken O (— — —): drie lange strepen op een rij",
         "target": "O",
         "answer": "O",
         "focusToken": "O",
         "choices": [
           "O",
           "M",
-          "S",
-          "K"
+          "K",
+          "S"
         ],
         "showIntroToken": "O"
       },
       {
         "id": "w1-l3-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"O\"?",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "choices": [
+          "K",
+          "O",
+          "S",
+          "M"
+        ]
+      },
+      {
+        "id": "w1-l3-3",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "choices": [
+          "S",
+          "O",
+          "M",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l3-4",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"O\"",
+        "target": "O",
+        "answer": "O",
+        "expectedMorse": "---",
+        "focusToken": "O"
+      },
+      {
+        "id": "w1-l3-5",
+        "type": "visual_read",
+        "prompt": "Vergelijk M (2 strepen) met O (3 strepen)",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "K",
+          "O",
+          "M",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l3-6",
+        "type": "pattern_pick",
+        "prompt": "Kies het punt-patroon voor \"S\"",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "S",
+          "O",
+          "E",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l3-7",
         "type": "key_send",
         "prompt": "Sein \"E\" (één korte tik)",
         "target": "E",
@@ -233,16 +566,69 @@
         "showGuide": true
       },
       {
-        "id": "w1-l3-3",
+        "id": "w1-l3-8",
+        "type": "recognize",
+        "prompt": "Herken op gehoor: K of R?",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
+        "choices": [
+          "S",
+          "U",
+          "K",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l3-9",
+        "type": "build_code",
+        "prompt": "Bouw het patroon voor \"M\"",
+        "target": "M",
+        "answer": "M",
+        "expectedMorse": "--",
+        "focusToken": "M"
+      },
+      {
+        "id": "w1-l3-10",
+        "type": "key_send",
+        "prompt": "Sein \"O\" met de handseinsleutel",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "showGuide": true
+      },
+      {
+        "id": "w1-l3-11",
         "type": "key_send",
         "prompt": "Sein \"M\" (twee lange strepen)",
         "target": "M",
         "answer": "M",
-        "focusToken": "M",
-        "showGuide": true
+        "focusToken": "M"
       },
       {
-        "id": "w1-l3-4",
+        "id": "w1-l3-12",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor \"U\"",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "choices": [
+          "U",
+          "S",
+          "K",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l3-13",
+        "type": "translate",
+        "prompt": "Vertaal dit 3-letterwoord op gehoor",
+        "target": "OOM",
+        "answer": "OOM",
+        "focusToken": "OOM"
+      },
+      {
+        "id": "w1-l3-14",
         "type": "key_send",
         "prompt": "Sein \"S\" (drie korte punten)",
         "target": "S",
@@ -250,15 +636,15 @@
         "focusToken": "S"
       },
       {
-        "id": "w1-l3-5",
-        "type": "key_send",
-        "prompt": "Sein \"O\" (drie lange strepen)",
-        "target": "O",
-        "answer": "O",
-        "focusToken": "O"
+        "id": "w1-l3-15",
+        "type": "visual_read",
+        "prompt": "Lees de 3 letterblokken van dit woord",
+        "target": "ROK",
+        "answer": "ROK",
+        "focusToken": "ROK"
       },
       {
-        "id": "w1-l3-6",
+        "id": "w1-l3-16",
         "type": "key_send",
         "prompt": "Sein \"K\" (streep · punt · streep)",
         "target": "K",
@@ -277,9 +663,9 @@
     "newTokens": [],
     "charWpm": 9,
     "farnsworthWpm": 5,
-    "missionGoal": "Combineer visueel lezen, luisteren en zelf seinen met korte Nederlandse woorden.",
-    "scenario": "Met slechts zeven letters (K M U R E S O) kun je al echte woorden lezen, horen en terugseinen.",
-    "completionEffect": "Je schakelt soepel tussen lezen, luisteren en zelf uitzenden van hele woorden.",
+    "missionGoal": "Herhaal alle 7 basisletters (K M U R E S O) kriskras in alle 6 oefenvormen en bouw echte woorden.",
+    "scenario": "Met slechts zeven letters kun je al verrassend veel Nederlandse woorden lezen, horen, bouwen en zelf uitzenden.",
+    "completionEffect": "Je schakelt moeiteloos tussen losse letters en complete korte woorden.",
     "steps": [
       {
         "id": "w1-l4-1",
@@ -291,6 +677,20 @@
       },
       {
         "id": "w1-l4-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het juiste patroon bij \"K\"",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "M",
+          "O",
+          "K",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l4-3",
         "type": "translate",
         "prompt": "Vertaal dit woord op gehoor",
         "target": "OOR",
@@ -298,7 +698,99 @@
         "focusToken": "OOR"
       },
       {
-        "id": "w1-l4-3",
+        "id": "w1-l4-4",
+        "type": "build_code",
+        "prompt": "Bouw het patroon voor \"U\"",
+        "target": "U",
+        "answer": "U",
+        "expectedMorse": "..-",
+        "focusToken": "U"
+      },
+      {
+        "id": "w1-l4-5",
+        "type": "recognize",
+        "prompt": "Snel op gehoor: welk teken hoor je?",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
+        "choices": [
+          "M",
+          "U",
+          "S",
+          "E"
+        ]
+      },
+      {
+        "id": "w1-l4-6",
+        "type": "key_send",
+        "prompt": "Sein het korte woord \"OM\"",
+        "target": "OM",
+        "answer": "OM",
+        "focusToken": "OM"
+      },
+      {
+        "id": "w1-l4-7",
+        "type": "visual_read",
+        "prompt": "Lees de strepen & punten van dit woord",
+        "target": "SOM",
+        "answer": "SOM",
+        "focusToken": "SOM"
+      },
+      {
+        "id": "w1-l4-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het spiegelpatroon van \"R\"",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
+        "choices": [
+          "S",
+          "U",
+          "K",
+          "R"
+        ]
+      },
+      {
+        "id": "w1-l4-9",
+        "type": "translate",
+        "prompt": "Vertaal dit woord op gehoor",
+        "target": "MES",
+        "answer": "MES",
+        "focusToken": "MES"
+      },
+      {
+        "id": "w1-l4-10",
+        "type": "build_code",
+        "prompt": "Bouw de drie strepen voor \"O\"",
+        "target": "O",
+        "answer": "O",
+        "expectedMorse": "---",
+        "focusToken": "O"
+      },
+      {
+        "id": "w1-l4-11",
+        "type": "recognize",
+        "prompt": "Op gehoor: twee of drie strepen?",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "M",
+          "O",
+          "U",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l4-12",
+        "type": "key_send",
+        "prompt": "Sein zelf het woord \"REM\"",
+        "target": "REM",
+        "answer": "REM",
+        "focusToken": "REM"
+      },
+      {
+        "id": "w1-l4-13",
         "type": "visual_read",
         "prompt": "Snelle visuele teken-check",
         "target": "U",
@@ -307,33 +799,39 @@
         "choices": [
           "U",
           "S",
-          "R",
-          "O"
+          "O",
+          "R"
         ]
       },
       {
-        "id": "w1-l4-4",
-        "type": "key_send",
-        "prompt": "Sein het korte woord \"OM\"",
-        "target": "OM",
-        "answer": "OM",
-        "focusToken": "OM"
+        "id": "w1-l4-14",
+        "type": "pattern_pick",
+        "prompt": "Kies het kortste patroon (\"E\")",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
+        "choices": [
+          "M",
+          "O",
+          "S",
+          "E"
+        ]
       },
       {
-        "id": "w1-l4-5",
+        "id": "w1-l4-15",
         "type": "translate",
-        "prompt": "Vertaal dit woord op gehoor",
-        "target": "SOM",
-        "answer": "SOM",
-        "focusToken": "SOM"
+        "prompt": "Vertaal dit 4-letterwoord op gehoor",
+        "target": "ROOS",
+        "answer": "ROOS",
+        "focusToken": "ROOS"
       },
       {
-        "id": "w1-l4-6",
+        "id": "w1-l4-16",
         "type": "key_send",
-        "prompt": "Sein zelf het woord \"REM\"",
-        "target": "REM",
-        "answer": "REM",
-        "focusToken": "REM"
+        "prompt": "Sein zelf het woord \"KUS\"",
+        "target": "KUS",
+        "answer": "KUS",
+        "focusToken": "KUS"
       }
     ],
     "requiresLevelId": "w1-l3"
@@ -347,9 +845,9 @@
     "newTokens": [],
     "charWpm": 9,
     "farnsworthWpm": 6,
-    "missionGoal": "Doorbreek klassieke verwarringsparen (S/U en K/R) op zicht én gehoor.",
-    "scenario": "Storing op de lijn! S (· · ·) en U (· · —) verschillen maar één lange eindstreep; K en R zijn elkaars spiegelbeeld.",
-    "completionEffect": "De lastigste verwarringsparen uit Wereld 1 breng je feilloos uit elkaar.",
+    "missionGoal": "Doorbreek alle verwarringsparen uit Wereld 1 (S/U, K/R, M/O, E/S) met hoge herhaling.",
+    "scenario": "Storing op de lijn! S (· · ·) en U (· · —) verschillen maar één eindstreep; K en R zijn elkaars spiegelbeeld; M en O schelen één streep.",
+    "completionEffect": "De lastigste verwarringsparen uit Wereld 1 haal je nu feilloos uit elkaar.",
     "steps": [
       {
         "id": "w1-l5-1",
@@ -359,42 +857,93 @@
         "answer": "U",
         "focusToken": "U",
         "choices": [
-          "S",
           "U",
+          "S",
           "R",
           "K"
         ]
       },
       {
         "id": "w1-l5-2",
-        "type": "recognize",
-        "prompt": "Nu op gehoor: blijft het kort tot het eind?",
+        "type": "pattern_pick",
+        "prompt": "Kies \"S\" (drie korte punten, geen streep)",
         "target": "S",
         "answer": "S",
         "focusToken": "S",
         "choices": [
-          "S",
           "U",
+          "O",
           "E",
-          "O"
+          "S"
         ]
       },
       {
         "id": "w1-l5-3",
+        "type": "recognize",
+        "prompt": "Op gehoor: blijft het kort tot het eind?",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "E",
+          "U",
+          "S",
+          "O"
+        ]
+      },
+      {
+        "id": "w1-l5-4",
+        "type": "build_code",
+        "prompt": "Bouw \"K\" (streep · punt · streep)",
+        "target": "K",
+        "answer": "K",
+        "expectedMorse": "-.-",
+        "focusToken": "K"
+      },
+      {
+        "id": "w1-l5-5",
         "type": "visual_read",
         "prompt": "Begint dit patroon met een punt of streep?",
         "target": "R",
         "answer": "R",
         "focusToken": "R",
         "choices": [
+          "U",
+          "M",
+          "R",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l5-6",
+        "type": "pattern_pick",
+        "prompt": "Kies \"K\" en trap niet in spiegelbeeld R!",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "M",
           "K",
           "R",
-          "M",
           "U"
         ]
       },
       {
-        "id": "w1-l5-4",
+        "id": "w1-l5-7",
+        "type": "recognize",
+        "prompt": "Op gehoor: K of R?",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
+        "choices": [
+          "S",
+          "R",
+          "K",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l5-8",
         "type": "key_send",
         "prompt": "Sein \"U\" strak (di-di-dah)",
         "target": "U",
@@ -402,7 +951,58 @@
         "focusToken": "U"
       },
       {
-        "id": "w1-l5-5",
+        "id": "w1-l5-9",
+        "type": "visual_read",
+        "prompt": "Tel de lange strepen: M of O?",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "choices": [
+          "O",
+          "M",
+          "S",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l5-10",
+        "type": "build_code",
+        "prompt": "Bouw het spiegelbeeld \"R\"",
+        "target": "R",
+        "answer": "R",
+        "expectedMorse": ".-.",
+        "focusToken": "R"
+      },
+      {
+        "id": "w1-l5-11",
+        "type": "pattern_pick",
+        "prompt": "Kies \"M\" (exact twee strepen)",
+        "target": "M",
+        "answer": "M",
+        "focusToken": "M",
+        "choices": [
+          "O",
+          "E",
+          "K",
+          "M"
+        ]
+      },
+      {
+        "id": "w1-l5-12",
+        "type": "recognize",
+        "prompt": "Op gehoor: twee of drie lange strepen?",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "choices": [
+          "M",
+          "K",
+          "O",
+          "U"
+        ]
+      },
+      {
+        "id": "w1-l5-13",
         "type": "key_send",
         "prompt": "Sein \"R\" strak (di-dah-dit)",
         "target": "R",
@@ -410,12 +1010,28 @@
         "focusToken": "R"
       },
       {
-        "id": "w1-l5-6",
+        "id": "w1-l5-14",
         "type": "translate",
-        "prompt": "Vertaal het volledige woord op gehoor",
+        "prompt": "Vertaal dit woord op gehoor",
         "target": "KUS",
         "answer": "KUS",
         "focusToken": "KUS"
+      },
+      {
+        "id": "w1-l5-15",
+        "type": "translate",
+        "prompt": "Vertaal dit contrastwoord (K · U · R · K)",
+        "target": "KURK",
+        "answer": "KURK",
+        "focusToken": "KURK"
+      },
+      {
+        "id": "w1-l5-16",
+        "type": "key_send",
+        "prompt": "Oefen alvast drie losse letters: sein \"S O S\"",
+        "target": "SOS",
+        "answer": "SOS",
+        "focusToken": "SOS"
       }
     ],
     "requiresLevelId": "w1-l4"
@@ -431,14 +1047,29 @@
     ],
     "charWpm": 9,
     "farnsworthWpm": 6,
-    "missionGoal": "Herken, lees en sein het internationale noodsignaal <SOS> zonder letterpauze.",
-    "scenario": "Het echte <SOS> is een prosign: drie punten, drie strepen, drie punten aan één stuk door — onmiskenbaar in beeld én geluid.",
-    "completionEffect": "Basispost is operationeel! Je beheerst de eerste 7 letters én het officiële <SOS>-prosign. Eindeloze Basisdienst is vrijgespeeld!",
+    "missionGoal": "Leer het internationale noodsignaal <SOS> in alle 5 variaties en sluit Wereld 1 foutloos af.",
+    "scenario": "Het echte <SOS> is één aaneengesloten prosign (· · · — — — · · ·) zonder letterpauze. Laat zien dat je alle 8 tekens van de Basispost volledig beheerst!",
+    "completionEffect": "Basispost is operationeel! Alle 7 basisletters én <SOS> zijn beheerst. Eindeloze Basisdienst & Wereld 2 zijn vrijgespeeld!",
     "steps": [
       {
         "id": "w1-l6-1",
         "type": "visual_read",
-        "prompt": "Bekijk het aaneengesloten noodsignaal <SOS>",
+        "prompt": "Nieuw prosign <SOS> (· · · — — — · · ·): het aaneengesloten noodsignaal",
+        "target": "<SOS>",
+        "answer": "<SOS>",
+        "focusToken": "<SOS>",
+        "choices": [
+          "K",
+          "<SOS>",
+          "O",
+          "S"
+        ],
+        "showIntroToken": "<SOS>"
+      },
+      {
+        "id": "w1-l6-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"<SOS>\"?",
         "target": "<SOS>",
         "answer": "<SOS>",
         "focusToken": "<SOS>",
@@ -447,49 +1078,151 @@
           "S",
           "O",
           "K"
-        ],
-        "showIntroToken": "<SOS>"
+        ]
       },
       {
-        "id": "w1-l6-2",
+        "id": "w1-l6-3",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "<SOS>",
+        "answer": "<SOS>",
+        "focusToken": "<SOS>",
+        "choices": [
+          "<SOS>",
+          "O",
+          "S",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l6-4",
         "type": "build_code",
-        "prompt": "Bouw het volledige prosign \"<SOS>\" (9 elementen)",
+        "prompt": "Bouw het morse-ritme voor \"<SOS>\"",
         "target": "<SOS>",
         "answer": "<SOS>",
         "expectedMorse": "...---...",
         "focusToken": "<SOS>"
       },
       {
-        "id": "w1-l6-3",
-        "type": "translate",
-        "prompt": "Vertaal het binnengekomen bericht",
+        "id": "w1-l6-5",
+        "type": "visual_read",
+        "prompt": "Lees de 4 letterblokken van dit woord",
         "target": "ROOS",
         "answer": "ROOS",
         "focusToken": "ROOS"
       },
       {
-        "id": "w1-l6-4",
-        "type": "key_send",
-        "prompt": "Sein \"S O S\" als drie losse letters",
-        "target": "SOS",
-        "answer": "SOS",
-        "focusToken": "SOS"
-      },
-      {
-        "id": "w1-l6-5",
-        "type": "translate",
-        "prompt": "Vertaal het controlewoord",
-        "target": "KURK",
-        "answer": "KURK",
-        "focusToken": "KURK"
-      },
-      {
         "id": "w1-l6-6",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"O\"",
+        "target": "O",
+        "answer": "O",
+        "focusToken": "O",
+        "choices": [
+          "S",
+          "<SOS>",
+          "M",
+          "O"
+        ]
+      },
+      {
+        "id": "w1-l6-7",
+        "type": "recognize",
+        "prompt": "Snelle luistercheck: S of U?",
+        "target": "U",
+        "answer": "U",
+        "focusToken": "U",
+        "choices": [
+          "R",
+          "S",
+          "U",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l6-8",
+        "type": "build_code",
+        "prompt": "Bouw het begin van SOS: letter \"S\"",
+        "target": "S",
+        "answer": "S",
+        "expectedMorse": "...",
+        "focusToken": "S"
+      },
+      {
+        "id": "w1-l6-9",
+        "type": "translate",
+        "prompt": "Vertaal dit 5-letterwoord op gehoor",
+        "target": "KOERS",
+        "answer": "KOERS",
+        "focusToken": "KOERS"
+      },
+      {
+        "id": "w1-l6-10",
         "type": "key_send",
         "prompt": "Meesterproef: sein \"<SOS>\" aaneengesloten als één noodsignaal!",
         "target": "<SOS>",
         "answer": "<SOS>",
         "focusToken": "<SOS>"
+      },
+      {
+        "id": "w1-l6-11",
+        "type": "key_send",
+        "prompt": "Sein \"S O S\" als drie losse letters met pauzes",
+        "target": "SOS",
+        "answer": "SOS",
+        "focusToken": "SOS"
+      },
+      {
+        "id": "w1-l6-12",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"R\"",
+        "target": "R",
+        "answer": "R",
+        "focusToken": "R",
+        "choices": [
+          "R",
+          "M",
+          "U",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l6-13",
+        "type": "translate",
+        "prompt": "Vertaal dit 4-letterwoord op gehoor",
+        "target": "ROEM",
+        "answer": "ROEM",
+        "focusToken": "ROEM"
+      },
+      {
+        "id": "w1-l6-14",
+        "type": "visual_read",
+        "prompt": "Visuele eindcheck",
+        "target": "K",
+        "answer": "K",
+        "focusToken": "K",
+        "choices": [
+          "U",
+          "M",
+          "R",
+          "K"
+        ]
+      },
+      {
+        "id": "w1-l6-15",
+        "type": "translate",
+        "prompt": "Vertaal het controlewoord op gehoor",
+        "target": "KURK",
+        "answer": "KURK",
+        "focusToken": "KURK"
+      },
+      {
+        "id": "w1-l6-16",
+        "type": "key_send",
+        "prompt": "Sein de statusbevestiging \"REM\"",
+        "target": "REM",
+        "answer": "REM",
+        "focusToken": "REM"
       }
     ],
     "requiresLevelId": "w1-l5"
@@ -500,7 +1233,7 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: N = streep-punt (— ·) en A = punt-streep (· —). Ze zijn elkaars directe spiegelbeeld!",
+    "workedExampleText": "Voorbeeld: N = streep-punt (— ·) en A = punt-streep (· —). Ze zijn elkaars directe spiegelbeeld; P (· — — ·) is symmetrisch!",
     "title": "Nieuwe Bakens",
     "newTokens": [
       "N",
@@ -509,14 +1242,14 @@
     ],
     "charWpm": 10,
     "farnsworthWpm": 6,
-    "missionGoal": "Leer N, A en P eerst op zicht (strepen & punten) en daarna in een woord.",
+    "missionGoal": "Leer N, A en P in alle 5 oefenvormen en pas ze direct toe in Nederlandse veldwoorden.",
     "scenario": "In het veld telt elke seconde. Met N, A en P open je direct een reeks alledaagse nood- en kompaswoorden.",
-    "completionEffect": "Veldpost ontvangt nu helder de eerste drie nieuwe veldletters.",
+    "completionEffect": "Veldpost beheerst N, A en P op zicht, patroonkaart, gehoor, bouw en sleutel.",
     "steps": [
       {
         "id": "w2-l1-1",
         "type": "visual_read",
-        "prompt": "Nieuw teken: één streep + één punt (N)",
+        "prompt": "Nieuw teken N (— ·): één lange streep gevolgd door één punt",
         "target": "N",
         "answer": "N",
         "focusToken": "N",
@@ -530,58 +1263,192 @@
       },
       {
         "id": "w2-l1-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"N\"?",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N",
+        "choices": [
+          "M",
+          "A",
+          "N",
+          "P"
+        ]
+      },
+      {
+        "id": "w2-l1-3",
         "type": "visual_read",
-        "prompt": "Spiegelbeeld van N: punt + streep (A)",
+        "prompt": "Nieuw teken A (· —): het spiegelbeeld van N (punt + streep)",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A",
+        "choices": [
+          "P",
+          "A",
+          "U",
+          "N"
+        ],
+        "showIntroToken": "A"
+      },
+      {
+        "id": "w2-l1-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"A\"?",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A",
+        "choices": [
+          "N",
+          "P",
+          "U",
+          "A"
+        ]
+      },
+      {
+        "id": "w2-l1-5",
+        "type": "visual_read",
+        "prompt": "Nieuw teken P (· — — ·): symmetrisch punt · twee strepen · punt",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "P",
+          "A",
+          "N",
+          "R"
+        ],
+        "showIntroToken": "P"
+      },
+      {
+        "id": "w2-l1-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"P\"?",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "A",
+          "R",
+          "N",
+          "P"
+        ]
+      },
+      {
+        "id": "w2-l1-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
         "target": "A",
         "answer": "A",
         "focusToken": "A",
         "choices": [
           "A",
           "N",
-          "P",
-          "U"
-        ],
-        "showIntroToken": "A"
+          "U",
+          "P"
+        ]
       },
       {
-        "id": "w2-l1-3",
-        "type": "visual_read",
-        "prompt": "Symmetrisch patroon: punt · twee strepen · punt (P)",
-        "target": "P",
-        "answer": "P",
-        "focusToken": "P",
-        "choices": [
-          "P",
-          "R",
-          "A",
-          "N"
-        ],
-        "showIntroToken": "P"
-      },
-      {
-        "id": "w2-l1-4",
+        "id": "w2-l1-8",
         "type": "build_code",
-        "prompt": "Bouw het symmetrische ritme van \"P\"",
+        "prompt": "Bouw het morse-ritme voor \"P\"",
         "target": "P",
         "answer": "P",
         "expectedMorse": ".--.",
         "focusToken": "P"
       },
       {
-        "id": "w2-l1-5",
-        "type": "translate",
-        "prompt": "Vertaal dit 3-letterwoord op gehoor",
+        "id": "w2-l1-9",
+        "type": "visual_read",
+        "prompt": "Lees de strepen & punten van dit 3-letterwoord",
         "target": "PAN",
         "answer": "PAN",
         "focusToken": "PAN"
       },
       {
-        "id": "w2-l1-6",
+        "id": "w2-l1-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "P",
+          "N",
+          "A",
+          "R"
+        ]
+      },
+      {
+        "id": "w2-l1-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"A\"",
+        "target": "A",
+        "answer": "A",
+        "expectedMorse": ".-",
+        "focusToken": "A"
+      },
+      {
+        "id": "w2-l1-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N",
+        "choices": [
+          "N",
+          "M",
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "w2-l1-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"N\"",
+        "target": "N",
+        "answer": "N",
+        "expectedMorse": "-.",
+        "focusToken": "N"
+      },
+      {
+        "id": "w2-l1-14",
         "type": "key_send",
-        "prompt": "Sein het spiegelpaar \"A N\"",
+        "prompt": "Sein \"P\" met de handseinsleutel",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P"
+      },
+      {
+        "id": "w2-l1-15",
+        "type": "translate",
+        "prompt": "Vertaal dit korte veldwoord op gehoor",
+        "target": "MAN",
+        "answer": "MAN",
+        "focusToken": "MAN"
+      },
+      {
+        "id": "w2-l1-16",
+        "type": "key_send",
+        "prompt": "Sein \"N\" met de handseinsleutel",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N"
+      },
+      {
+        "id": "w2-l1-17",
+        "type": "key_send",
+        "prompt": "Sein het spiegelpaar \"A N\" achter elkaar",
         "target": "AN",
         "answer": "AN",
         "focusToken": "AN"
+      },
+      {
+        "id": "w2-l1-18",
+        "type": "key_send",
+        "prompt": "Sein \"A\" met de handseinsleutel",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A"
       }
     ],
     "requiresLevelId": "w1-l6"
@@ -599,57 +1466,122 @@
     ],
     "charWpm": 10,
     "farnsworthWpm": 6,
-    "missionGoal": "Voeg T, L en W toe via visuele leesoefeningen en vertaal herkenbare noodwoorden.",
+    "missionGoal": "Beheers T, L en W in alle 5 oefenvormen en oefen herkenbare noodwoorden zoals LAMP en WATER.",
     "scenario": "T is één krachtige streep (—). Samen met L (· — · ·) en W (· — —) ontstaat je eerste echte veldvocabulaire.",
-    "completionEffect": "Je leest en decodeert zelfstandig korte Nederlandse hulp- en buitenwoorden.",
+    "completionEffect": "Je leest, hoort, bouwt en seint T, L en W met gemak.",
     "steps": [
       {
         "id": "w2-l2-1",
         "type": "visual_read",
-        "prompt": "Eén enkele lange streep (T)",
+        "prompt": "Nieuw teken T (—): één enkele krachtige streep",
         "target": "T",
         "answer": "T",
         "focusToken": "T",
         "choices": [
+          "L",
           "T",
           "E",
-          "M",
-          "N"
+          "W"
         ],
         "showIntroToken": "T"
       },
       {
         "id": "w2-l2-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"T\"?",
+        "target": "T",
+        "answer": "T",
+        "focusToken": "T",
+        "choices": [
+          "T",
+          "L",
+          "W",
+          "E"
+        ]
+      },
+      {
+        "id": "w2-l2-3",
         "type": "visual_read",
-        "prompt": "Bekijk patroon L (· — · ·)",
+        "prompt": "Nieuw teken L (· — · ·): punt · streep · twee punten",
         "target": "L",
         "answer": "L",
         "focusToken": "L",
         "choices": [
           "L",
-          "P",
-          "R",
-          "W"
+          "T",
+          "W",
+          "P"
         ],
         "showIntroToken": "L"
       },
       {
-        "id": "w2-l2-3",
+        "id": "w2-l2-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"L\"?",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "T",
+          "P",
+          "L",
+          "W"
+        ]
+      },
+      {
+        "id": "w2-l2-5",
         "type": "visual_read",
-        "prompt": "Bekijk patroon W (· — —)",
+        "prompt": "Nieuw teken W (· — —): één punt gevolgd door twee lange strepen",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "L",
+          "T",
+          "P",
+          "W"
+        ],
+        "showIntroToken": "W"
+      },
+      {
+        "id": "w2-l2-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"W\"?",
         "target": "W",
         "answer": "W",
         "focusToken": "W",
         "choices": [
           "W",
-          "A",
-          "L",
-          "M"
-        ],
-        "showIntroToken": "W"
+          "T",
+          "P",
+          "L"
+        ]
       },
       {
-        "id": "w2-l2-4",
+        "id": "w2-l2-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "T",
+          "L",
+          "P",
+          "W"
+        ]
+      },
+      {
+        "id": "w2-l2-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"W\"",
+        "target": "W",
+        "answer": "W",
+        "expectedMorse": ".--",
+        "focusToken": "W"
+      },
+      {
+        "id": "w2-l2-9",
         "type": "visual_read",
         "prompt": "Lees de strepen & punten van dit noodvoorwerp",
         "target": "LAMP",
@@ -657,20 +1589,96 @@
         "focusToken": "LAMP"
       },
       {
-        "id": "w2-l2-5",
+        "id": "w2-l2-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "W",
+          "P",
+          "T",
+          "L"
+        ]
+      },
+      {
+        "id": "w2-l2-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"L\"",
+        "target": "L",
+        "answer": "L",
+        "expectedMorse": ".-..",
+        "focusToken": "L"
+      },
+      {
+        "id": "w2-l2-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "T",
+        "answer": "T",
+        "focusToken": "T",
+        "choices": [
+          "T",
+          "L",
+          "E",
+          "W"
+        ]
+      },
+      {
+        "id": "w2-l2-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"T\"",
+        "target": "T",
+        "answer": "T",
+        "expectedMorse": "-",
+        "focusToken": "T"
+      },
+      {
+        "id": "w2-l2-14",
+        "type": "key_send",
+        "prompt": "Sein \"W\" met de handseinsleutel",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W"
+      },
+      {
+        "id": "w2-l2-15",
         "type": "translate",
-        "prompt": "Vertaal dit veldbericht op gehoor",
+        "prompt": "Vertaal dit belangrijke hulpbericht op gehoor",
         "target": "WATER",
         "answer": "WATER",
         "focusToken": "WATER"
       },
       {
-        "id": "w2-l2-6",
+        "id": "w2-l2-16",
         "type": "key_send",
-        "prompt": "Sein één loepzuivere \"T\" (één lange streep)",
+        "prompt": "Sein \"T\" met de handseinsleutel",
         "target": "T",
         "answer": "T",
         "focusToken": "T"
+      },
+      {
+        "id": "w2-l2-17",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies het patroon voor \"N\"",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N",
+        "choices": [
+          "T",
+          "N",
+          "A",
+          "M"
+        ]
+      },
+      {
+        "id": "w2-l2-18",
+        "type": "key_send",
+        "prompt": "Sein \"L\" met de handseinsleutel",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L"
       }
     ],
     "requiresLevelId": "w2-l1"
@@ -686,52 +1694,168 @@
     ],
     "charWpm": 10,
     "farnsworthWpm": 6,
-    "missionGoal": "Beheers letter I (· ·) en sein korte Nederlandse woorden met de handseinsleutel.",
-    "scenario": "E (1 punt), I (2 punten) en S (3 punten) vormen een strakke trap. Oefen je ritme zodat de ontvanger elk woord direct begrijpt.",
-    "completionEffect": "Je verstuurt korte woorden met duidelijke pauzes tussen de letters.",
+    "missionGoal": "Beheers letter I (· ·) in alle 5 variaties en herhaal N, A, P, T, L en W met korte woorden.",
+    "scenario": "E (1 punt), I (2 punten) en S (3 punten) vormen een strakke trap. Oefen je ontvangst én je sleutelritme.",
+    "completionEffect": "Je onderscheidt E, I en S feilloos en seint korte veldwoorden met heldere pauzes.",
     "steps": [
       {
         "id": "w2-l3-1",
         "type": "visual_read",
-        "prompt": "Twee korte punten (I)",
+        "prompt": "Nieuw teken I (· ·): twee korte punten (tussen E en S in)",
         "target": "I",
         "answer": "I",
         "focusToken": "I",
         "choices": [
-          "I",
-          "E",
+          "U",
           "S",
-          "U"
+          "E",
+          "I"
         ],
         "showIntroToken": "I"
       },
       {
         "id": "w2-l3-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"I\"?",
+        "target": "I",
+        "answer": "I",
+        "focusToken": "I",
+        "choices": [
+          "S",
+          "I",
+          "U",
+          "E"
+        ]
+      },
+      {
+        "id": "w2-l3-3",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "I",
+        "answer": "I",
+        "focusToken": "I",
+        "choices": [
+          "S",
+          "U",
+          "I",
+          "E"
+        ]
+      },
+      {
+        "id": "w2-l3-4",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"I\"",
+        "target": "I",
+        "answer": "I",
+        "expectedMorse": "..",
+        "focusToken": "I"
+      },
+      {
+        "id": "w2-l3-5",
+        "type": "visual_read",
+        "prompt": "Vergelijk de punten-trap: E, I of S?",
+        "target": "E",
+        "answer": "E",
+        "focusToken": "E",
+        "choices": [
+          "E",
+          "T",
+          "I",
+          "S"
+        ]
+      },
+      {
+        "id": "w2-l3-6",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies het patroon voor \"A\"",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A",
+        "choices": [
+          "A",
+          "W",
+          "U",
+          "N"
+        ]
+      },
+      {
+        "id": "w2-l3-7",
+        "type": "recognize",
+        "prompt": "Op gehoor: 1, 2 of 3 punten?",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "E",
+          "I",
+          "S",
+          "U"
+        ]
+      },
+      {
+        "id": "w2-l3-8",
         "type": "key_send",
-        "prompt": "Sein \"I\" (di-dit)",
+        "prompt": "Sein het korte woord \"AT\"",
+        "target": "AT",
+        "answer": "AT",
+        "focusToken": "AT"
+      },
+      {
+        "id": "w2-l3-9",
+        "type": "visual_read",
+        "prompt": "Lees dit 4-letterige veldwoord",
+        "target": "WILT",
+        "answer": "WILT",
+        "focusToken": "WILT"
+      },
+      {
+        "id": "w2-l3-10",
+        "type": "key_send",
+        "prompt": "Sein \"I\" met de handseinsleutel",
         "target": "I",
         "answer": "I",
         "focusToken": "I",
         "showGuide": true
       },
       {
-        "id": "w2-l3-3",
-        "type": "key_send",
-        "prompt": "Sein \"AT\"",
-        "target": "AT",
-        "answer": "AT",
-        "focusToken": "AT"
+        "id": "w2-l3-11",
+        "type": "build_code",
+        "prompt": "Herhaling: bouw het patroon van \"L\"",
+        "target": "L",
+        "answer": "L",
+        "expectedMorse": ".-..",
+        "focusToken": "L"
       },
       {
-        "id": "w2-l3-4",
-        "type": "translate",
-        "prompt": "Vertaal het korte veldwoord op gehoor",
-        "target": "WILT",
-        "answer": "WILT",
-        "focusToken": "WILT"
+        "id": "w2-l3-12",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"W\"",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "P",
+          "W",
+          "L",
+          "A"
+        ]
       },
       {
-        "id": "w2-l3-5",
+        "id": "w2-l3-13",
+        "type": "recognize",
+        "prompt": "Scherpe luistercheck: P, L of W?",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "R",
+          "P",
+          "W",
+          "L"
+        ]
+      },
+      {
+        "id": "w2-l3-14",
         "type": "key_send",
         "prompt": "Sein \"LIT\" met heldere letterpauzes",
         "target": "LIT",
@@ -739,7 +1863,15 @@
         "focusToken": "LIT"
       },
       {
-        "id": "w2-l3-6",
+        "id": "w2-l3-15",
+        "type": "translate",
+        "prompt": "Vertaal dit veldwoord op gehoor",
+        "target": "PLAN",
+        "answer": "PLAN",
+        "focusToken": "PLAN"
+      },
+      {
+        "id": "w2-l3-16",
         "type": "key_send",
         "prompt": "Sein \"TIP\" op eigen tempo",
         "target": "TIP",
@@ -758,8 +1890,8 @@
     "newTokens": [],
     "charWpm": 10,
     "farnsworthWpm": 6,
-    "missionGoal": "Koppel alle 14 letters uit Wereld 1 en 2 in visuele, luister- en seinopdrachten.",
-    "scenario": "Een reddingsteam in de bergen meldt zich met een laag-vermogen zender (QRP). Lees en ontvang hun status en stuur een bevestiging terug.",
+    "missionGoal": "Combineer alle 14 letters uit Wereld 1 en 2 in gevarieerde visuele, luister-, bouw- en seinopdrachten.",
+    "scenario": "Een reddingsteam in de bergen meldt zich met een laag-vermogen zender (QRP). Ontvang hun status en stuur bevestigingen terug.",
     "completionEffect": "Tweerichtingscommunicatie met het veldteam is stabiel opgezet.",
     "steps": [
       {
@@ -772,6 +1904,20 @@
       },
       {
         "id": "w2-l4-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het symmetrische patroon van \"P\"",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "P",
+          "L",
+          "W",
+          "R"
+        ]
+      },
+      {
+        "id": "w2-l4-3",
         "type": "translate",
         "prompt": "Vertaal het tweede woord op gehoor",
         "target": "PLAN",
@@ -779,42 +1925,140 @@
         "focusToken": "PLAN"
       },
       {
-        "id": "w2-l4-3",
-        "type": "recognize",
-        "prompt": "Scherpe luister-check",
+        "id": "w2-l4-4",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"W\"",
         "target": "W",
         "answer": "W",
-        "focusToken": "W",
+        "expectedMorse": ".--",
+        "focusToken": "W"
+      },
+      {
+        "id": "w2-l4-5",
+        "type": "recognize",
+        "prompt": "Spiegelcheck op gehoor: N of A?",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N",
         "choices": [
-          "W",
-          "R",
-          "P",
-          "L"
+          "N",
+          "T",
+          "A",
+          "M"
         ]
       },
       {
-        "id": "w2-l4-4",
+        "id": "w2-l4-6",
         "type": "key_send",
-        "prompt": "Bevestig met \"OK\"",
+        "prompt": "Bevestig kort met \"OK\"",
         "target": "OK",
         "answer": "OK",
         "focusToken": "OK"
       },
       {
-        "id": "w2-l4-5",
+        "id": "w2-l4-7",
+        "type": "visual_read",
+        "prompt": "Lees de 4 elementen van deze letter",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "R",
+          "W",
+          "P",
+          "L"
+        ]
+      },
+      {
+        "id": "w2-l4-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het enkelvoudige patroon voor \"T\"",
+        "target": "T",
+        "answer": "T",
+        "focusToken": "T",
+        "choices": [
+          "T",
+          "N",
+          "M",
+          "E"
+        ]
+      },
+      {
+        "id": "w2-l4-9",
         "type": "translate",
-        "prompt": "Vertaal de weerswaarschuwing",
+        "prompt": "Vertaal de weerswaarschuwing op gehoor",
         "target": "STORM",
         "answer": "STORM",
         "focusToken": "STORM"
       },
       {
-        "id": "w2-l4-6",
+        "id": "w2-l4-10",
+        "type": "build_code",
+        "prompt": "Bouw het patroon voor \"A\"",
+        "target": "A",
+        "answer": "A",
+        "expectedMorse": ".-",
+        "focusToken": "A"
+      },
+      {
+        "id": "w2-l4-11",
+        "type": "recognize",
+        "prompt": "Scherpe luistercheck",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "A",
+          "L",
+          "P",
+          "W"
+        ]
+      },
+      {
+        "id": "w2-l4-12",
         "type": "key_send",
         "prompt": "Sein kort terug: \"KOM\"",
         "target": "KOM",
         "answer": "KOM",
         "focusToken": "KOM"
+      },
+      {
+        "id": "w2-l4-13",
+        "type": "visual_read",
+        "prompt": "Lees dit kampeerwoord in morse",
+        "target": "TENT",
+        "answer": "TENT",
+        "focusToken": "TENT"
+      },
+      {
+        "id": "w2-l4-14",
+        "type": "pattern_pick",
+        "prompt": "Kies het 2-punten patroon voor \"I\"",
+        "target": "I",
+        "answer": "I",
+        "focusToken": "I",
+        "choices": [
+          "E",
+          "A",
+          "S",
+          "I"
+        ]
+      },
+      {
+        "id": "w2-l4-15",
+        "type": "translate",
+        "prompt": "Vertaal het waarschuwingswoord op gehoor",
+        "target": "ALARM",
+        "answer": "ALARM",
+        "focusToken": "ALARM"
+      },
+      {
+        "id": "w2-l4-16",
+        "type": "key_send",
+        "prompt": "Sein het bevestigingswoord \"NET\"",
+        "target": "NET",
+        "answer": "NET",
+        "focusToken": "NET"
       }
     ],
     "requiresLevelId": "w2-l3"
@@ -829,9 +2073,9 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "qsb": 0.45,
-    "missionGoal": "Blijf foutloos ontvangen wanneer de signaalsterkte op de band fluctueert (fading).",
-    "scenario": "Door atmosferische reflectie (QSB) wordt het inkomende signaal beurtelings zachter en harder. Laat je ritmegevoel niet van de wijs brengen!",
-    "completionEffect": "Ondanks stevige QSB-fading heb je elk teken en woord feilloos opgevangen.",
+    "missionGoal": "Blijf foutloos herkennen, lezen, bouwen en seinen wanneer de signaalsterkte op de band golft (QSB-fading).",
+    "scenario": "Door atmosferische reflectie (QSB) wordt het inkomende signaal beurtelings zachter en harder. Vertrouw op het ritme!",
+    "completionEffect": "Ondanks stevige QSB-fading heb je elk teken en woord feilloos verwerkt.",
     "steps": [
       {
         "id": "w2-l5-1",
@@ -841,28 +2085,51 @@
         "answer": "L",
         "focusToken": "L",
         "choices": [
+          "R",
           "L",
           "P",
-          "R",
           "W"
         ]
       },
       {
         "id": "w2-l5-2",
+        "type": "pattern_pick",
+        "prompt": "Kies de juiste patroonkaart voor \"L\"",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "W",
+          "R",
+          "L",
+          "P"
+        ]
+      },
+      {
+        "id": "w2-l5-3",
         "type": "recognize",
         "prompt": "Op gehoor door de QSB-fading heen",
         "target": "I",
         "answer": "I",
         "focusToken": "I",
         "choices": [
-          "E",
-          "I",
           "S",
+          "I",
+          "E",
           "U"
         ]
       },
       {
-        "id": "w2-l5-3",
+        "id": "w2-l5-4",
+        "type": "build_code",
+        "prompt": "Bouw het ritme voor \"N\"",
+        "target": "N",
+        "answer": "N",
+        "expectedMorse": "-.",
+        "focusToken": "N"
+      },
+      {
+        "id": "w2-l5-5",
         "type": "translate",
         "prompt": "Vertaal het fading-bericht",
         "target": "ALARM",
@@ -870,7 +2137,7 @@
         "focusToken": "ALARM"
       },
       {
-        "id": "w2-l5-4",
+        "id": "w2-l5-6",
         "type": "key_send",
         "prompt": "Herhaal helder: sein \"NA\"",
         "target": "NA",
@@ -878,7 +2145,58 @@
         "focusToken": "NA"
       },
       {
-        "id": "w2-l5-5",
+        "id": "w2-l5-7",
+        "type": "visual_read",
+        "prompt": "Lees het teken door de fading heen",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "W",
+          "L",
+          "P",
+          "M"
+        ]
+      },
+      {
+        "id": "w2-l5-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor \"P\"",
+        "target": "P",
+        "answer": "P",
+        "focusToken": "P",
+        "choices": [
+          "P",
+          "L",
+          "R",
+          "W"
+        ]
+      },
+      {
+        "id": "w2-l5-9",
+        "type": "recognize",
+        "prompt": "Op gehoor bij zwak signaal: A of N?",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A",
+        "choices": [
+          "N",
+          "U",
+          "W",
+          "A"
+        ]
+      },
+      {
+        "id": "w2-l5-10",
+        "type": "build_code",
+        "prompt": "Bouw de twee korte punten van \"I\"",
+        "target": "I",
+        "answer": "I",
+        "expectedMorse": "..",
+        "focusToken": "I"
+      },
+      {
+        "id": "w2-l5-11",
         "type": "translate",
         "prompt": "Vertaal dit woord bij wisselend volume",
         "target": "PRINT",
@@ -886,12 +2204,56 @@
         "focusToken": "PRINT"
       },
       {
-        "id": "w2-l5-6",
+        "id": "w2-l5-12",
         "type": "key_send",
-        "prompt": "Sluit af met \"WIL\"",
+        "prompt": "Sein de bevestiging \"WIL\"",
         "target": "WIL",
         "answer": "WIL",
         "focusToken": "WIL"
+      },
+      {
+        "id": "w2-l5-13",
+        "type": "visual_read",
+        "prompt": "Eén enkele streep of twee?",
+        "target": "T",
+        "answer": "T",
+        "focusToken": "T",
+        "choices": [
+          "E",
+          "T",
+          "N",
+          "M"
+        ]
+      },
+      {
+        "id": "w2-l5-14",
+        "type": "recognize",
+        "prompt": "Laatste QSB-teken op gehoor",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "P",
+          "L",
+          "W",
+          "R"
+        ]
+      },
+      {
+        "id": "w2-l5-15",
+        "type": "translate",
+        "prompt": "Vertaal dit korte woord door de fading",
+        "target": "TOON",
+        "answer": "TOON",
+        "focusToken": "TOON"
+      },
+      {
+        "id": "w2-l5-16",
+        "type": "key_send",
+        "prompt": "Sluit af met \"PAL\"",
+        "target": "PAL",
+        "answer": "PAL",
+        "focusToken": "PAL"
       }
     ],
     "requiresLevelId": "w2-l4"
@@ -906,33 +2268,92 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "qsb": 0.25,
-    "missionGoal": "Verwerk een complete off-grid veldmelding met alle 14 geleerde letters.",
-    "scenario": "Het mobiele noodnetwerk ligt plat. Via jouw 5-watt batterijzender coördineer je het laatste hulpbericht voor de veldpost.",
+    "missionGoal": "Verwerk een complete off-grid veldmelding met alle 14 geleerde letters in alle oefenvormen.",
+    "scenario": "Het mobiele noodnetwerk ligt plat. Via jouw 5-watt batterijzender coördineer je het volledige hulpbericht voor de veldpost.",
     "completionEffect": "Veldpost is volledig operationeel! Eindeloze Nooddienst én Wereld 3 (Luchtvaartbakens) zijn vrijgespeeld!",
     "steps": [
       {
         "id": "w2-l6-1",
-        "type": "translate",
-        "prompt": "Vertaal het afstemwoord",
-        "target": "TOON",
-        "answer": "TOON",
-        "focusToken": "TOON"
-      },
-      {
-        "id": "w2-l6-2",
-        "type": "translate",
-        "prompt": "Vertaal de eerste hulpvraag",
+        "type": "visual_read",
+        "prompt": "Lees de eerste hulpvraag in strepen & punten",
         "target": "WATER",
         "answer": "WATER",
         "focusToken": "WATER"
       },
       {
+        "id": "w2-l6-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor \"W\"",
+        "target": "W",
+        "answer": "W",
+        "focusToken": "W",
+        "choices": [
+          "A",
+          "W",
+          "L",
+          "P"
+        ]
+      },
+      {
         "id": "w2-l6-3",
+        "type": "translate",
+        "prompt": "Vertaal het afstemwoord op gehoor",
+        "target": "TOON",
+        "answer": "TOON",
+        "focusToken": "TOON"
+      },
+      {
+        "id": "w2-l6-4",
         "type": "recognize",
         "prompt": "Snelle tekenverificatie op gehoor",
         "target": "P",
         "answer": "P",
         "focusToken": "P",
+        "choices": [
+          "R",
+          "W",
+          "P",
+          "L"
+        ]
+      },
+      {
+        "id": "w2-l6-5",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"P\"",
+        "target": "P",
+        "answer": "P",
+        "expectedMorse": ".--.",
+        "focusToken": "P"
+      },
+      {
+        "id": "w2-l6-6",
+        "type": "key_send",
+        "prompt": "Sein de bevestiging \"LAMP\"",
+        "target": "LAMP",
+        "answer": "LAMP",
+        "focusToken": "LAMP"
+      },
+      {
+        "id": "w2-l6-7",
+        "type": "visual_read",
+        "prompt": "Visuele spiegelcheck: N of A?",
+        "target": "N",
+        "answer": "N",
+        "focusToken": "N",
+        "choices": [
+          "T",
+          "A",
+          "M",
+          "N"
+        ]
+      },
+      {
+        "id": "w2-l6-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor \"L\"",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
         "choices": [
           "P",
           "L",
@@ -941,23 +2362,82 @@
         ]
       },
       {
-        "id": "w2-l6-4",
+        "id": "w2-l6-9",
         "type": "translate",
-        "prompt": "Vertaal het langere veldwoord",
+        "prompt": "Vertaal het langere veldwoord op gehoor",
         "target": "KLIMAAT",
         "answer": "KLIMAAT",
         "focusToken": "KLIMAAT"
       },
       {
-        "id": "w2-l6-5",
-        "type": "key_send",
-        "prompt": "Sein de bevestiging \"LAMP\"",
-        "target": "LAMP",
-        "answer": "LAMP",
-        "focusToken": "LAMP"
+        "id": "w2-l6-10",
+        "type": "recognize",
+        "prompt": "Op gehoor: hoeveel lange strepen?",
+        "target": "T",
+        "answer": "T",
+        "focusToken": "T",
+        "choices": [
+          "E",
+          "M",
+          "O",
+          "T"
+        ]
       },
       {
-        "id": "w2-l6-6",
+        "id": "w2-l6-11",
+        "type": "build_code",
+        "prompt": "Bouw letter \"T\"",
+        "target": "T",
+        "answer": "T",
+        "expectedMorse": "-",
+        "focusToken": "T"
+      },
+      {
+        "id": "w2-l6-12",
+        "type": "translate",
+        "prompt": "Vertaal dit 5-letterwoord op gehoor",
+        "target": "SPORT",
+        "answer": "SPORT",
+        "focusToken": "SPORT"
+      },
+      {
+        "id": "w2-l6-13",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"A\"",
+        "target": "A",
+        "answer": "A",
+        "focusToken": "A",
+        "choices": [
+          "U",
+          "A",
+          "W",
+          "N"
+        ]
+      },
+      {
+        "id": "w2-l6-14",
+        "type": "recognize",
+        "prompt": "Snel op gehoor: E, I of S?",
+        "target": "I",
+        "answer": "I",
+        "focusToken": "I",
+        "choices": [
+          "I",
+          "E",
+          "U",
+          "S"
+        ]
+      },
+      {
+        "id": "w2-l6-15",
+        "type": "key_send",
+        "prompt": "Sein de veldpost-roepnaam \"POST\"",
+        "target": "POST",
+        "answer": "POST",
+        "focusToken": "POST"
+      },
+      {
+        "id": "w2-l6-16",
         "type": "key_send",
         "prompt": "Sluit het veldbericht af met \"OK\"",
         "target": "OK",
@@ -973,7 +2453,7 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: VOR-bakens zenden op 1020 Hz. Zie én hoor de patronen voor J (· — — —), Z (— — · ·) en F (· · — ·).",
+    "workedExampleText": "Voorbeeld: VOR-bakens zenden op 1020 Hz. Zie én hoor J (· — — —), Z (— — · ·) en F (· · — ·).",
     "title": "Cockpit 1020 Hz",
     "newTokens": [
       "J",
@@ -983,79 +2463,219 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "toneHz": 1020,
-    "missionGoal": "Wen aan de authentieke 1020 Hz luchtvaarttoon met visuele en auditieve checks voor J, Z en F.",
-    "scenario": "Elke keer dat een piloot een VOR- of ILS-baken afstemt, klinkt de stationscode op 1020 Hz. Leer J, Z en F eerst visueel + auditief.",
-    "completionEffect": "Je cockpit-ontvanger staat afgestemd op 1020 Hz en herkent J, Z en F zonder aarzeling.",
+    "missionGoal": "Wen aan de authentieke 1020 Hz luchtvaarttoon en beheers J, Z en F in alle 5 oefenvormen.",
+    "scenario": "Elke keer dat een piloot een VOR- of ILS-baken afstemt, klinkt de stationscode op 1020 Hz. Leer J, Z en F volledig kennen.",
+    "completionEffect": "Je cockpit-ontvanger staat strak op 1020 Hz en herkent J, Z en F zonder aarzeling.",
     "steps": [
       {
         "id": "w3-l1-1",
         "type": "visual_read",
-        "prompt": "Nieuw teken op 1020 Hz: één punt + drie strepen (J)",
+        "prompt": "Nieuw teken J (· — — —) op 1020 Hz: één punt en drie strepen",
         "target": "J",
         "answer": "J",
         "focusToken": "J",
         "choices": [
-          "J",
-          "W",
           "Z",
-          "F"
+          "J",
+          "F",
+          "W"
         ],
         "showIntroToken": "J"
       },
       {
         "id": "w3-l1-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"J\"?",
+        "target": "J",
+        "answer": "J",
+        "focusToken": "J",
+        "choices": [
+          "Z",
+          "F",
+          "J",
+          "W"
+        ]
+      },
+      {
+        "id": "w3-l1-3",
         "type": "visual_read",
-        "prompt": "Nieuw teken: twee strepen + twee punten (Z)",
+        "prompt": "Nieuw teken Z (— — · ·): twee strepen en twee punten",
         "target": "Z",
         "answer": "Z",
         "focusToken": "Z",
         "choices": [
           "Z",
-          "J",
           "F",
-          "M"
+          "M",
+          "J"
         ],
         "showIntroToken": "Z"
       },
       {
-        "id": "w3-l1-3",
+        "id": "w3-l1-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"Z\"?",
+        "target": "Z",
+        "answer": "Z",
+        "focusToken": "Z",
+        "choices": [
+          "F",
+          "J",
+          "Z",
+          "M"
+        ]
+      },
+      {
+        "id": "w3-l1-5",
         "type": "visual_read",
-        "prompt": "Nieuw teken: twee punten · streep · punt (F)",
+        "prompt": "Nieuw teken F (· · — ·): twee punten · streep · punt",
         "target": "F",
         "answer": "F",
         "focusToken": "F",
         "choices": [
+          "Z",
           "F",
           "L",
-          "U",
-          "Z"
+          "J"
         ],
         "showIntroToken": "F"
       },
       {
-        "id": "w3-l1-4",
+        "id": "w3-l1-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"F\"?",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "L",
+          "J",
+          "Z",
+          "F"
+        ]
+      },
+      {
+        "id": "w3-l1-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "Z",
+        "answer": "Z",
+        "focusToken": "Z",
+        "choices": [
+          "M",
+          "J",
+          "Z",
+          "F"
+        ]
+      },
+      {
+        "id": "w3-l1-8",
         "type": "build_code",
-        "prompt": "Bouw het ritme van \"F\"",
+        "prompt": "Bouw het morse-ritme voor \"F\"",
         "target": "F",
         "answer": "F",
         "expectedMorse": "..-.",
         "focusToken": "F"
       },
       {
-        "id": "w3-l1-5",
-        "type": "translate",
-        "prompt": "Vertaal deze 3-letter bakencode op gehoor",
+        "id": "w3-l1-9",
+        "type": "visual_read",
+        "prompt": "Lees deze 3-letterige bakencode (1020 Hz)",
         "target": "FIZ",
         "answer": "FIZ",
         "focusToken": "FIZ"
       },
       {
-        "id": "w3-l1-6",
+        "id": "w3-l1-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "J",
+          "L",
+          "F",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l1-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"Z\"",
+        "target": "Z",
+        "answer": "Z",
+        "expectedMorse": "--..",
+        "focusToken": "Z"
+      },
+      {
+        "id": "w3-l1-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "J",
+        "answer": "J",
+        "focusToken": "J",
+        "choices": [
+          "J",
+          "W",
+          "F",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l1-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"J\"",
+        "target": "J",
+        "answer": "J",
+        "expectedMorse": ".---",
+        "focusToken": "J"
+      },
+      {
+        "id": "w3-l1-14",
         "type": "key_send",
-        "prompt": "Sein de letter \"J\" met de sleutel",
+        "prompt": "Sein \"F\" met de handseinsleutel",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F"
+      },
+      {
+        "id": "w3-l1-15",
+        "type": "translate",
+        "prompt": "Vertaal deze bakencode op 1020 Hz",
+        "target": "ZEF",
+        "answer": "ZEF",
+        "focusToken": "ZEF"
+      },
+      {
+        "id": "w3-l1-16",
+        "type": "key_send",
+        "prompt": "Sein \"J\" met de handseinsleutel",
         "target": "J",
         "answer": "J",
         "focusToken": "J"
+      },
+      {
+        "id": "w3-l1-17",
+        "type": "recognize",
+        "prompt": "Contrastcheck op 1020 Hz: L of F?",
+        "target": "L",
+        "answer": "L",
+        "focusToken": "L",
+        "choices": [
+          "P",
+          "F",
+          "R",
+          "L"
+        ]
+      },
+      {
+        "id": "w3-l1-18",
+        "type": "key_send",
+        "prompt": "Sein \"Z\" met de handseinsleutel",
+        "target": "Z",
+        "answer": "Z",
+        "focusToken": "Z"
       }
     ],
     "requiresLevelId": "w2-l6"
@@ -1073,42 +2693,93 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "toneHz": 1020,
-    "missionGoal": "Voeg Y en C toe en identificeer echte Nederlandse luchtvaartbakens (SPL, RTM, SPY).",
+    "missionGoal": "Beheers Y en C in alle 5 variaties en identificeer echte Nederlandse VOR-bakens (SPL, RTM, SPY, EEL).",
     "scenario": "Boven Nederland kruisen piloten dagelijks de VOR-bakens Schiphol (SPL), Rotterdam (RTM), Pampus (PAM), Eelde (EEL) en Spijkerboor (SPY).",
-    "completionEffect": "Je herkent de belangrijkste Nederlandse VOR-bakens direct in beeld én geluid.",
+    "completionEffect": "Je herkent de belangrijkste Nederlandse VOR-bakens direct op zicht én 1020 Hz gehoor.",
     "steps": [
       {
         "id": "w3-l2-1",
         "type": "visual_read",
-        "prompt": "Nieuw teken: streep · punt · twee strepen (Y)",
+        "prompt": "Nieuw teken Y (— · — —): streep · punt · twee strepen",
         "target": "Y",
         "answer": "Y",
         "focusToken": "Y",
         "choices": [
           "Y",
-          "C",
           "K",
+          "C",
           "Z"
         ],
         "showIntroToken": "Y"
       },
       {
         "id": "w3-l2-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"Y\"?",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
+        "choices": [
+          "Z",
+          "K",
+          "Y",
+          "C"
+        ]
+      },
+      {
+        "id": "w3-l2-3",
         "type": "visual_read",
-        "prompt": "Nieuw teken: streep · punt · streep · punt (C)",
+        "prompt": "Nieuw teken C (— · — ·): afwisselend streep · punt · streep · punt",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C",
+        "choices": [
+          "R",
+          "Y",
+          "K",
+          "C"
+        ],
+        "showIntroToken": "C"
+      },
+      {
+        "id": "w3-l2-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"C\"?",
         "target": "C",
         "answer": "C",
         "focusToken": "C",
         "choices": [
           "C",
           "Y",
-          "K",
-          "R"
-        ],
-        "showIntroToken": "C"
+          "R",
+          "K"
+        ]
       },
       {
-        "id": "w3-l2-3",
+        "id": "w3-l2-5",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C",
+        "choices": [
+          "C",
+          "K",
+          "R",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l2-6",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"C\"",
+        "target": "C",
+        "answer": "C",
+        "expectedMorse": "-.-.",
+        "focusToken": "C"
+      },
+      {
+        "id": "w3-l2-7",
         "type": "visual_read",
         "prompt": "Lees de baken-code van Schiphol (SPL)",
         "target": "SPL",
@@ -1116,28 +2787,90 @@
         "focusToken": "SPL"
       },
       {
-        "id": "w3-l2-4",
+        "id": "w3-l2-8",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies het patroon voor \"J\"",
+        "target": "J",
+        "answer": "J",
+        "focusToken": "J",
+        "choices": [
+          "W",
+          "Y",
+          "Z",
+          "J"
+        ]
+      },
+      {
+        "id": "w3-l2-9",
         "type": "translate",
-        "prompt": "Identificeer dit baken op gehoor (Rotterdam)",
+        "prompt": "Identificeer dit baken op 1020 Hz (Rotterdam)",
         "target": "RTM",
         "answer": "RTM",
         "focusToken": "RTM"
       },
       {
-        "id": "w3-l2-5",
+        "id": "w3-l2-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
+        "choices": [
+          "Z",
+          "C",
+          "K",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l2-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"Y\"",
+        "target": "Y",
+        "answer": "Y",
+        "expectedMorse": "-.--",
+        "focusToken": "Y"
+      },
+      {
+        "id": "w3-l2-12",
+        "type": "key_send",
+        "prompt": "Sein \"Y\" met de handseinsleutel",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y"
+      },
+      {
+        "id": "w3-l2-13",
+        "type": "build_code",
+        "prompt": "Herhaling: bouw het patroon van \"Z\"",
+        "target": "Z",
+        "answer": "Z",
+        "expectedMorse": "--..",
+        "focusToken": "Z"
+      },
+      {
+        "id": "w3-l2-14",
+        "type": "key_send",
+        "prompt": "Sein \"C\" met de handseinsleutel",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C"
+      },
+      {
+        "id": "w3-l2-15",
         "type": "translate",
-        "prompt": "Identificeer dit baken op gehoor (Spijkerboor)",
+        "prompt": "Identificeer dit baken op 1020 Hz (Spijkerboor)",
         "target": "SPY",
         "answer": "SPY",
         "focusToken": "SPY"
       },
       {
-        "id": "w3-l2-6",
+        "id": "w3-l2-16",
         "type": "key_send",
-        "prompt": "Sein letter \"C\" (— · — ·)",
-        "target": "C",
-        "answer": "C",
-        "focusToken": "C"
+        "prompt": "Bevestig Schiphol door zelf \"SPL\" te seinen",
+        "target": "SPL",
+        "answer": "SPL",
+        "focusToken": "SPL"
       }
     ],
     "requiresLevelId": "w3-l1"
@@ -1155,59 +2888,176 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "toneHz": 1020,
-    "missionGoal": "Leer V (Beethovens 5e: · · · —) en G (— — ·) en sein bakencodes terug.",
+    "missionGoal": "Leer V (Beethovens 5e: · · · —) en G (— — ·) in alle 5 variaties en bevestig baken-ID's terug.",
     "scenario": "V heeft het beroemde ritme van Beethovens Vijfde Symfonie (· · · —). Samen met G zijn nu al 21 van de 26 letters actief!",
-    "completionEffect": "Je identificeert én bevestigt baken-ID's met strak ritme.",
+    "completionEffect": "Je identificeert én bevestigt luchtvaartbakens met een rotsvast ritme.",
     "steps": [
       {
         "id": "w3-l3-1",
         "type": "visual_read",
-        "prompt": "Drie korte punten + één lange streep (V)",
+        "prompt": "Nieuw teken V (· · · —): Beethovens 5e (drie punten + één streep)",
         "target": "V",
         "answer": "V",
         "focusToken": "V",
         "choices": [
-          "V",
           "U",
-          "S",
-          "F"
+          "V",
+          "G",
+          "S"
         ],
         "showIntroToken": "V"
       },
       {
         "id": "w3-l3-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"V\"?",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V",
+        "choices": [
+          "G",
+          "U",
+          "S",
+          "V"
+        ]
+      },
+      {
+        "id": "w3-l3-3",
         "type": "visual_read",
-        "prompt": "Twee lange strepen + één korte punt (G)",
+        "prompt": "Nieuw teken G (— — ·): twee lange strepen + één punt",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G",
+        "choices": [
+          "M",
+          "Z",
+          "G",
+          "V"
+        ],
+        "showIntroToken": "G"
+      },
+      {
+        "id": "w3-l3-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"G\"?",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G",
+        "choices": [
+          "M",
+          "G",
+          "V",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l3-5",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
         "target": "G",
         "answer": "G",
         "focusToken": "G",
         "choices": [
           "G",
-          "M",
           "Z",
-          "W"
-        ],
-        "showIntroToken": "G"
+          "V",
+          "M"
+        ]
       },
       {
-        "id": "w3-l3-3",
+        "id": "w3-l3-6",
         "type": "build_code",
-        "prompt": "Bouw het beroemde ritme van \"V\"",
+        "prompt": "Bouw het morse-ritme voor \"G\"",
+        "target": "G",
+        "answer": "G",
+        "expectedMorse": "--.",
+        "focusToken": "G"
+      },
+      {
+        "id": "w3-l3-7",
+        "type": "visual_read",
+        "prompt": "Lees dit VOR-baken (Pampus)",
+        "target": "PAM",
+        "answer": "PAM",
+        "focusToken": "PAM"
+      },
+      {
+        "id": "w3-l3-8",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies het patroon voor \"F\"",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "U",
+          "V",
+          "F",
+          "L"
+        ]
+      },
+      {
+        "id": "w3-l3-9",
+        "type": "translate",
+        "prompt": "Vertaal dit 3-letter baken op 1020 Hz",
+        "target": "VLF",
+        "answer": "VLF",
+        "focusToken": "VLF"
+      },
+      {
+        "id": "w3-l3-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V",
+        "choices": [
+          "S",
+          "U",
+          "V",
+          "G"
+        ]
+      },
+      {
+        "id": "w3-l3-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"V\"",
         "target": "V",
         "answer": "V",
         "expectedMorse": "...-",
         "focusToken": "V"
       },
       {
-        "id": "w3-l3-4",
-        "type": "translate",
-        "prompt": "Vertaal dit VOR-baken op gehoor (Pampus)",
-        "target": "PAM",
-        "answer": "PAM",
-        "focusToken": "PAM"
+        "id": "w3-l3-12",
+        "type": "key_send",
+        "prompt": "Sein \"V\" met de handseinsleutel",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V"
       },
       {
-        "id": "w3-l3-5",
+        "id": "w3-l3-13",
+        "type": "recognize",
+        "prompt": "Herhaling op 1020 Hz: Y of C?",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
+        "choices": [
+          "G",
+          "Z",
+          "C",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l3-14",
+        "type": "key_send",
+        "prompt": "Sein \"G\" met de handseinsleutel",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G"
+      },
+      {
+        "id": "w3-l3-15",
         "type": "key_send",
         "prompt": "Sein de controleletters \"V G\"",
         "target": "VG",
@@ -1215,12 +3065,12 @@
         "focusToken": "VG"
       },
       {
-        "id": "w3-l3-6",
+        "id": "w3-l3-16",
         "type": "key_send",
-        "prompt": "Bevestig het baken door zelf \"SPL\" te seinen",
-        "target": "SPL",
-        "answer": "SPL",
-        "focusToken": "SPL"
+        "prompt": "Bevestig het baken door zelf \"PAM\" te seinen",
+        "target": "PAM",
+        "answer": "PAM",
+        "focusToken": "PAM"
       }
     ],
     "requiresLevelId": "w3-l2"
@@ -1235,9 +3085,9 @@
     "charWpm": 10,
     "farnsworthWpm": 7,
     "toneHz": 1020,
-    "missionGoal": "Volg een complete Nederlandse vluchtroute langs opeenvolgende navigatiebakens.",
-    "scenario": "Van Groningen (EEL) via Pampus (PAM) naar Schiphol (SPL) en Rotterdam (RTM): verifieer elk waypoint foutloos.",
-    "completionEffect": "De volledige vluchtroute over Nederland is op baken-ID's geverifieerd.",
+    "missionGoal": "Volg een complete Nederlandse vluchtroute langs bakens en herhaal alle 7 nieuwe luchtvaartletters (J Z F Y C V G).",
+    "scenario": "Van Groningen (EEL) via Pampus (PAM) naar Schiphol (SPL) en Rotterdam (RTM): verifieer elk waypoint in beeld, geluid en seinsleutel.",
+    "completionEffect": "De volledige vluchtroute over Nederland is foutloos op baken-ID's geverifieerd.",
     "steps": [
       {
         "id": "w3-l4-1",
@@ -1249,30 +3099,51 @@
       },
       {
         "id": "w3-l4-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor \"G\"",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G",
+        "choices": [
+          "M",
+          "W",
+          "Z",
+          "G"
+        ]
+      },
+      {
+        "id": "w3-l4-3",
         "type": "translate",
-        "prompt": "Waypoint 2 op gehoor: Amsterdam TMA",
+        "prompt": "Waypoint 2 op 1020 Hz: Amsterdam TMA",
         "target": "AMS",
         "answer": "AMS",
         "focusToken": "AMS"
       },
       {
-        "id": "w3-l4-3",
-        "type": "translate",
-        "prompt": "Waypoint 3: oefenbaken GZR",
-        "target": "GZR",
-        "answer": "GZR",
-        "focusToken": "GZR"
-      },
-      {
         "id": "w3-l4-4",
-        "type": "translate",
-        "prompt": "Waypoint 4: baken VLF",
-        "target": "VLF",
-        "answer": "VLF",
-        "focusToken": "VLF"
+        "type": "recognize",
+        "prompt": "Beethovens 5e op 1020 Hz: V, U of F?",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V",
+        "choices": [
+          "F",
+          "U",
+          "S",
+          "V"
+        ]
       },
       {
         "id": "w3-l4-5",
+        "type": "build_code",
+        "prompt": "Bouw het afwisselende patroon van \"C\"",
+        "target": "C",
+        "answer": "C",
+        "expectedMorse": "-.-.",
+        "focusToken": "C"
+      },
+      {
+        "id": "w3-l4-6",
         "type": "key_send",
         "prompt": "Bevestig waypoint \"PAM\" met de sleutel",
         "target": "PAM",
@@ -1280,7 +3151,110 @@
         "focusToken": "PAM"
       },
       {
-        "id": "w3-l4-6",
+        "id": "w3-l4-7",
+        "type": "visual_read",
+        "prompt": "Lees de 2 strepen + 2 punten",
+        "target": "Z",
+        "answer": "Z",
+        "focusToken": "Z",
+        "choices": [
+          "G",
+          "J",
+          "Z",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l4-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"V\"",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V",
+        "choices": [
+          "S",
+          "U",
+          "V",
+          "F"
+        ]
+      },
+      {
+        "id": "w3-l4-9",
+        "type": "translate",
+        "prompt": "Waypoint 3 op 1020 Hz: oefenbaken GZR",
+        "target": "GZR",
+        "answer": "GZR",
+        "focusToken": "GZR"
+      },
+      {
+        "id": "w3-l4-10",
+        "type": "recognize",
+        "prompt": "Scherp op 1020 Hz: F of L?",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "L",
+          "F",
+          "V",
+          "U"
+        ]
+      },
+      {
+        "id": "w3-l4-11",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"Y\"",
+        "target": "Y",
+        "answer": "Y",
+        "expectedMorse": "-.--",
+        "focusToken": "Y"
+      },
+      {
+        "id": "w3-l4-12",
+        "type": "translate",
+        "prompt": "Waypoint 4: baken VLF",
+        "target": "VLF",
+        "answer": "VLF",
+        "focusToken": "VLF"
+      },
+      {
+        "id": "w3-l4-13",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"C\"",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C",
+        "choices": [
+          "R",
+          "C",
+          "K",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l4-14",
+        "type": "recognize",
+        "prompt": "Op 1020 Hz: één punt en drie strepen",
+        "target": "J",
+        "answer": "J",
+        "focusToken": "J",
+        "choices": [
+          "P",
+          "Y",
+          "J",
+          "W"
+        ]
+      },
+      {
+        "id": "w3-l4-15",
+        "type": "visual_read",
+        "prompt": "Lees waypoint Spijkerboor (SPY)",
+        "target": "SPY",
+        "answer": "SPY",
+        "focusToken": "SPY"
+      },
+      {
+        "id": "w3-l4-16",
         "type": "key_send",
         "prompt": "Sluit de route af: sein \"RTM\"",
         "target": "RTM",
@@ -1300,9 +3274,9 @@
     "charWpm": 10,
     "farnsworthWpm": 8,
     "toneHz": 1020,
-    "missionGoal": "Ontmasker een baken in onderhoud (T-E-S-T) tussen actieve navigatiebakens.",
-    "scenario": "Veiligheidscheck! Wanneer technici aan een VOR werken, zendt het baken T-E-S-T uit. Een piloot die blind vertrouwt op de naald vliegt de verkeerde kant op!",
-    "completionEffect": "Je hebt het onderhoudsbaken op tijd herkend en de nadering veilig omgeleid.",
+    "missionGoal": "Ontmasker het onderhoudsbaken T-E-S-T en oefen lastige contrastparen (C/Y, F/L, V/U, G/Z) op 1020 Hz.",
+    "scenario": "Veiligheidscheck! Wanneer technici aan een VOR werken, zendt het baken T-E-S-T uit. Een piloot die blind op de naald vertrouwt vliegt verkeerd!",
+    "completionEffect": "Je hebt het onderhoudsbaken op tijd herkend en elke bakenletter scherp geverifieerd.",
     "steps": [
       {
         "id": "w3-l5-1",
@@ -1315,36 +3289,51 @@
       },
       {
         "id": "w3-l5-2",
-        "type": "recognize",
-        "prompt": "Scherpe 1020 Hz teken-check",
-        "target": "C",
-        "answer": "C",
-        "focusToken": "C",
+        "type": "pattern_pick",
+        "prompt": "Contrast: kies \"Y\" (streep · punt · twee strepen)",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
         "choices": [
-          "C",
-          "Y",
           "K",
-          "Z"
+          "Z",
+          "Y",
+          "C"
         ]
       },
       {
         "id": "w3-l5-3",
+        "type": "recognize",
+        "prompt": "Scherpe 1020 Hz check: C of Y?",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C",
+        "choices": [
+          "K",
+          "Z",
+          "Y",
+          "C"
+        ]
+      },
+      {
+        "id": "w3-l5-4",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"G\"",
+        "target": "G",
+        "answer": "G",
+        "expectedMorse": "--.",
+        "focusToken": "G"
+      },
+      {
+        "id": "w3-l5-5",
         "type": "translate",
-        "prompt": "Controleer dit actieve reservebaken",
+        "prompt": "Controleer dit actieve reservebaken op 1020 Hz",
         "target": "VGC",
         "answer": "VGC",
         "focusToken": "VGC"
       },
       {
-        "id": "w3-l5-4",
-        "type": "translate",
-        "prompt": "Tweede onderhoudscheck op gehoor — klopt het signaal?",
-        "target": "TEST",
-        "answer": "TEST",
-        "focusToken": "TEST"
-      },
-      {
-        "id": "w3-l5-5",
+        "id": "w3-l5-6",
         "type": "key_send",
         "prompt": "Sein de verificatiecode \"C Y\"",
         "target": "CY",
@@ -1352,7 +3341,110 @@
         "focusToken": "CY"
       },
       {
-        "id": "w3-l5-6",
+        "id": "w3-l5-7",
+        "type": "visual_read",
+        "prompt": "Contrast: F (··—·) of L (·—··)?",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "F",
+          "L",
+          "U",
+          "V"
+        ]
+      },
+      {
+        "id": "w3-l5-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"Z\"",
+        "target": "Z",
+        "answer": "Z",
+        "focusToken": "Z",
+        "choices": [
+          "Y",
+          "C",
+          "G",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l5-9",
+        "type": "translate",
+        "prompt": "Tweede onderhoudscheck op gehoor — klopt het signaal?",
+        "target": "TEST",
+        "answer": "TEST",
+        "focusToken": "TEST"
+      },
+      {
+        "id": "w3-l5-10",
+        "type": "recognize",
+        "prompt": "Op 1020 Hz: G of Z?",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G",
+        "choices": [
+          "Z",
+          "W",
+          "G",
+          "M"
+        ]
+      },
+      {
+        "id": "w3-l5-11",
+        "type": "build_code",
+        "prompt": "Bouw het 4-elementen patroon van \"J\"",
+        "target": "J",
+        "answer": "J",
+        "expectedMorse": ".---",
+        "focusToken": "J"
+      },
+      {
+        "id": "w3-l5-12",
+        "type": "visual_read",
+        "prompt": "Lees deze sectorcode op 1020 Hz",
+        "target": "JFC",
+        "answer": "JFC",
+        "focusToken": "JFC"
+      },
+      {
+        "id": "w3-l5-13",
+        "type": "pattern_pick",
+        "prompt": "Kies \"F\" zonder te verwarren met L",
+        "target": "F",
+        "answer": "F",
+        "focusToken": "F",
+        "choices": [
+          "L",
+          "V",
+          "F",
+          "P"
+        ]
+      },
+      {
+        "id": "w3-l5-14",
+        "type": "recognize",
+        "prompt": "Snelle 1020 Hz luistercheck",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
+        "choices": [
+          "Z",
+          "J",
+          "C",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l5-15",
+        "type": "key_send",
+        "prompt": "Sein de reservecode \"VFG\"",
+        "target": "VFG",
+        "answer": "VFG",
+        "focusToken": "VFG"
+      },
+      {
+        "id": "w3-l5-16",
         "type": "key_send",
         "prompt": "Sein zelf \"TEST\" om onderhoudsstatus te markeren",
         "target": "TEST",
@@ -1375,31 +3467,37 @@
     "qrn": 0.08,
     "missionGoal": "Rond een volledige instrumentnadering op 1020 Hz foutloos af bij lichte cockpitruis.",
     "scenario": "GPS-storing boven de Noordzee! Je schakelt terug op klassieke VOR/ILS-bakens met subtiele achtergrondruis.",
-    "completionEffect": "Vluchtleiding gecertificeerd! De instrumentnadering is veilig geland. Eindeloze Bakenwacht & Wereld 4 zijn vrijgespeeld!",
+    "completionEffect": "Vluchtleiding gecertificeerd! De nadering is veilig geland. Eindeloze Bakenwacht & Wereld 4 zijn vrijgespeeld!",
     "steps": [
       {
         "id": "w3-l6-1",
-        "type": "translate",
-        "prompt": "Baken 1 op 1020 Hz",
+        "type": "visual_read",
+        "prompt": "Baken 1 (visueel + 1020 Hz): Spijkerboor",
         "target": "SPY",
         "answer": "SPY",
         "focusToken": "SPY"
       },
       {
         "id": "w3-l6-2",
-        "type": "translate",
-        "prompt": "Baken 2: Schiphol",
-        "target": "SPL",
-        "answer": "SPL",
-        "focusToken": "SPL"
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"J\"",
+        "target": "J",
+        "answer": "J",
+        "focusToken": "J",
+        "choices": [
+          "Y",
+          "W",
+          "Z",
+          "J"
+        ]
       },
       {
         "id": "w3-l6-3",
         "type": "translate",
-        "prompt": "Baken 3: aanvluchtsector",
-        "target": "JFC",
-        "answer": "JFC",
-        "focusToken": "JFC"
+        "prompt": "Baken 2 op 1020 Hz: Schiphol",
+        "target": "SPL",
+        "answer": "SPL",
+        "focusToken": "SPL"
       },
       {
         "id": "w3-l6-4",
@@ -1409,14 +3507,23 @@
         "answer": "Z",
         "focusToken": "Z",
         "choices": [
-          "Z",
-          "G",
+          "C",
           "Y",
-          "C"
+          "G",
+          "Z"
         ]
       },
       {
         "id": "w3-l6-5",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"V\"",
+        "target": "V",
+        "answer": "V",
+        "expectedMorse": "...-",
+        "focusToken": "V"
+      },
+      {
+        "id": "w3-l6-6",
         "type": "key_send",
         "prompt": "Bevestig nadering: sein \"AMS\"",
         "target": "AMS",
@@ -1424,7 +3531,104 @@
         "focusToken": "AMS"
       },
       {
-        "id": "w3-l6-6",
+        "id": "w3-l6-7",
+        "type": "visual_read",
+        "prompt": "Lees dit baken-teken door de ruis",
+        "target": "C",
+        "answer": "C",
+        "focusToken": "C",
+        "choices": [
+          "C",
+          "Y",
+          "K",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l6-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"G\"",
+        "target": "G",
+        "answer": "G",
+        "focusToken": "G",
+        "choices": [
+          "M",
+          "O",
+          "G",
+          "Z"
+        ]
+      },
+      {
+        "id": "w3-l6-9",
+        "type": "translate",
+        "prompt": "Baken 3 op 1020 Hz: aanvluchtsector",
+        "target": "JFC",
+        "answer": "JFC",
+        "focusToken": "JFC"
+      },
+      {
+        "id": "w3-l6-10",
+        "type": "recognize",
+        "prompt": "Op gehoor door de cockpitruis",
+        "target": "V",
+        "answer": "V",
+        "focusToken": "V",
+        "choices": [
+          "V",
+          "U",
+          "S",
+          "F"
+        ]
+      },
+      {
+        "id": "w3-l6-11",
+        "type": "build_code",
+        "prompt": "Bouw het patroon van \"F\"",
+        "target": "F",
+        "answer": "F",
+        "expectedMorse": "..-.",
+        "focusToken": "F"
+      },
+      {
+        "id": "w3-l6-12",
+        "type": "translate",
+        "prompt": "Baken 4 op 1020 Hz: Pampus",
+        "target": "PAM",
+        "answer": "PAM",
+        "focusToken": "PAM"
+      },
+      {
+        "id": "w3-l6-13",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon van \"Y\"",
+        "target": "Y",
+        "answer": "Y",
+        "focusToken": "Y",
+        "choices": [
+          "J",
+          "K",
+          "C",
+          "Y"
+        ]
+      },
+      {
+        "id": "w3-l6-14",
+        "type": "translate",
+        "prompt": "Laatste uitwijkbaken op 1020 Hz: Eelde",
+        "target": "EEL",
+        "answer": "EEL",
+        "focusToken": "EEL"
+      },
+      {
+        "id": "w3-l6-15",
+        "type": "key_send",
+        "prompt": "Sein de uitwijkcode \"RTM\"",
+        "target": "RTM",
+        "answer": "RTM",
+        "focusToken": "RTM"
+      },
+      {
+        "id": "w3-l6-16",
         "type": "key_send",
         "prompt": "Sein de eindbevestiging \"VFG\"",
         "target": "VFG",
@@ -1440,103 +3644,228 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: H = vier korte punten (····), B = streep + drie punten (—···), D = streep + twee punten (—··). Hiermee is je hele A–Z alfabet compleet!",
-    "title": "Alfabet Compleet",
+    "workedExampleText": "Voorbeeld: H = vier korte punten (····), B = streep + drie punten (—···), D = streep + twee punten (—··). Tel het aantal korte punten na de streep!",
+    "title": "Kustwacht Letters I",
     "newTokens": [
       "H",
       "B",
-      "D",
-      "X",
-      "Q"
+      "D"
     ],
     "charWpm": 10,
     "farnsworthWpm": 7,
-    "missionGoal": "Leer de laatste 5 letters (H, B, D, X, Q) met duidelijke strepen & punten en maak A–Z compleet.",
-    "scenario": "Met H, B, D, X en Q ken je straks elk letterteken uit de volledige ITU-R M.1677-1 standaard!",
-    "completionEffect": "Gefeliciteerd: alle 26 letters van het Internationale Morse-alfabet zijn nu vrijgespeeld!",
+    "missionGoal": "Beheers H, B en D in alle 5 oefenvormen en herken direct het verschil tussen S/H en B/D.",
+    "scenario": "Aan de kust komen de laatste vijf letters binnen. We beginnen met het ritmetrio H (····), B (—···) en D (—··).",
+    "completionEffect": "H, B en D zitten strak in je geheugen — nog maar twee letters tot het complete A–Z alfabet!",
     "steps": [
       {
         "id": "w4-l1-1",
         "type": "visual_read",
-        "prompt": "Vier vlotte punten op een rij (H)",
+        "prompt": "Nieuw teken H (· · · ·): vier snelle punten op een rij",
+        "target": "H",
+        "answer": "H",
+        "focusToken": "H",
+        "choices": [
+          "S",
+          "B",
+          "D",
+          "H"
+        ],
+        "showIntroToken": "H"
+      },
+      {
+        "id": "w4-l1-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"H\"?",
         "target": "H",
         "answer": "H",
         "focusToken": "H",
         "choices": [
           "H",
           "S",
-          "V",
-          "B"
-        ],
-        "showIntroToken": "H"
-      },
-      {
-        "id": "w4-l1-2",
-        "type": "visual_read",
-        "prompt": "Eén streep gevolgd door drie punten (B)",
-        "target": "B",
-        "answer": "B",
-        "focusToken": "B",
-        "choices": [
           "B",
-          "D",
-          "X",
-          "H"
-        ],
-        "showIntroToken": "B"
+          "D"
+        ]
       },
       {
         "id": "w4-l1-3",
         "type": "visual_read",
-        "prompt": "Eén streep gevolgd door twee punten (D)",
-        "target": "D",
-        "answer": "D",
-        "focusToken": "D",
+        "prompt": "Nieuw teken B (— · · ·): één streep gevolgd door drie punten",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B",
         "choices": [
+          "H",
           "D",
-          "B",
           "N",
-          "K"
+          "B"
         ],
-        "showIntroToken": "D"
+        "showIntroToken": "B"
       },
       {
         "id": "w4-l1-4",
-        "type": "visual_read",
-        "prompt": "Symmetrisch: streep · twee punten · streep (X)",
-        "target": "X",
-        "answer": "X",
-        "focusToken": "X",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"B\"?",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B",
         "choices": [
-          "X",
-          "P",
+          "H",
           "B",
-          "Q"
-        ],
-        "showIntroToken": "X"
+          "N",
+          "D"
+        ]
       },
       {
         "id": "w4-l1-5",
         "type": "visual_read",
-        "prompt": "Twee strepen · punt · streep (Q)",
-        "target": "Q",
-        "answer": "Q",
-        "focusToken": "Q",
+        "prompt": "Nieuw teken D (— · ·): één streep gevolgd door twee punten",
+        "target": "D",
+        "answer": "D",
+        "focusToken": "D",
         "choices": [
-          "Q",
-          "Y",
-          "G",
-          "Z"
+          "B",
+          "D",
+          "H",
+          "N"
         ],
-        "showIntroToken": "Q"
+        "showIntroToken": "D"
       },
       {
         "id": "w4-l1-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"D\"?",
+        "target": "D",
+        "answer": "D",
+        "focusToken": "D",
+        "choices": [
+          "H",
+          "N",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": "w4-l1-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B",
+        "choices": [
+          "D",
+          "N",
+          "H",
+          "B"
+        ]
+      },
+      {
+        "id": "w4-l1-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"D\"",
+        "target": "D",
+        "answer": "D",
+        "expectedMorse": "-..",
+        "focusToken": "D"
+      },
+      {
+        "id": "w4-l1-9",
+        "type": "visual_read",
+        "prompt": "Lees dit maritieme woord in strepen & punten",
+        "target": "BOOT",
+        "answer": "BOOT",
+        "focusToken": "BOOT"
+      },
+      {
+        "id": "w4-l1-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "D",
+        "answer": "D",
+        "focusToken": "D",
+        "choices": [
+          "N",
+          "H",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "id": "w4-l1-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"B\"",
+        "target": "B",
+        "answer": "B",
+        "expectedMorse": "-...",
+        "focusToken": "B"
+      },
+      {
+        "id": "w4-l1-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "H",
+        "answer": "H",
+        "focusToken": "H",
+        "choices": [
+          "D",
+          "B",
+          "S",
+          "H"
+        ]
+      },
+      {
+        "id": "w4-l1-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"H\"",
+        "target": "H",
+        "answer": "H",
+        "expectedMorse": "....",
+        "focusToken": "H"
+      },
+      {
+        "id": "w4-l1-14",
         "type": "key_send",
-        "prompt": "Sein de klassieke radioletter \"Q\" (— — · —)",
-        "target": "Q",
-        "answer": "Q",
-        "focusToken": "Q"
+        "prompt": "Sein \"D\" met de handseinsleutel",
+        "target": "D",
+        "answer": "D",
+        "focusToken": "D"
+      },
+      {
+        "id": "w4-l1-15",
+        "type": "translate",
+        "prompt": "Vertaal dit korte 3-letterwoord op gehoor",
+        "target": "BAD",
+        "answer": "BAD",
+        "focusToken": "BAD"
+      },
+      {
+        "id": "w4-l1-16",
+        "type": "key_send",
+        "prompt": "Sein \"H\" met de handseinsleutel",
+        "target": "H",
+        "answer": "H",
+        "focusToken": "H"
+      },
+      {
+        "id": "w4-l1-17",
+        "type": "recognize",
+        "prompt": "Contrastcheck: S (3 punten) of H (4 punten)?",
+        "target": "S",
+        "answer": "S",
+        "focusToken": "S",
+        "choices": [
+          "H",
+          "V",
+          "S",
+          "I"
+        ]
+      },
+      {
+        "id": "w4-l1-18",
+        "type": "key_send",
+        "prompt": "Sein \"B\" met de handseinsleutel",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B"
       }
     ],
     "requiresLevelId": "w3-l6"
@@ -1547,102 +3876,228 @@
     "order": 2,
     "arcRole": "Shō",
     "workedExample": true,
-    "workedExampleText": "Cijferlogica: Elk cijfer telt exact 5 elementen! 1–5 beginnen met dat aantal punten (1 = ·————, 5 = ·····). 6–0 beginnen met strepen (6 = —····, 0 = —————).",
-    "title": "Het Cijferpatroon",
+    "workedExampleText": "Alfabet compleet + Cijferlogica! X (—··—) en Q (——·—) maken A–Z af. Cijfer 1 (·————) begint de 5-elementen cijferreeks.",
+    "title": "Alfabet Compleet & Cijfer 1",
     "newTokens": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "0"
+      "X",
+      "Q",
+      "1"
     ],
     "charWpm": 10,
     "farnsworthWpm": 7,
-    "missionGoal": "Zie en doorzie het symmetrische 5-elementen cijfersysteem (0–9).",
-    "scenario": "Morse-cijfers zijn visueel superlogisch: 1 t/m 5 tellen op in punten, 6 t/m 0 tellen op in strepen.",
-    "completionEffect": "Alle tien cijfers (0–9) hebben geen geheimen meer voor je.",
+    "missionGoal": "Maak het A–Z alfabet compleet met X en Q en start het 5-elementen cijfersysteem met cijfer 1 — allemaal in 5 variaties.",
+    "scenario": "Met X en Q beheers je alle 26 letters van de ITU-R M.1677-1 standaard! Cijfer 1 (· — — — —) opent direct de deur naar scheepscoördinaten.",
+    "completionEffect": "Alle 26 letters (A–Z) zijn compleet én je eerste cijfer (1) staat als een huis!",
     "steps": [
       {
         "id": "w4-l2-1",
         "type": "visual_read",
-        "prompt": "1 punt + 4 strepen = welk cijfer?",
-        "target": "1",
-        "answer": "1",
-        "focusToken": "1",
+        "prompt": "Nieuw teken X (— · · —): symmetrisch streep · twee punten · streep",
+        "target": "X",
+        "answer": "X",
+        "focusToken": "X",
         "choices": [
+          "B",
           "1",
-          "2",
-          "9",
-          "0"
+          "X",
+          "Q"
         ],
-        "showIntroToken": "1"
+        "showIntroToken": "X"
       },
       {
         "id": "w4-l2-2",
-        "type": "visual_read",
-        "prompt": "Vijf gelijke punten = ?",
-        "target": "5",
-        "answer": "5",
-        "focusToken": "5",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"X\"?",
+        "target": "X",
+        "answer": "X",
+        "focusToken": "X",
         "choices": [
-          "5",
-          "4",
-          "H",
-          "6"
-        ],
-        "showIntroToken": "5"
+          "1",
+          "X",
+          "B",
+          "Q"
+        ]
       },
       {
         "id": "w4-l2-3",
         "type": "visual_read",
-        "prompt": "Vijf lange strepen = ?",
-        "target": "0",
-        "answer": "0",
-        "focusToken": "0",
+        "prompt": "Nieuw teken Q (— — · —): twee strepen · punt · streep",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
         "choices": [
-          "0",
-          "9",
-          "O",
-          "1"
+          "1",
+          "X",
+          "Y",
+          "Q"
         ],
-        "showIntroToken": "0"
+        "showIntroToken": "Q"
       },
       {
         "id": "w4-l2-4",
-        "type": "visual_read",
-        "prompt": "Twee strepen + drie punten = ?",
-        "target": "7",
-        "answer": "7",
-        "focusToken": "7",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"Q\"?",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
         "choices": [
-          "7",
-          "3",
-          "8",
-          "2"
-        ],
-        "showIntroToken": "7"
+          "Q",
+          "X",
+          "1",
+          "Y"
+        ]
       },
       {
         "id": "w4-l2-5",
-        "type": "build_code",
-        "prompt": "Bouw het 5-elementen patroon voor cijfer \"3\"",
-        "target": "3",
-        "answer": "3",
-        "expectedMorse": "...--",
-        "focusToken": "3"
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 1 (· — — — —): 1 punt + 4 strepen",
+        "target": "1",
+        "answer": "1",
+        "focusToken": "1",
+        "choices": [
+          "X",
+          "1",
+          "Q",
+          "J"
+        ],
+        "showIntroToken": "1"
       },
       {
         "id": "w4-l2-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"1\"?",
+        "target": "1",
+        "answer": "1",
+        "focusToken": "1",
+        "choices": [
+          "Q",
+          "1",
+          "J",
+          "X"
+        ]
+      },
+      {
+        "id": "w4-l2-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
+        "choices": [
+          "Y",
+          "1",
+          "Q",
+          "X"
+        ]
+      },
+      {
+        "id": "w4-l2-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"1\"",
+        "target": "1",
+        "answer": "1",
+        "expectedMorse": ".----",
+        "focusToken": "1"
+      },
+      {
+        "id": "w4-l2-9",
+        "type": "visual_read",
+        "prompt": "Lees deze bekende radio-afkorting (lange afstand)",
+        "target": "DX",
+        "answer": "DX",
+        "focusToken": "DX"
+      },
+      {
+        "id": "w4-l2-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "1",
+        "answer": "1",
+        "focusToken": "1",
+        "choices": [
+          "J",
+          "X",
+          "1",
+          "Q"
+        ]
+      },
+      {
+        "id": "w4-l2-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"Q\"",
+        "target": "Q",
+        "answer": "Q",
+        "expectedMorse": "--.-",
+        "focusToken": "Q"
+      },
+      {
+        "id": "w4-l2-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "X",
+        "answer": "X",
+        "focusToken": "X",
+        "choices": [
+          "Q",
+          "1",
+          "X",
+          "B"
+        ]
+      },
+      {
+        "id": "w4-l2-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"X\"",
+        "target": "X",
+        "answer": "X",
+        "expectedMorse": "-..-",
+        "focusToken": "X"
+      },
+      {
+        "id": "w4-l2-14",
         "type": "key_send",
-        "prompt": "Sein cijfer \"5\" (vijf gelijke dits)",
-        "target": "5",
-        "answer": "5",
-        "focusToken": "5"
+        "prompt": "Sein \"1\" met de handseinsleutel",
+        "target": "1",
+        "answer": "1",
+        "focusToken": "1"
+      },
+      {
+        "id": "w4-l2-15",
+        "type": "translate",
+        "prompt": "Vertaal deze kwadrantcode (letter + cijfer)",
+        "target": "Q1",
+        "answer": "Q1",
+        "focusToken": "Q1"
+      },
+      {
+        "id": "w4-l2-16",
+        "type": "key_send",
+        "prompt": "Sein \"X\" met de handseinsleutel",
+        "target": "X",
+        "answer": "X",
+        "focusToken": "X"
+      },
+      {
+        "id": "w4-l2-17",
+        "type": "pattern_pick",
+        "prompt": "Herhaling: kies het patroon van \"B\"",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B",
+        "choices": [
+          "X",
+          "D",
+          "B",
+          "H"
+        ]
+      },
+      {
+        "id": "w4-l2-18",
+        "type": "key_send",
+        "prompt": "Sein \"Q\" met de handseinsleutel",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q"
       }
     ],
     "requiresLevelId": "w4-l1"
@@ -1652,79 +4107,233 @@
     "worldId": "world-4",
     "order": 3,
     "arcRole": "Verdieping",
-    "title": "SOLAS Seinlamp",
-    "newTokens": [],
+    "title": "SOLAS Seinlamp (2, 3, 4)",
+    "newTokens": [
+      "2",
+      "3",
+      "4"
+    ],
     "charWpm": 8,
     "farnsworthWpm": 6,
     "lampMode": "both",
-    "missionGoal": "Communiceer met de maritieme Aldis-daglichtseinlamp (lichtflits + geluid).",
-    "scenario": "Onder SOLAS Hoofdstuk V is elk zeegaand schip boven 150 GT verplicht een 60.000-candela daglichtseinlamp aan boord te hebben.",
-    "completionEffect": "Je volgt zowel het licht van de seinlamp op de brug als je eigen optische antwoord.",
+    "missionGoal": "Beheers cijfers 2, 3 en 4 in alle 5 variaties met de maritieme Aldis-daglichtseinlamp (licht + geluid).",
+    "scenario": "Onder SOLAS Hoofdstuk V is elk zeegaand schip boven 150 GT verplicht een 60.000-candela seinlamp aan boord te hebben. Zie hoe 2, 3 en 4 optellen in punten!",
+    "completionEffect": "Je volgt de Aldis-seinlamp op de brug en beheerst de cijfers 1 t/m 4.",
     "steps": [
       {
         "id": "w4-l3-1",
-        "type": "recognize",
-        "prompt": "Volg de Aldis-seinlamp (licht + toon)",
-        "target": "B",
-        "answer": "B",
-        "focusToken": "B",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 2 (· · — — —): 2 punten + 3 strepen",
+        "target": "2",
+        "answer": "2",
+        "focusToken": "2",
         "choices": [
-          "B",
-          "D",
-          "X",
-          "H"
+          "2",
+          "4",
+          "3",
+          "1"
         ],
+        "showIntroToken": "2",
         "showLamp": true
       },
       {
         "id": "w4-l3-2",
-        "type": "recognize",
-        "prompt": "Welke letter flitst het schip?",
-        "target": "Q",
-        "answer": "Q",
-        "focusToken": "Q",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"2\"?",
+        "target": "2",
+        "answer": "2",
+        "focusToken": "2",
         "choices": [
-          "Q",
-          "G",
-          "Y",
-          "Z"
-        ],
-        "showLamp": true
+          "1",
+          "3",
+          "4",
+          "2"
+        ]
       },
       {
         "id": "w4-l3-3",
-        "type": "translate",
-        "prompt": "Vertaal de lichtmelding van het schip",
-        "target": "BOOT",
-        "answer": "BOOT",
-        "focusToken": "BOOT",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 3 (· · · — —): 3 punten + 2 strepen",
+        "target": "3",
+        "answer": "3",
+        "focusToken": "3",
+        "choices": [
+          "V",
+          "2",
+          "4",
+          "3"
+        ],
+        "showIntroToken": "3",
         "showLamp": true
       },
       {
         "id": "w4-l3-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"3\"?",
+        "target": "3",
+        "answer": "3",
+        "focusToken": "3",
+        "choices": [
+          "4",
+          "2",
+          "V",
+          "3"
+        ]
+      },
+      {
+        "id": "w4-l3-5",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 4 (· · · · —): 4 punten + 1 streep",
+        "target": "4",
+        "answer": "4",
+        "focusToken": "4",
+        "choices": [
+          "H",
+          "2",
+          "3",
+          "4"
+        ],
+        "showIntroToken": "4",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"4\"?",
+        "target": "4",
+        "answer": "4",
+        "focusToken": "4",
+        "choices": [
+          "2",
+          "4",
+          "3",
+          "H"
+        ]
+      },
+      {
+        "id": "w4-l3-7",
+        "type": "recognize",
+        "prompt": "Volg de Aldis-seinlamp (licht + toon)",
+        "target": "3",
+        "answer": "3",
+        "focusToken": "3",
+        "choices": [
+          "4",
+          "V",
+          "3",
+          "2"
+        ],
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"4\"",
+        "target": "4",
+        "answer": "4",
+        "expectedMorse": "....-",
+        "focusToken": "4"
+      },
+      {
+        "id": "w4-l3-9",
+        "type": "visual_read",
+        "prompt": "Lees de havensector met de seinlamp",
+        "target": "H2",
+        "answer": "H2",
+        "focusToken": "H2",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-10",
+        "type": "recognize",
+        "prompt": "Volg de Aldis-seinlamp (licht + toon)",
+        "target": "4",
+        "answer": "4",
+        "focusToken": "4",
+        "choices": [
+          "H",
+          "4",
+          "2",
+          "3"
+        ],
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"3\"",
+        "target": "3",
+        "answer": "3",
+        "expectedMorse": "...--",
+        "focusToken": "3"
+      },
+      {
+        "id": "w4-l3-12",
+        "type": "recognize",
+        "prompt": "Volg de Aldis-seinlamp (licht + toon)",
+        "target": "2",
+        "answer": "2",
+        "focusToken": "2",
+        "choices": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ],
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"2\"",
+        "target": "2",
+        "answer": "2",
+        "expectedMorse": "..---",
+        "focusToken": "2"
+      },
+      {
+        "id": "w4-l3-14",
+        "type": "key_send",
+        "prompt": "Sein \"4\" met de seinlamp & sleutel",
+        "target": "4",
+        "answer": "4",
+        "focusToken": "4",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-15",
         "type": "translate",
-        "prompt": "Vertaal de tweede lichtmelding",
+        "prompt": "Vertaal de lichtmelding van het schip",
         "target": "KUST",
         "answer": "KUST",
         "focusToken": "KUST",
         "showLamp": true
       },
       {
-        "id": "w4-l3-5",
+        "id": "w4-l3-16",
         "type": "key_send",
-        "prompt": "Sein \"D X\" terug met de seinlamp",
-        "target": "DX",
-        "answer": "DX",
-        "focusToken": "DX",
+        "prompt": "Sein \"2\" met de seinlamp & sleutel",
+        "target": "2",
+        "answer": "2",
+        "focusToken": "2",
         "showLamp": true
       },
       {
-        "id": "w4-l3-6",
+        "id": "w4-l3-17",
         "type": "key_send",
-        "prompt": "Sein de havensector \"H2\" terug",
-        "target": "H2",
-        "answer": "H2",
-        "focusToken": "H2",
+        "prompt": "Sein ligplaats \"B3\" terug met de seinlamp",
+        "target": "B3",
+        "answer": "B3",
+        "focusToken": "B3",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l3-18",
+        "type": "key_send",
+        "prompt": "Sein \"3\" met de seinlamp & sleutel",
+        "target": "3",
+        "answer": "3",
+        "focusToken": "3",
         "showLamp": true
       }
     ],
@@ -1735,70 +4344,233 @@
     "worldId": "world-4",
     "order": 4,
     "arcRole": "Brug",
-    "title": "Koers & Coördinaten",
-    "newTokens": [],
+    "title": "Koers & Coördinaten (5, 6, 7)",
+    "newTokens": [
+      "5",
+      "6",
+      "7"
+    ],
     "charWpm": 10,
     "farnsworthWpm": 7,
     "lampMode": "both",
-    "missionGoal": "Combineer letters en cijfers voor scheepsposities en koersmeldingen.",
-    "scenario": "De kustwacht ontvangt een koers- en positiebericht vanaf de Noordzee (52°N, 04°E). Lees en decodeer de coördinaten en sein de bevestiging.",
-    "completionEffect": "Positie en koers staan foutloos op de zeekaart van de kustwacht.",
+    "missionGoal": "Beheers cijfers 5, 6 en 7 in alle 5 variaties en decodeer maritieme posities en boeinummers.",
+    "scenario": "5 zijn vijf korte punten (·····); vanaf 6 (—····) en 7 (——···) keren de strepen voorop! Combineer letters en cijfers op de Noordzee.",
+    "completionEffect": "Posities, koersen en de cijfers 5, 6 en 7 staan foutloos op de zeekaart.",
     "steps": [
       {
         "id": "w4-l4-1",
         "type": "visual_read",
-        "prompt": "Lees de noorderbreedte (letters + cijfers)",
+        "prompt": "Nieuw cijfer 5 (· · · · ·): vijf gelijke korte punten",
+        "target": "5",
+        "answer": "5",
+        "focusToken": "5",
+        "choices": [
+          "6",
+          "H",
+          "5",
+          "7"
+        ],
+        "showIntroToken": "5",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"5\"?",
+        "target": "5",
+        "answer": "5",
+        "focusToken": "5",
+        "choices": [
+          "6",
+          "7",
+          "5",
+          "H"
+        ]
+      },
+      {
+        "id": "w4-l4-3",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 6 (— · · · ·): 1 streep + 4 punten",
+        "target": "6",
+        "answer": "6",
+        "focusToken": "6",
+        "choices": [
+          "6",
+          "7",
+          "5",
+          "B"
+        ],
+        "showIntroToken": "6",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"6\"?",
+        "target": "6",
+        "answer": "6",
+        "focusToken": "6",
+        "choices": [
+          "5",
+          "6",
+          "B",
+          "7"
+        ]
+      },
+      {
+        "id": "w4-l4-5",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 7 (— — · · ·): 2 strepen + 3 punten",
+        "target": "7",
+        "answer": "7",
+        "focusToken": "7",
+        "choices": [
+          "5",
+          "7",
+          "6",
+          "Z"
+        ],
+        "showIntroToken": "7",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"7\"?",
+        "target": "7",
+        "answer": "7",
+        "focusToken": "7",
+        "choices": [
+          "6",
+          "7",
+          "Z",
+          "5"
+        ]
+      },
+      {
+        "id": "w4-l4-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "6",
+        "answer": "6",
+        "focusToken": "6",
+        "choices": [
+          "6",
+          "5",
+          "B",
+          "7"
+        ],
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"7\"",
+        "target": "7",
+        "answer": "7",
+        "expectedMorse": "--...",
+        "focusToken": "7"
+      },
+      {
+        "id": "w4-l4-9",
+        "type": "visual_read",
+        "prompt": "Lees de noorderbreedte (letter + cijfers)",
         "target": "N52",
         "answer": "N52",
         "focusToken": "N52",
         "showLamp": true
       },
       {
-        "id": "w4-l4-2",
-        "type": "translate",
-        "prompt": "Vertaal de oosterlengte op gehoor/licht",
-        "target": "E04",
-        "answer": "E04",
-        "focusToken": "E04",
+        "id": "w4-l4-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "7",
+        "answer": "7",
+        "focusToken": "7",
+        "choices": [
+          "7",
+          "6",
+          "Z",
+          "5"
+        ],
         "showLamp": true
       },
       {
-        "id": "w4-l4-3",
-        "type": "translate",
-        "prompt": "Vertaal het boeinummer",
-        "target": "B68",
-        "answer": "B68",
-        "focusToken": "B68"
+        "id": "w4-l4-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"6\"",
+        "target": "6",
+        "answer": "6",
+        "expectedMorse": "-....",
+        "focusToken": "6"
       },
       {
-        "id": "w4-l4-4",
-        "type": "visual_read",
-        "prompt": "Vier strepen + één punt = ?",
-        "target": "9",
-        "answer": "9",
-        "focusToken": "9",
+        "id": "w4-l4-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "5",
+        "answer": "5",
+        "focusToken": "5",
         "choices": [
-          "9",
-          "8",
-          "0",
-          "4"
-        ]
+          "6",
+          "H",
+          "7",
+          "5"
+        ],
+        "showLamp": true
       },
       {
-        "id": "w4-l4-5",
+        "id": "w4-l4-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"5\"",
+        "target": "5",
+        "answer": "5",
+        "expectedMorse": ".....",
+        "focusToken": "5"
+      },
+      {
+        "id": "w4-l4-14",
         "type": "key_send",
-        "prompt": "Bevestig kwadrant \"Q4\"",
+        "prompt": "Sein \"7\" met de handseinsleutel",
+        "target": "7",
+        "answer": "7",
+        "focusToken": "7",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-15",
+        "type": "translate",
+        "prompt": "Vertaal het boeinummer op gehoor/licht",
+        "target": "B67",
+        "answer": "B67",
+        "focusToken": "B67",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-16",
+        "type": "key_send",
+        "prompt": "Sein \"5\" met de handseinsleutel",
+        "target": "5",
+        "answer": "5",
+        "focusToken": "5",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l4-17",
+        "type": "key_send",
+        "prompt": "Bevestig kwadrant \"Q4\" met de sleutel",
         "target": "Q4",
         "answer": "Q4",
-        "focusToken": "Q4"
+        "focusToken": "Q4",
+        "showLamp": true
       },
       {
-        "id": "w4-l4-6",
+        "id": "w4-l4-18",
         "type": "key_send",
-        "prompt": "Sein \"OK\" ter bevestiging",
-        "target": "OK",
-        "answer": "OK",
-        "focusToken": "OK",
+        "prompt": "Sein \"6\" met de handseinsleutel",
+        "target": "6",
+        "answer": "6",
+        "focusToken": "6",
         "showLamp": true
       }
     ],
@@ -1809,67 +4581,214 @@
     "worldId": "world-4",
     "order": 5,
     "arcRole": "Ten",
-    "title": "Radiostilte (EMCON)",
-    "newTokens": [],
+    "title": "Radiostilte EMCON (8, 9, 0)",
+    "newTokens": [
+      "8",
+      "9",
+      "0"
+    ],
     "charWpm": 7,
     "farnsworthWpm": 5,
     "lampMode": "optical_only",
-    "missionGoal": "Lees en sein onder strikte radiostilte (uitsluitend lichtflitsen, nul audio!) en let op H/5 & B/6.",
-    "scenario": "EMCON actief: alle radiozenders staan uit om elektronische opsporing of jamming te ontwijken. Alleen de gerichte Aldis-lamp knippert over het water.",
-    "completionEffect": "Onder volledige radiostilte heb je de optische boodschap foutloos overgebracht.",
+    "missionGoal": "Voltooi de cijferreeks (8, 9, 0) in alle 5 variaties onder strikte radiostilte (uitsluitend lichtflitsen, nul audio!).",
+    "scenario": "EMCON actief: alle radiozenders staan uit. Alleen de gerichte Aldis-lamp knippert over het water — tel de lange strepen van 8 (———··), 9 (————·) en 0 (—————)!",
+    "completionEffect": "Alle tien cijfers (0–9) zijn compleet én je communiceert feilloos onder volledige radiostilte!",
     "steps": [
       {
         "id": "w4-l5-1",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 8 (— — — · ·): 3 strepen + 2 punten",
+        "target": "8",
+        "answer": "8",
+        "focusToken": "8",
+        "choices": [
+          "9",
+          "8",
+          "0",
+          "7"
+        ],
+        "showIntroToken": "8",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l5-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"8\"?",
+        "target": "8",
+        "answer": "8",
+        "focusToken": "8",
+        "choices": [
+          "7",
+          "8",
+          "9",
+          "0"
+        ]
+      },
+      {
+        "id": "w4-l5-3",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 9 (— — — — ·): 4 strepen + 1 punt",
+        "target": "9",
+        "answer": "9",
+        "focusToken": "9",
+        "choices": [
+          "1",
+          "8",
+          "9",
+          "0"
+        ],
+        "showIntroToken": "9",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l5-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"9\"?",
+        "target": "9",
+        "answer": "9",
+        "focusToken": "9",
+        "choices": [
+          "8",
+          "9",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "id": "w4-l5-5",
+        "type": "visual_read",
+        "prompt": "Nieuw cijfer 0 (— — — — —): vijf lange strepen",
+        "target": "0",
+        "answer": "0",
+        "focusToken": "0",
+        "choices": [
+          "0",
+          "O",
+          "9",
+          "8"
+        ],
+        "showIntroToken": "0",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l5-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"0\"?",
+        "target": "0",
+        "answer": "0",
+        "focusToken": "0",
+        "choices": [
+          "0",
+          "O",
+          "9",
+          "8"
+        ]
+      },
+      {
+        "id": "w4-l5-7",
         "type": "recognize",
-        "prompt": "Alleen licht! H (4 flitsen) of 5 (5 flitsen)?",
+        "prompt": "EMCON — alleen lichtflitsen! Welk cijfer knippert de lamp?",
+        "target": "9",
+        "answer": "9",
+        "focusToken": "9",
+        "choices": [
+          "0",
+          "9",
+          "8",
+          "1"
+        ],
+        "showLamp": true,
+        "lampOnly": true
+      },
+      {
+        "id": "w4-l5-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"0\"",
+        "target": "0",
+        "answer": "0",
+        "expectedMorse": "-----",
+        "focusToken": "0"
+      },
+      {
+        "id": "w4-l5-9",
+        "type": "recognize",
+        "prompt": "EMCON-contrast: H (4 flitsen) of 5 (5 flitsen)?",
         "target": "H",
         "answer": "H",
         "focusToken": "H",
         "choices": [
           "H",
-          "5",
           "S",
+          "5",
           "V"
         ],
         "showLamp": true,
         "lampOnly": true
       },
       {
-        "id": "w4-l5-2",
+        "id": "w4-l5-10",
         "type": "recognize",
-        "prompt": "Tel de korte lichtpulsen scherp",
-        "target": "5",
-        "answer": "5",
-        "focusToken": "5",
+        "prompt": "EMCON — alleen lichtflitsen! Welk cijfer knippert de lamp?",
+        "target": "0",
+        "answer": "0",
+        "focusToken": "0",
         "choices": [
-          "5",
-          "H",
-          "4",
-          "6"
+          "8",
+          "0",
+          "9",
+          "O"
         ],
         "showLamp": true,
         "lampOnly": true
       },
       {
-        "id": "w4-l5-3",
+        "id": "w4-l5-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"9\"",
+        "target": "9",
+        "answer": "9",
+        "expectedMorse": "----.",
+        "focusToken": "9"
+      },
+      {
+        "id": "w4-l5-12",
         "type": "recognize",
-        "prompt": "B (1 lang, 3 kort) of 6 (1 lang, 4 kort)?",
-        "target": "B",
-        "answer": "B",
-        "focusToken": "B",
+        "prompt": "EMCON — alleen lichtflitsen! Welk cijfer knippert de lamp?",
+        "target": "8",
+        "answer": "8",
+        "focusToken": "8",
         "choices": [
-          "B",
-          "6",
-          "D",
-          "X"
+          "7",
+          "8",
+          "9",
+          "0"
         ],
         "showLamp": true,
         "lampOnly": true
       },
       {
-        "id": "w4-l5-4",
+        "id": "w4-l5-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"8\"",
+        "target": "8",
+        "answer": "8",
+        "expectedMorse": "---..",
+        "focusToken": "8"
+      },
+      {
+        "id": "w4-l5-14",
+        "type": "key_send",
+        "prompt": "Sein optisch cijfer \"0\" met de seinlamp (nul audio)",
+        "target": "0",
+        "answer": "0",
+        "focusToken": "0",
+        "showLamp": true,
+        "lampOnly": true
+      },
+      {
+        "id": "w4-l5-15",
         "type": "translate",
-        "prompt": "Lees de korte optische sectorcode",
+        "prompt": "Lees de korte optische sectorcode van de lamp",
         "target": "X6",
         "answer": "X6",
         "focusToken": "X6",
@@ -1877,22 +4796,32 @@
         "lampOnly": true
       },
       {
-        "id": "w4-l5-5",
+        "id": "w4-l5-16",
         "type": "key_send",
-        "prompt": "Sein optisch \"H\" (4 korte lichtflitsen)",
-        "target": "H",
-        "answer": "H",
-        "focusToken": "H",
+        "prompt": "Sein optisch cijfer \"8\" met de seinlamp (nul audio)",
+        "target": "8",
+        "answer": "8",
+        "focusToken": "8",
         "showLamp": true,
         "lampOnly": true
       },
       {
-        "id": "w4-l5-6",
+        "id": "w4-l5-17",
         "type": "key_send",
-        "prompt": "Sein optisch cijfer \"6\" (dah + 4 dits)",
-        "target": "6",
-        "answer": "6",
-        "focusToken": "6",
+        "prompt": "Sein optisch \"B\" (1 lange flits + 3 korte)",
+        "target": "B",
+        "answer": "B",
+        "focusToken": "B",
+        "showLamp": true,
+        "lampOnly": true
+      },
+      {
+        "id": "w4-l5-18",
+        "type": "key_send",
+        "prompt": "Sein optisch cijfer \"9\" met de seinlamp (nul audio)",
+        "target": "9",
+        "answer": "9",
+        "focusToken": "9",
         "showLamp": true,
         "lampOnly": true
       }
@@ -1909,14 +4838,14 @@
     "charWpm": 10,
     "farnsworthWpm": 8,
     "lampMode": "both",
-    "missionGoal": "Handel een volledige maritieme melding met letters, cijfers en Aldis-seinlamp foutloos af.",
-    "scenario": "Een zeiljacht zonder GPS vraagt om havenbegeleiding bij mist. Combineer je volledige alfabet, cijfers en seinlamp.",
+    "missionGoal": "Handel een volledige maritieme melding met het complete A–Z alfabet, alle cijfers 0–9 en de Aldis-seinlamp af.",
+    "scenario": "Een zeiljacht zonder GPS vraagt om havenbegeleiding bij mist. Combineer alle 36 alfanumerieke tekens in alle 6 oefenvormen.",
     "completionEffect": "Kustwacht is operationeel! Alle 36 alfanumerieke tekens zijn beheerst. Eindeloze Kustwacht & Wereld 5 zijn vrijgespeeld!",
     "steps": [
       {
         "id": "w4-l6-1",
-        "type": "translate",
-        "prompt": "Vertaal de bestemming",
+        "type": "visual_read",
+        "prompt": "Lees de bestemming met de seinlamp",
         "target": "HAVEN",
         "answer": "HAVEN",
         "focusToken": "HAVEN",
@@ -1924,36 +4853,158 @@
       },
       {
         "id": "w4-l6-2",
-        "type": "translate",
-        "prompt": "Vertaal de aanbevolen koers",
-        "target": "K270",
-        "answer": "K270",
-        "focusToken": "K270"
+        "type": "pattern_pick",
+        "prompt": "Contrast: kies \"H\" (4 punten, geen 5!)",
+        "target": "H",
+        "answer": "H",
+        "focusToken": "H",
+        "choices": [
+          "H",
+          "B",
+          "S",
+          "5"
+        ]
       },
       {
         "id": "w4-l6-3",
+        "type": "translate",
+        "prompt": "Vertaal de aanbevolen koers op gehoor/licht",
+        "target": "K270",
+        "answer": "K270",
+        "focusToken": "K270",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l6-4",
         "type": "recognize",
-        "prompt": "Cijfer-check",
+        "prompt": "Cijfer-check met de seinlamp",
         "target": "8",
         "answer": "8",
         "focusToken": "8",
         "choices": [
-          "8",
-          "7",
           "9",
-          "2"
+          "8",
+          "2",
+          "7"
+        ],
+        "showLamp": true
+      },
+      {
+        "id": "w4-l6-5",
+        "type": "build_code",
+        "prompt": "Bouw het symmetrische patroon van \"X\"",
+        "target": "X",
+        "answer": "X",
+        "expectedMorse": "-..-",
+        "focusToken": "X"
+      },
+      {
+        "id": "w4-l6-6",
+        "type": "key_send",
+        "prompt": "Sein de oosterlengte \"E04\"",
+        "target": "E04",
+        "answer": "E04",
+        "focusToken": "E04",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l6-7",
+        "type": "visual_read",
+        "prompt": "Visuele lettercheck: Q of Y?",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
+        "choices": [
+          "Q",
+          "Z",
+          "G",
+          "Y"
         ]
       },
       {
-        "id": "w4-l6-4",
+        "id": "w4-l6-8",
+        "type": "pattern_pick",
+        "prompt": "Contrast: kies cijfer \"6\" (1 streep + 4 punten)",
+        "target": "6",
+        "answer": "6",
+        "focusToken": "6",
+        "choices": [
+          "7",
+          "5",
+          "6",
+          "B"
+        ]
+      },
+      {
+        "id": "w4-l6-9",
         "type": "translate",
-        "prompt": "Vertaal het bakennummer",
+        "prompt": "Vertaal het bakennummer op gehoor",
         "target": "D49",
         "answer": "D49",
         "focusToken": "D49"
       },
       {
-        "id": "w4-l6-5",
+        "id": "w4-l6-10",
+        "type": "recognize",
+        "prompt": "Op gehoor: D of B?",
+        "target": "D",
+        "answer": "D",
+        "focusToken": "D",
+        "choices": [
+          "D",
+          "N",
+          "B",
+          "X"
+        ]
+      },
+      {
+        "id": "w4-l6-11",
+        "type": "build_code",
+        "prompt": "Bouw cijfer \"9\" (4 strepen + 1 punt)",
+        "target": "9",
+        "answer": "9",
+        "expectedMorse": "----.",
+        "focusToken": "9"
+      },
+      {
+        "id": "w4-l6-12",
+        "type": "translate",
+        "prompt": "Vertaal de scheepsmelding",
+        "target": "BOOT",
+        "answer": "BOOT",
+        "focusToken": "BOOT",
+        "showLamp": true
+      },
+      {
+        "id": "w4-l6-13",
+        "type": "pattern_pick",
+        "prompt": "Kies cijfer \"0\" (exact 5 lange strepen)",
+        "target": "0",
+        "answer": "0",
+        "focusToken": "0",
+        "choices": [
+          "8",
+          "0",
+          "O",
+          "9"
+        ]
+      },
+      {
+        "id": "w4-l6-14",
+        "type": "recognize",
+        "prompt": "Scherpe radioletter-check",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
+        "choices": [
+          "G",
+          "Z",
+          "Y",
+          "Q"
+        ]
+      },
+      {
+        "id": "w4-l6-15",
         "type": "key_send",
         "prompt": "Sein ligplaats \"B3\" terug",
         "target": "B3",
@@ -1962,7 +5013,7 @@
         "showLamp": true
       },
       {
-        "id": "w4-l6-6",
+        "id": "w4-l6-16",
         "type": "key_send",
         "prompt": "Sluit maritiem af met \"73\"",
         "target": "73",
@@ -1979,131 +5030,222 @@
     "order": 1,
     "arcRole": "Ki",
     "workedExample": true,
-    "workedExampleText": "Voorbeeld: Prosigns worden zónder letterpauze geseind: <AR> (·—·—·) = einde bericht, <SK> (···—·—) = einde verbinding. Het @-teken (·——·—·) werd in 2004 toegevoegd voor e-mail!",
-    "title": "Prosigns & Moderne Tekens",
+    "workedExampleText": "Voorbeeld: Het vraagteken ? (··——··) is symmetrisch, de punt . (·—·—·—) wisselt 3× af, en @ (·——·—·) is A+C uit 2004 voor e-mailadressen!",
+    "title": "Moderne Leestekens (?, @, .)",
     "newTokens": [
-      ".",
-      ",",
       "?",
-      "/",
       "@",
-      "<AR>",
-      "<SK>",
-      "<KN>",
-      "<BT>"
+      "."
     ],
     "charWpm": 11,
     "farnsworthWpm": 8,
-    "missionGoal": "Leer moderne leestekens (?, /, @) en radio-prosigns (<AR>, <SK>, <KN>, <BT>) op zicht & geluid.",
-    "scenario": "Welkom op de 14 WPM kortegolfband! Bekijk eerst de langere 5- en 6-elementen patronen duidelijk in beeld.",
-    "completionEffect": "Je verstaat de officiële proceduretekens van de moderne amateurradio.",
+    "missionGoal": "Beheers de drie belangrijkste 6-elementen leestekens (?, @, .) in alle 5 oefenvormen.",
+    "scenario": "Welkom op het kortegolf-zendstation! We starten met het vraagteken (?), de punt (.) en het moderne @-teken uit de ITU-update van 2004.",
+    "completionEffect": "Je herkent, kiest, bouwt en seint ?, @ en . zonder te tellen.",
     "steps": [
       {
         "id": "w5-l1-1",
         "type": "visual_read",
-        "prompt": "Symmetrisch vraagteken: twee punten · twee strepen · twee punten",
+        "prompt": "Nieuw leesteken ? (· · — — · ·): symmetrisch vraagteken",
         "target": "?",
         "answer": "?",
         "focusToken": "?",
         "choices": [
-          "?",
-          "/",
           "@",
-          "."
+          ".",
+          "?",
+          "Z"
         ],
         "showIntroToken": "?"
       },
       {
         "id": "w5-l1-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"?\"?",
+        "target": "?",
+        "answer": "?",
+        "focusToken": "?",
+        "choices": [
+          "@",
+          "?",
+          "Z",
+          "."
+        ]
+      },
+      {
+        "id": "w5-l1-3",
         "type": "visual_read",
-        "prompt": "Het moderne @-teken uit 2004 (A+C aan elkaar)",
+        "prompt": "Nieuw teken @ (· — — · — ·): het moderne e-mailteken uit 2004 (A+C)",
+        "target": "@",
+        "answer": "@",
+        "focusToken": "@",
+        "choices": [
+          ".",
+          "@",
+          "P",
+          "?"
+        ],
+        "showIntroToken": "@"
+      },
+      {
+        "id": "w5-l1-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"@\"?",
         "target": "@",
         "answer": "@",
         "focusToken": "@",
         "choices": [
           "@",
-          "?",
-          "/",
-          ","
-        ],
-        "showIntroToken": "@"
+          ".",
+          "P",
+          "?"
+        ]
       },
       {
-        "id": "w5-l1-3",
+        "id": "w5-l1-5",
         "type": "visual_read",
-        "prompt": "De punt: drie keer afwisselend punt-streep (·—·—·—)",
+        "prompt": "Nieuw leesteken . (· — · — · —): drie keer punt-streep",
+        "target": ".",
+        "answer": ".",
+        "focusToken": ".",
+        "choices": [
+          "@",
+          ".",
+          "?",
+          "0"
+        ],
+        "showIntroToken": "."
+      },
+      {
+        "id": "w5-l1-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \".\"?",
         "target": ".",
         "answer": ".",
         "focusToken": ".",
         "choices": [
           ".",
-          ",",
+          "@",
           "?",
-          "/"
-        ],
-        "showIntroToken": "."
-      },
-      {
-        "id": "w5-l1-4",
-        "type": "visual_read",
-        "prompt": "De komma: twee strepen · twee punten · twee strepen (——··——)",
-        "target": ",",
-        "answer": ",",
-        "focusToken": ",",
-        "choices": [
-          ",",
-          ".",
-          "?",
-          "@"
-        ],
-        "showIntroToken": ","
-      },
-      {
-        "id": "w5-l1-5",
-        "type": "visual_read",
-        "prompt": "Prosign: einde bericht (<AR>)",
-        "target": "<AR>",
-        "answer": "<AR>",
-        "focusToken": "<AR>",
-        "choices": [
-          "<AR>",
-          "<SK>",
-          "<KN>",
-          "<BT>"
-        ],
-        "showIntroToken": "<AR>"
-      },
-      {
-        "id": "w5-l1-6",
-        "type": "visual_read",
-        "prompt": "Prosign: einde verbinding (<SK>)",
-        "target": "<SK>",
-        "answer": "<SK>",
-        "focusToken": "<SK>",
-        "choices": [
-          "<SK>",
-          "<AR>",
-          "<KN>",
-          "<BT>"
-        ],
-        "showIntroToken": "<SK>"
+          "0"
+        ]
       },
       {
         "id": "w5-l1-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "@",
+        "answer": "@",
+        "focusToken": "@",
+        "choices": [
+          "P",
+          ".",
+          "@",
+          "?"
+        ]
+      },
+      {
+        "id": "w5-l1-8",
         "type": "build_code",
-        "prompt": "Bouw het ritme van het vraagteken \"?\"",
+        "prompt": "Bouw het morse-ritme voor \".\"",
+        "target": ".",
+        "answer": ".",
+        "expectedMorse": ".-.-.-",
+        "focusToken": "."
+      },
+      {
+        "id": "w5-l1-9",
+        "type": "visual_read",
+        "prompt": "Lees deze klassieke radio-vraag (incl. ?)",
+        "target": "QTH?",
+        "answer": "QTH?",
+        "focusToken": "QTH?"
+      },
+      {
+        "id": "w5-l1-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": ".",
+        "answer": ".",
+        "focusToken": ".",
+        "choices": [
+          ".",
+          "@",
+          "?",
+          "0"
+        ]
+      },
+      {
+        "id": "w5-l1-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"@\"",
+        "target": "@",
+        "answer": "@",
+        "expectedMorse": ".--.-.",
+        "focusToken": "@"
+      },
+      {
+        "id": "w5-l1-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "?",
+        "answer": "?",
+        "focusToken": "?",
+        "choices": [
+          "Z",
+          "?",
+          ".",
+          "@"
+        ]
+      },
+      {
+        "id": "w5-l1-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"?\"",
         "target": "?",
         "answer": "?",
         "expectedMorse": "..--..",
         "focusToken": "?"
       },
       {
-        "id": "w5-l1-8",
+        "id": "w5-l1-14",
         "type": "key_send",
-        "prompt": "Sein het prosign \"<AR>\" aaneengesloten",
-        "target": "<AR>",
-        "answer": "<AR>",
-        "focusToken": "<AR>"
+        "prompt": "Sein \".\" met de handseinsleutel",
+        "target": ".",
+        "answer": ".",
+        "focusToken": "."
+      },
+      {
+        "id": "w5-l1-15",
+        "type": "translate",
+        "prompt": "Vertaal deze korte bevestiging (incl. punt)",
+        "target": "OK.",
+        "answer": "OK.",
+        "focusToken": "OK."
+      },
+      {
+        "id": "w5-l1-16",
+        "type": "key_send",
+        "prompt": "Sein \"?\" met de handseinsleutel",
+        "target": "?",
+        "answer": "?",
+        "focusToken": "?"
+      },
+      {
+        "id": "w5-l1-17",
+        "type": "translate",
+        "prompt": "Vertaal dit korte adres (incl. @)",
+        "target": "A@B",
+        "answer": "A@B",
+        "focusToken": "A@B"
+      },
+      {
+        "id": "w5-l1-18",
+        "type": "key_send",
+        "prompt": "Sein \"@\" met de handseinsleutel",
+        "target": "@",
+        "answer": "@",
+        "focusToken": "@"
       }
     ],
     "requiresLevelId": "w4-l6"
@@ -2113,16 +5255,132 @@
     "worldId": "world-5",
     "order": 2,
     "arcRole": "Shō",
-    "title": "Levende Q-codes",
-    "newTokens": [],
+    "workedExample": true,
+    "workedExampleText": "Prosign <AR> (·—·—·) betekent 'einde bericht' en wordt zonder pauze tussen A en R geseind. De slash / (—··—·) gebruik je bij mobiele stations zoals PA3/P.",
+    "title": "Q-codes & Tekens (, / <AR>)",
+    "newTokens": [
+      ",",
+      "/",
+      "<AR>"
+    ],
     "charWpm": 11,
     "farnsworthWpm": 9,
-    "missionGoal": "Lees, herken en gebruik de actiefste Q-codes op de band (CQ, QTH, QSL, QRS, 73).",
-    "scenario": "Met 3-letterige Q-codes communiceren radioamateurs uit Nederland, Japan en Brazilië moeiteloos zonder elkaars moedertaal te spreken.",
-    "completionEffect": "Je spreekt de internationale korte-golf-taal van moderne CW-operators.",
+    "missionGoal": "Beheers komma (,), slash (/) en prosign <AR> in alle 5 variaties en oefen levende Q-codes (CQ, QSL, QRS).",
+    "scenario": "Met 3-letterige Q-codes en proceduretekens communiceren radioamateurs wereldwijd ongeacht hun moedertaal.",
+    "completionEffect": "Je beheerst komma, slash en <AR> én de belangrijkste Q-codes op de band.",
     "steps": [
       {
         "id": "w5-l2-1",
+        "type": "visual_read",
+        "prompt": "Nieuw leesteken , (— — · · — —): twee strepen · twee punten · twee strepen",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ".",
+          "<AR>",
+          "/",
+          ","
+        ],
+        "showIntroToken": ","
+      },
+      {
+        "id": "w5-l2-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \",\"?",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ",",
+          "/",
+          ".",
+          "<AR>"
+        ]
+      },
+      {
+        "id": "w5-l2-3",
+        "type": "visual_read",
+        "prompt": "Nieuw leesteken / (— · · — ·): de schuine streep (bijv. PA3/P)",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/",
+        "choices": [
+          ",",
+          "/",
+          "<AR>",
+          "X"
+        ],
+        "showIntroToken": "/"
+      },
+      {
+        "id": "w5-l2-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"/\"?",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/",
+        "choices": [
+          ",",
+          "<AR>",
+          "/",
+          "X"
+        ]
+      },
+      {
+        "id": "w5-l2-5",
+        "type": "visual_read",
+        "prompt": "Nieuw prosign <AR> (· — · — ·): einde van bericht",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>",
+        "choices": [
+          "/",
+          "<AR>",
+          "<SOS>",
+          ","
+        ],
+        "showIntroToken": "<AR>"
+      },
+      {
+        "id": "w5-l2-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"<AR>\"?",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>",
+        "choices": [
+          ",",
+          "<AR>",
+          "<SOS>",
+          "/"
+        ]
+      },
+      {
+        "id": "w5-l2-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/",
+        "choices": [
+          "/",
+          "X",
+          ",",
+          "<AR>"
+        ]
+      },
+      {
+        "id": "w5-l2-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"<AR>\"",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "expectedMorse": ".-.-.",
+        "focusToken": "<AR>"
+      },
+      {
+        "id": "w5-l2-9",
         "type": "visual_read",
         "prompt": "Algemene oproep — lees de strepen & punten",
         "target": "CQ",
@@ -2130,15 +5388,61 @@
         "focusToken": "CQ"
       },
       {
-        "id": "w5-l2-2",
-        "type": "visual_read",
-        "prompt": "Vraag naar je locatie — lees exact (incl. ?)",
-        "target": "QTH?",
-        "answer": "QTH?",
-        "focusToken": "QTH?"
+        "id": "w5-l2-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>",
+        "choices": [
+          "/",
+          "<AR>",
+          "<SOS>",
+          ","
+        ]
       },
       {
-        "id": "w5-l2-3",
+        "id": "w5-l2-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"/\"",
+        "target": "/",
+        "answer": "/",
+        "expectedMorse": "-..-.",
+        "focusToken": "/"
+      },
+      {
+        "id": "w5-l2-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ".",
+          "<AR>",
+          ",",
+          "/"
+        ]
+      },
+      {
+        "id": "w5-l2-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \",\"",
+        "target": ",",
+        "answer": ",",
+        "expectedMorse": "--..--",
+        "focusToken": ","
+      },
+      {
+        "id": "w5-l2-14",
+        "type": "key_send",
+        "prompt": "Sein \"<AR>\" met de handseinsleutel",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>"
+      },
+      {
+        "id": "w5-l2-15",
         "type": "translate",
         "prompt": "Ontvangst bevestigd — vertaal op gehoor",
         "target": "QSL",
@@ -2146,15 +5450,15 @@
         "focusToken": "QSL"
       },
       {
-        "id": "w5-l2-4",
-        "type": "translate",
-        "prompt": "Vraag om langzamer te seinen — vertaal op gehoor",
-        "target": "QRS",
-        "answer": "QRS",
-        "focusToken": "QRS"
+        "id": "w5-l2-16",
+        "type": "key_send",
+        "prompt": "Sein \",\" met de handseinsleutel",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ","
       },
       {
-        "id": "w5-l2-5",
+        "id": "w5-l2-17",
         "type": "key_send",
         "prompt": "Roep zelf de band op: sein \"CQ\"",
         "target": "CQ",
@@ -2162,12 +5466,12 @@
         "focusToken": "CQ"
       },
       {
-        "id": "w5-l2-6",
+        "id": "w5-l2-18",
         "type": "key_send",
-        "prompt": "Bevestig ontvangst: sein \"QSL\"",
-        "target": "QSL",
-        "answer": "QSL",
-        "focusToken": "QSL"
+        "prompt": "Sein \"/\" met de handseinsleutel",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/"
       }
     ],
     "requiresLevelId": "w5-l1"
@@ -2177,32 +5481,194 @@
     "worldId": "world-5",
     "order": 3,
     "arcRole": "Verdieping",
-    "title": "Roepnamen (Callsigns)",
-    "newTokens": [],
+    "workedExample": true,
+    "workedExampleText": "Alle 3 laatste prosigns op een rij: <SK> (···—·—) = einde verbinding, <KN> (—·——·) = over (alleen jij), <BT> (—···—) = pauze/scheidingsteken.",
+    "title": "Prosigns & Roepnamen",
+    "newTokens": [
+      "<SK>",
+      "<KN>",
+      "<BT>"
+    ],
     "charWpm": 12,
     "farnsworthWpm": 10,
-    "missionGoal": "Ontvang Nederlandse en internationale callsigns (PA3/PD2) en sein een roepnaam terug.",
-    "scenario": "Tijdens POTA (Parks on the Air) en SOTA (Summits on the Air) wisselen stations razendsnel roepnamen en signaalrapporten (599) uit.",
-    "completionEffect": "Je noteert roepnamen op het gehoor en roept stations gericht terug.",
+    "missionGoal": "Beheers de laatste 3 prosigns (<SK>, <KN>, <BT>) in alle 5 variaties en maak alle 46 ITU-tekens compleet!",
+    "scenario": "Tijdens POTA en SOTA wisselen stations roepnamen, signaalrapporten (599) en strakke prosigns uit. Hiermee zijn alle 46 tekens in de hele game vrijgespeeld!",
+    "completionEffect": "Alle 46 kern-ITU tekens zijn nu vrijgespeeld én in alle 5 oefenvormen getraind!",
     "steps": [
       {
         "id": "w5-l3-1",
-        "type": "translate",
-        "prompt": "Noteer deze Nederlandse roepnaam",
+        "type": "visual_read",
+        "prompt": "Nieuw prosign <SK> (· · · — · —): einde van verbinding",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "focusToken": "<SK>",
+        "choices": [
+          "<KN>",
+          "<AR>",
+          "<BT>",
+          "<SK>"
+        ],
+        "showIntroToken": "<SK>"
+      },
+      {
+        "id": "w5-l3-2",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"<SK>\"?",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "focusToken": "<SK>",
+        "choices": [
+          "<SK>",
+          "<AR>",
+          "<KN>",
+          "<BT>"
+        ]
+      },
+      {
+        "id": "w5-l3-3",
+        "type": "visual_read",
+        "prompt": "Nieuw prosign <KN> (— · — — ·): alleen het genoemde station mag antwoorden",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>",
+        "choices": [
+          "<KN>",
+          "<SK>",
+          "<BT>",
+          "<AR>"
+        ],
+        "showIntroToken": "<KN>"
+      },
+      {
+        "id": "w5-l3-4",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"<KN>\"?",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>",
+        "choices": [
+          "<AR>",
+          "<SK>",
+          "<BT>",
+          "<KN>"
+        ]
+      },
+      {
+        "id": "w5-l3-5",
+        "type": "visual_read",
+        "prompt": "Nieuw prosign <BT> (— · · · —): pauze / scheidingsteken (=)",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>",
+        "choices": [
+          "<KN>",
+          "<BT>",
+          "<AR>",
+          "<SK>"
+        ],
+        "showIntroToken": "<BT>"
+      },
+      {
+        "id": "w5-l3-6",
+        "type": "pattern_pick",
+        "prompt": "Welk punt-en-streep patroon hoort bij \"<BT>\"?",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>",
+        "choices": [
+          "<BT>",
+          "<KN>",
+          "<SK>",
+          "<AR>"
+        ]
+      },
+      {
+        "id": "w5-l3-7",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>",
+        "choices": [
+          "<KN>",
+          "<BT>",
+          "<AR>",
+          "<SK>"
+        ]
+      },
+      {
+        "id": "w5-l3-8",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"<BT>\"",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "expectedMorse": "-...-",
+        "focusToken": "<BT>"
+      },
+      {
+        "id": "w5-l3-9",
+        "type": "visual_read",
+        "prompt": "Lees deze Nederlandse roepnaam in morse",
         "target": "PA3NL",
         "answer": "PA3NL",
         "focusToken": "PA3NL"
       },
       {
-        "id": "w5-l3-2",
-        "type": "translate",
-        "prompt": "Noteer de tweede roepnaam",
-        "target": "PD2CW",
-        "answer": "PD2CW",
-        "focusToken": "PD2CW"
+        "id": "w5-l3-10",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>",
+        "choices": [
+          "<SK>",
+          "<KN>",
+          "<AR>",
+          "<BT>"
+        ]
       },
       {
-        "id": "w5-l3-3",
+        "id": "w5-l3-11",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"<KN>\"",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "expectedMorse": "-.--.",
+        "focusToken": "<KN>"
+      },
+      {
+        "id": "w5-l3-12",
+        "type": "recognize",
+        "prompt": "Herken dit teken op puur gehoor",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "focusToken": "<SK>",
+        "choices": [
+          "<AR>",
+          "<KN>",
+          "<SK>",
+          "<BT>"
+        ]
+      },
+      {
+        "id": "w5-l3-13",
+        "type": "build_code",
+        "prompt": "Bouw het morse-ritme voor \"<SK>\"",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "expectedMorse": "...-.-",
+        "focusToken": "<SK>"
+      },
+      {
+        "id": "w5-l3-14",
+        "type": "key_send",
+        "prompt": "Sein \"<BT>\" met de handseinsleutel",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>"
+      },
+      {
+        "id": "w5-l3-15",
         "type": "translate",
         "prompt": "Vertaal dit perfecte signaalrapport",
         "target": "RST 599",
@@ -2210,34 +5676,28 @@
         "focusToken": "RST 599"
       },
       {
-        "id": "w5-l3-4",
-        "type": "visual_read",
-        "prompt": "Bekijk de slash (— · · — ·, bijv. PA3/P)",
-        "target": "/",
-        "answer": "/",
-        "focusToken": "/",
-        "choices": [
-          "/",
-          "?",
-          ".",
-          ","
-        ]
-      },
-      {
-        "id": "w5-l3-5",
+        "id": "w5-l3-16",
         "type": "key_send",
-        "prompt": "Sein signaalrapport \"599\"",
-        "target": "599",
-        "answer": "599",
-        "focusToken": "599"
+        "prompt": "Sein \"<SK>\" met de handseinsleutel",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "focusToken": "<SK>"
       },
       {
-        "id": "w5-l3-6",
+        "id": "w5-l3-17",
         "type": "key_send",
         "prompt": "Sein de Nederlandse prefix \"PA3\"",
         "target": "PA3",
         "answer": "PA3",
         "focusToken": "PA3"
+      },
+      {
+        "id": "w5-l3-18",
+        "type": "key_send",
+        "prompt": "Sein \"<KN>\" met de handseinsleutel",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>"
       }
     ],
     "requiresLevelId": "w5-l2"
@@ -2251,20 +5711,34 @@
     "newTokens": [],
     "charWpm": 12,
     "farnsworthWpm": 10,
-    "missionGoal": "Voer een korte tweerichtingsverbinding (QSO): ontvang oproep, vertaal en sluit af met 73.",
-    "scenario": "Een SOTA-station op een bergtop roept CQ. Ontvang zijn oproep en QTH-vraag, geef een rapport en sluit netjes af.",
-    "completionEffect": "Je allereerste volledige CW-QSO staat in het logboek!",
+    "missionGoal": "Voer een complete tweerichtingsverbinding (QSO) met Q-codes, roepnamen, leestekens en prosigns.",
+    "scenario": "Een SOTA-station op een bergtop roept CQ. Ontvang zijn oproep en QTH-vraag, geef een 599-rapport en sluit netjes af met 73 <SK>.",
+    "completionEffect": "Je allereerste volledige CW-QSO staat foutloos in het logboek!",
     "steps": [
       {
         "id": "w5-l4-1",
-        "type": "translate",
-        "prompt": "Ontvang de algemene oproep",
+        "type": "visual_read",
+        "prompt": "Lees de algemene oproep van PA3",
         "target": "CQ DE PA3",
         "answer": "CQ DE PA3",
         "focusToken": "CQ DE PA3"
       },
       {
         "id": "w5-l4-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het prosign voor \"alleen jij mag antwoorden\" (<KN>)",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>",
+        "choices": [
+          "<KN>",
+          "<BT>",
+          "<AR>",
+          "<SK>"
+        ]
+      },
+      {
+        "id": "w5-l4-3",
         "type": "translate",
         "prompt": "Decodeer de locatie van het tegenstation",
         "target": "QTH NL",
@@ -2272,29 +5746,91 @@
         "focusToken": "QTH NL"
       },
       {
-        "id": "w5-l4-3",
-        "type": "visual_read",
-        "prompt": "Alleen jij mag antwoorden (<KN>)",
-        "target": "<KN>",
-        "answer": "<KN>",
-        "focusToken": "<KN>",
+        "id": "w5-l4-4",
+        "type": "recognize",
+        "prompt": "Herken het vraagteken op gehoor",
+        "target": "?",
+        "answer": "?",
+        "focusToken": "?",
         "choices": [
-          "<KN>",
-          "<AR>",
-          "<SK>",
-          "<BT>"
+          "/",
+          ".",
+          "?",
+          ","
         ]
       },
       {
-        "id": "w5-l4-4",
+        "id": "w5-l4-5",
+        "type": "build_code",
+        "prompt": "Bouw het prosign \"<AR>\" (einde bericht)",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "expectedMorse": ".-.-.",
+        "focusToken": "<AR>"
+      },
+      {
+        "id": "w5-l4-6",
         "type": "key_send",
-        "prompt": "Bevestig met \"QSL\"",
+        "prompt": "Bevestig ontvangst met \"QSL\"",
         "target": "QSL",
         "answer": "QSL",
         "focusToken": "QSL"
       },
       {
-        "id": "w5-l4-5",
+        "id": "w5-l4-7",
+        "type": "visual_read",
+        "prompt": "Lees deze beleefde vraag om langzamer te seinen",
+        "target": "QRS?",
+        "answer": "QRS?",
+        "focusToken": "QRS?"
+      },
+      {
+        "id": "w5-l4-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor de slash \"/\"",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/",
+        "choices": [
+          ".",
+          ",",
+          "?",
+          "/"
+        ]
+      },
+      {
+        "id": "w5-l4-9",
+        "type": "translate",
+        "prompt": "Noteer deze tweede roepnaam op gehoor",
+        "target": "PD2CW",
+        "answer": "PD2CW",
+        "focusToken": "PD2CW"
+      },
+      {
+        "id": "w5-l4-10",
+        "type": "recognize",
+        "prompt": "Herken het scheidingsprosign <BT>",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>",
+        "choices": [
+          "<SK>",
+          "<AR>",
+          "<BT>",
+          "<KN>"
+        ]
+      },
+      {
+        "id": "w5-l4-11",
+        "type": "build_code",
+        "prompt": "Bouw het moderne \"@\"-teken",
+        "target": "@",
+        "answer": "@",
+        "expectedMorse": ".--.-.",
+        "focusToken": "@"
+      },
+      {
+        "id": "w5-l4-12",
         "type": "translate",
         "prompt": "Bedankt en vriendelijke groeten — vertaal",
         "target": "TU 73",
@@ -2302,7 +5838,37 @@
         "focusToken": "TU 73"
       },
       {
-        "id": "w5-l4-6",
+        "id": "w5-l4-13",
+        "type": "pattern_pick",
+        "prompt": "Kies het afsluitprosign \"<SK>\"",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "focusToken": "<SK>",
+        "choices": [
+          "<AR>",
+          "<SK>",
+          "<KN>",
+          "<BT>"
+        ]
+      },
+      {
+        "id": "w5-l4-14",
+        "type": "key_send",
+        "prompt": "Geef een perfect signaalrapport: sein \"599\"",
+        "target": "599",
+        "answer": "599",
+        "focusToken": "599"
+      },
+      {
+        "id": "w5-l4-15",
+        "type": "translate",
+        "prompt": "Decodeer dit draagbare veldstation (incl. /)",
+        "target": "PA3/P",
+        "answer": "PA3/P",
+        "focusToken": "PA3/P"
+      },
+      {
+        "id": "w5-l4-16",
         "type": "key_send",
         "prompt": "Sluit de verbinding netjes af met \"73 <SK>\"",
         "target": "73 <SK>",
@@ -2323,34 +5889,57 @@
     "farnsworthWpm": 11,
     "qrn": 0.24,
     "qsb": 0.2,
-    "missionGoal": "Kopieer signalen op 14 WPM dwars door atmosferische kortegolfruis (QRN) heen.",
+    "missionGoal": "Kopieer signalen op 13 WPM dwars door atmosferische kortegolfruis (QRN) en fading (QSB) heen.",
     "scenario": "Zomeronweer veroorzaakt stevige QRN-ruis op de 40-meterband. Juist hier bewijst het menselijk oor zijn kracht met zuivere CW!",
-    "completionEffect": "Je filtert moeiteloos echte CW-signalen uit zware kortegolfruis.",
+    "completionEffect": "Je filtert moeiteloos echte CW-signalen, prosigns en Q-codes uit stevige ruis.",
     "steps": [
       {
         "id": "w5-l5-1",
-        "type": "recognize",
-        "prompt": "Herken het teken dwars door de QRN-ruis",
-        "target": "Q",
-        "answer": "Q",
-        "focusToken": "Q",
-        "choices": [
-          "Q",
-          "Y",
-          "G",
-          "Z"
-        ]
-      },
-      {
-        "id": "w5-l5-2",
-        "type": "translate",
-        "prompt": "Welke storing meldt dit station?",
+        "type": "visual_read",
+        "prompt": "Lees de storingsmelding door de ruis heen",
         "target": "QRN",
         "answer": "QRN",
         "focusToken": "QRN"
       },
       {
+        "id": "w5-l5-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het scheidingsprosign \"<BT>\"",
+        "target": "<BT>",
+        "answer": "<BT>",
+        "focusToken": "<BT>",
+        "choices": [
+          "<KN>",
+          "<AR>",
+          "<BT>",
+          "<SK>"
+        ]
+      },
+      {
         "id": "w5-l5-3",
+        "type": "recognize",
+        "prompt": "Herken de letter dwars door de QRN-ruis",
+        "target": "Q",
+        "answer": "Q",
+        "focusToken": "Q",
+        "choices": [
+          "G",
+          "Y",
+          "Z",
+          "Q"
+        ]
+      },
+      {
+        "id": "w5-l5-4",
+        "type": "build_code",
+        "prompt": "Bouw het vraagteken \"?\"",
+        "target": "?",
+        "answer": "?",
+        "expectedMorse": "..--..",
+        "focusToken": "?"
+      },
+      {
+        "id": "w5-l5-5",
         "type": "translate",
         "prompt": "Decodeer het zendvermogen door de ruis",
         "target": "QRP 5W",
@@ -2358,21 +5947,7 @@
         "focusToken": "QRP 5W"
       },
       {
-        "id": "w5-l5-4",
-        "type": "visual_read",
-        "prompt": "Bekijk de pauzemarkering (<BT> = —···—)",
-        "target": "<BT>",
-        "answer": "<BT>",
-        "focusToken": "<BT>",
-        "choices": [
-          "<BT>",
-          "<AR>",
-          "<SK>",
-          "<KN>"
-        ]
-      },
-      {
-        "id": "w5-l5-5",
+        "id": "w5-l5-6",
         "type": "key_send",
         "prompt": "Sein de storingsmelding \"QRM\"",
         "target": "QRM",
@@ -2380,7 +5955,110 @@
         "focusToken": "QRM"
       },
       {
-        "id": "w5-l5-6",
+        "id": "w5-l5-7",
+        "type": "visual_read",
+        "prompt": "Lees het prosign voor einde bericht",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>",
+        "choices": [
+          "<BT>",
+          "<KN>",
+          "<AR>",
+          "<SK>"
+        ]
+      },
+      {
+        "id": "w5-l5-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het 6-elementen patroon van de punt \".\"",
+        "target": ".",
+        "answer": ".",
+        "focusToken": ".",
+        "choices": [
+          ".",
+          "/",
+          ",",
+          "?"
+        ]
+      },
+      {
+        "id": "w5-l5-9",
+        "type": "recognize",
+        "prompt": "Herken de slash dwars door de ruis",
+        "target": "/",
+        "answer": "/",
+        "focusToken": "/",
+        "choices": [
+          "?",
+          "<BT>",
+          "/",
+          "X"
+        ]
+      },
+      {
+        "id": "w5-l5-10",
+        "type": "build_code",
+        "prompt": "Bouw het afsluitprosign \"<SK>\"",
+        "target": "<SK>",
+        "answer": "<SK>",
+        "expectedMorse": "...-.-",
+        "focusToken": "<SK>"
+      },
+      {
+        "id": "w5-l5-11",
+        "type": "translate",
+        "prompt": "Vertaal deze vraag door ruis en fading heen",
+        "target": "QTH?",
+        "answer": "QTH?",
+        "focusToken": "QTH?"
+      },
+      {
+        "id": "w5-l5-12",
+        "type": "key_send",
+        "prompt": "Vraag om rustiger tempo: sein \"QRS\"",
+        "target": "QRS",
+        "answer": "QRS",
+        "focusToken": "QRS"
+      },
+      {
+        "id": "w5-l5-13",
+        "type": "visual_read",
+        "prompt": "Lees de komma (twee strepen · twee punten · twee strepen)",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ".",
+          ",",
+          "@",
+          "?"
+        ]
+      },
+      {
+        "id": "w5-l5-14",
+        "type": "recognize",
+        "prompt": "Welk prosign klinkt door de QRN?",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "focusToken": "<KN>",
+        "choices": [
+          "<KN>",
+          "<BT>",
+          "<AR>",
+          "<SK>"
+        ]
+      },
+      {
+        "id": "w5-l5-15",
+        "type": "translate",
+        "prompt": "Vertaal deze oproep door de kortegolfruis",
+        "target": "CQ DE NL",
+        "answer": "CQ DE NL",
+        "focusToken": "CQ DE NL"
+      },
+      {
+        "id": "w5-l5-16",
         "type": "key_send",
         "prompt": "Bevestig ontvangst dwars door de ruis: \"QSL\"",
         "target": "QSL",
@@ -2400,58 +6078,164 @@
     "charWpm": 14,
     "farnsworthWpm": 14,
     "qrn": 0.12,
-    "missionGoal": "Voltooi de eindproef op echte, onvertraagde 14 WPM (herkennen, vertalen én zelf seinen).",
-    "scenario": "Geen Farnsworth-pauzes meer: echte 14 WPM kortegolf-snelheid. Laat zien dat je hedendaagse morsecode volledig beheerst!",
-    "completionEffect": "Meester-Telegrafist! Je beheerst de volledige ITU-R M.1677-1 standaard op volle 14 WPM. Alle 5 Eindeloze modi zijn nu vrijgespeeld!",
+    "missionGoal": "Voltooi de eindproef op vloeiende, onvertraagde 14 WPM met alle 6 oefenvormen, prosigns, cijfers en roepnamen.",
+    "scenario": "Geen Farnsworth-pauzes meer: vloeiende 14 WPM kortegolf-snelheid. Laat zien dat je hedendaagse morsecode volledig beheerst!",
+    "completionEffect": "Meester-Telegrafist! Je beheerst alle 46 ITU-R M.1677-1 tekens in alle oefenvormen op vloeiende 14 WPM. Alle 5 Eindeloze modi zijn nu vrijgespeeld!",
     "steps": [
       {
         "id": "w5-l6-1",
-        "type": "translate",
-        "prompt": "Volle 14 WPM: ontvang de oproep",
+        "type": "visual_read",
+        "prompt": "Vloeiende 14 WPM: lees de algemene oproep",
         "target": "CQ CW",
         "answer": "CQ CW",
         "focusToken": "CQ CW"
       },
       {
         "id": "w5-l6-2",
+        "type": "pattern_pick",
+        "prompt": "Kies het moderne \"@\"-patroon",
+        "target": "@",
+        "answer": "@",
+        "focusToken": "@",
+        "choices": [
+          ".",
+          ",",
+          "?",
+          "@"
+        ]
+      },
+      {
+        "id": "w5-l6-3",
         "type": "translate",
-        "prompt": "Decodeer het draagbare veldstation",
+        "prompt": "Decodeer het draagbare veldstation op 14 WPM",
         "target": "PA3/P",
         "answer": "PA3/P",
         "focusToken": "PA3/P"
       },
       {
-        "id": "w5-l6-3",
-        "type": "translate",
-        "prompt": "Decodeer het moderne adres (incl. @)",
-        "target": "INFO@NL",
-        "answer": "INFO@NL",
-        "focusToken": "INFO@NL"
-      },
-      {
         "id": "w5-l6-4",
         "type": "recognize",
-        "prompt": "Laatste prosign op 14 WPM",
+        "prompt": "Prosign-check op 14 WPM",
         "target": "<SK>",
         "answer": "<SK>",
         "focusToken": "<SK>",
         "choices": [
           "<SK>",
-          "<AR>",
+          "<BT>",
           "<KN>",
-          "<BT>"
+          "<AR>"
         ]
       },
       {
         "id": "w5-l6-5",
+        "type": "build_code",
+        "prompt": "Bouw het prosign \"<KN>\"",
+        "target": "<KN>",
+        "answer": "<KN>",
+        "expectedMorse": "-.--.",
+        "focusToken": "<KN>"
+      },
+      {
+        "id": "w5-l6-6",
         "type": "key_send",
-        "prompt": "Sein strak je rapport \"599\"",
+        "prompt": "Roep de hele band op: sein \"CQ\"",
+        "target": "CQ",
+        "answer": "CQ",
+        "focusToken": "CQ"
+      },
+      {
+        "id": "w5-l6-7",
+        "type": "visual_read",
+        "prompt": "Lees dit moderne adres (incl. @)",
+        "target": "INFO@NL",
+        "answer": "INFO@NL",
+        "focusToken": "INFO@NL"
+      },
+      {
+        "id": "w5-l6-8",
+        "type": "pattern_pick",
+        "prompt": "Kies het prosign \"<AR>\"",
+        "target": "<AR>",
+        "answer": "<AR>",
+        "focusToken": "<AR>",
+        "choices": [
+          "<BT>",
+          "<AR>",
+          "<SK>",
+          "<KN>"
+        ]
+      },
+      {
+        "id": "w5-l6-9",
+        "type": "translate",
+        "prompt": "Decodeer het signaalrapport op 14 WPM",
+        "target": "RST 599",
+        "answer": "RST 599",
+        "focusToken": "RST 599"
+      },
+      {
+        "id": "w5-l6-10",
+        "type": "recognize",
+        "prompt": "Herken het @-teken op 14 WPM",
+        "target": "@",
+        "answer": "@",
+        "focusToken": "@",
+        "choices": [
+          ",",
+          ".",
+          "?",
+          "@"
+        ]
+      },
+      {
+        "id": "w5-l6-11",
+        "type": "build_code",
+        "prompt": "Bouw de schuine streep \"/\"",
+        "target": "/",
+        "answer": "/",
+        "expectedMorse": "-..-.",
+        "focusToken": "/"
+      },
+      {
+        "id": "w5-l6-12",
+        "type": "translate",
+        "prompt": "Vertaal de bevestiging en groet op 14 WPM",
+        "target": "QSL 73",
+        "answer": "QSL 73",
+        "focusToken": "QSL 73"
+      },
+      {
+        "id": "w5-l6-13",
+        "type": "pattern_pick",
+        "prompt": "Kies het patroon voor de komma \",\"",
+        "target": ",",
+        "answer": ",",
+        "focusToken": ",",
+        "choices": [
+          ".",
+          "?",
+          ",",
+          "@"
+        ]
+      },
+      {
+        "id": "w5-l6-14",
+        "type": "translate",
+        "prompt": "Nogmaals op puur gehoor (14 WPM): decodeer het adres",
+        "target": "INFO@NL",
+        "answer": "INFO@NL",
+        "focusToken": "INFO@NL"
+      },
+      {
+        "id": "w5-l6-15",
+        "type": "key_send",
+        "prompt": "Sein strak je signaalrapport \"599\"",
         "target": "599",
         "answer": "599",
         "focusToken": "599"
       },
       {
-        "id": "w5-l6-6",
+        "id": "w5-l6-16",
         "type": "key_send",
         "prompt": "Eindslag van de campagne: sein \"73 <SK>\"!",
         "target": "73 <SK>",

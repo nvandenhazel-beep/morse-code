@@ -84,3 +84,23 @@ test('visual_read steps score 3 stars cleanly without visual-aid penalty', () =>
   assert.equal(s.result.stars, 3);
   assert.equal(s.visualAidUsedCount, 0);
 });
+
+test('pattern_pick steps score cleanly and queue mistakes into drill round', () => {
+  const patternLevel = {
+    id: 'w1-pat',
+    worldId: 'world-1',
+    title: 'Pattern Pick Drill',
+    steps: [
+      { id: 'p1', type: 'pattern_pick', target: 'K', answer: 'K', choices: ['K', 'M', 'U', 'R'] },
+      { id: 'p2', type: 'pattern_pick', target: 'M', answer: 'M', choices: ['K', 'M', 'U', 'R'] },
+    ],
+  };
+  let s = createLessonSession(patternLevel);
+  s = submitLessonAnswer(s, { answer: 'K' });
+  s = submitLessonAnswer(s, { answer: 'M' });
+  assert.equal(s.phase, 'summary');
+  assert.equal(s.result.passed, true);
+  assert.equal(s.result.stars, 3);
+  assert.equal(s.visualAidUsedCount, 0);
+});
+
