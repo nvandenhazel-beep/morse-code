@@ -8,20 +8,20 @@ import { getMorsePattern, tokenizeMorseText } from './morseTable.js';
 
 export const STANDARD_WORD_UNITS = 50; // "PARIS " = 50 dit-eenheden
 
-export function clampWpm(wpm, min = 4, max = 45) {
+export function clampWpm(wpm, min = 3, max = 45) {
   const n = Number(wpm);
-  if (!Number.isFinite(n)) return 18;
+  if (!Number.isFinite(n)) return 10;
   return Math.max(min, Math.min(max, n));
 }
 
 /**
  * Berekent exacte dit-, dah- en pauzeduren in milliseconden.
- * Bij Farnsworth (farnsworthWpm < charWpm) blijven de tekens snel (18–20 WPM),
+ * Bij Farnsworth (farnsworthWpm < charWpm) blijven de tekens strak,
  * maar worden uitsluitend de pauzes tussen letters en woorden opgerekt.
  */
-export function computeTimingProfile({ charWpm = 18, farnsworthWpm = charWpm } = {}) {
-  const cWpm = clampWpm(charWpm, 5, 45);
-  const fWpm = Math.min(cWpm, clampWpm(farnsworthWpm, 4, cWpm));
+export function computeTimingProfile({ charWpm = 10, farnsworthWpm = charWpm } = {}) {
+  const cWpm = clampWpm(charWpm, 3, 45);
+  const fWpm = Math.min(cWpm, clampWpm(farnsworthWpm, 3, cWpm));
 
   const ditMs = 1200 / cWpm;
   const dahMs = ditMs * 3;

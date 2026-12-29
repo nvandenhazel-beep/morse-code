@@ -4,7 +4,7 @@
     "order": 1,
     "title": "Eerste Signalen & Noodoproep",
     "unitName": "Basispost",
-    "subtitle": "Koch-start (K M U R E S O) · 18/6 WPM · <SOS>",
+    "subtitle": "Koch-start (K M U R E S O) · 9/5 WPM · <SOS>",
     "scope": "ITU-R M.1677-1 · Basisritmes & Straight Key",
     "accent": "#f5a623",
     "accentSoft": "rgba(245, 166, 35, 0.14)",
@@ -12,14 +12,14 @@
     "newTokens": ["K", "M", "U", "R", "E", "S", "O"],
     "factTitle": "Immaterieel Cultureel Erfgoed",
     "factText": "Dankzij de Nederlandse radioamateurvereniging VERON staat morsecode als communicatiemiddel sinds 2014 op de Nationale Inventaris Immaterieel Cultureel Erfgoed.",
-    "description": "Leer je eerste 7 letters direct op klankbeeld (18 WPM) met ruime Farnsworth-pauzes, ontdek de handseinsleutel en beheers het echte <SOS>-ritme."
+    "description": "Leer je eerste 7 letters op een rustig, duidelijk tempo (9 WPM) met ruime Farnsworth-pauzes, ontdek de handseinsleutel en beheers het echte <SOS>-ritme."
   },
   {
     "id": "world-2",
     "order": 2,
     "title": "Off-Grid & Noodcommunicatie",
     "unitName": "Veldpost",
-    "subtitle": "N A P T L W I · 18/8 WPM · Fading (QSB)",
+    "subtitle": "N A P T L W I · 10/6 WPM · Fading (QSB)",
     "scope": "Veldwoorden, tweerichtingsverkeer & signaalsterkte",
     "accent": "#3ddc97",
     "accentSoft": "rgba(61, 220, 151, 0.14)",
@@ -34,7 +34,7 @@
     "order": 3,
     "title": "Luchtvaartbakens (VOR & ILS)",
     "unitName": "Vluchtleiding",
-    "subtitle": "J Z F Y C V G · 18/10 WPM · 1020 Hz Toon",
+    "subtitle": "J Z F Y C V G · 10/7 WPM · 1020 Hz Toon",
     "scope": "Luchtvaartnavigatie, 3-letter ID's & onderhoudscheck",
     "accent": "#4da6ff",
     "accentSoft": "rgba(77, 166, 255, 0.14)",
@@ -64,7 +64,7 @@
     "order": 5,
     "title": "Moderne Radioamateur (CW)",
     "unitName": "Zendstation",
-    "subtitle": "Leestekens, Prosigns, Q-codes & 20 WPM QSO",
+    "subtitle": "Leestekens, Prosigns, Q-codes & 12–14 WPM QSO",
     "scope": "ITU-R M.1172, POTA/SOTA, QRN-ruis & 1-knops invoer",
     "accent": "#facc15",
     "accentSoft": "rgba(250, 204, 21, 0.14)",
@@ -72,6 +72,6 @@
     "newTokens": [".", ",", "?", "/", "@", "<AR>", "<SK>", "<KN>", "<BT>"],
     "factTitle": "Van kortegolf tot toegankelijkheid (Gboard)",
     "factText": "Naast actieve kortegolf-radioamateurs (POTA/SOTA) geeft morsecode via 1- of 2-knops invoer zoals Google Gboard (met Tania Finlayson) mensen met motorische beperkingen een eigen stem.",
-    "description": "Beheers prosigns, moderne leestekens (incl. @), levende Q-codes en voer een vloeiende tweerichtingsverbinding (QSO) op volle 20 WPM met realistische bandruis."
+    "description": "Beheers prosigns, moderne leestekens (incl. @), levende Q-codes en voer een vloeiende tweerichtingsverbinding (QSO) met realistische bandruis."
   }
 ]

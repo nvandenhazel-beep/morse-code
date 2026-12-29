@@ -81,7 +81,7 @@ export function renderSandboxView({
     <div class="mc-sandbox-controls">
       <label class="mc-slider-label">
         <span>Snelheid: <strong class="mc-mono">${sandboxWpm} WPM</strong></span>
-        <input type="range" id="mc-sandbox-wpm" min="8" max="28" step="1" value="${sandboxWpm}" />
+        <input type="range" id="mc-sandbox-wpm" min="4" max="25" step="1" value="${sandboxWpm}" />
       </label>
       <div class="mc-control-row">
         <button type="button" class="mc-btn mc-btn-primary" id="mc-sandbox-play">▶ Speel Audio + Lamp</button>

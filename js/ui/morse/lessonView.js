@@ -87,12 +87,14 @@ export function renderLessonView({
   showInspector,
   audioMuted,
   toneHz,
+  speedScale = 1.0,
   commitProgressPct,
   onBackToMap,
   onToggleDossier,
   onSelectDossierTab,
   onPreviewDossierToken,
   onToggleInspector,
+  onCycleSpeedScale,
   onToggleAudio,
   onReplaySignal,
   onToggleVisualAid,
@@ -120,6 +122,8 @@ export function renderLessonView({
   const step = getCurrentLessonStep(session);
   const isDrill = session.phase === 'drill';
   const effectiveToneHz = level.toneHz || toneHz;
+  const effCharWpm = Math.max(3, Math.round((level.charWpm || 10) * speedScale));
+  const effFarnWpm = Math.min(effCharWpm, Math.max(3, Math.round((level.farnsworthWpm || 6) * speedScale)));
   const displayMistakes =
     session.mistakes + (session.phase === 'main' && stepFeedback && !stepFeedback.correct ? 1 : 0);
 
@@ -162,6 +166,17 @@ export function renderLessonView({
       ? '<span class="mc-led-dot green"></span> 0 fouten · Foutloos'
       : `<span class="mc-led-dot amber"></span> ${displayMistakes} fout${displayMistakes === 1 ? '' : 'en'} · Herhaalronde volgt`;
   right.appendChild(statusChip);
+
+  if (onCycleSpeedScale) {
+    const speedBtn = document.createElement('button');
+    speedBtn.type = 'button';
+    speedBtn.id = 'mc-speed-toggle';
+    speedBtn.className = `mc-btn${speedScale !== 1.0 ? ' mc-btn-active' : ''}`;
+    speedBtn.textContent = `Tempo ${speedScale}×`;
+    speedBtn.title = 'Klik om de afspeelsnelheid direct langzamer of sneller te zetten (0.6× – 1.5×)';
+    speedBtn.addEventListener('click', onCycleSpeedScale);
+    right.appendChild(speedBtn);
+  }
 
   const dossierBtn = document.createElement('button');
   dossierBtn.type = 'button';
@@ -212,7 +227,7 @@ export function renderLessonView({
       <span>${
         isDrill
           ? `↻ HERHAALRONDE — Oefen gemiste tekens (nog ${session.drillQueue.length} te gaan)`
-          : `Stap ${Math.min(session.mainIndex + 1, session.totalMainSteps)} van ${session.totalMainSteps} · ${level.charWpm}/${level.farnsworthWpm} WPM`
+          : `Stap ${Math.min(session.mainIndex + 1, session.totalMainSteps)} van ${session.totalMainSteps} · ${effCharWpm}/${effFarnWpm} WPM`
       }</span>
       <span>${pct}%</span>
     </div>
@@ -692,8 +707,8 @@ export function renderLessonView({
     const inspector = renderSignalInspector({
       keyerState,
       targetText: showVisualAidForStep || step?.type === 'build_code' ? step?.target || '' : '',
-      charWpm: level.charWpm,
-      farnsworthWpm: level.farnsworthWpm,
+      charWpm: effCharWpm,
+      farnsworthWpm: effFarnWpm,
       toneHz: effectiveToneHz,
       onClose: onToggleInspector,
     });

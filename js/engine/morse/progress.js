@@ -16,6 +16,7 @@ export function createInitialMorseProgress() {
     },
     settings: {
       toneHz: 620,
+      speedScale: 1.0,
       tolerance: 'normaal', // 'ruim' | 'normaal' | 'strak'
       visualAidDefault: false,
       haptics: true,

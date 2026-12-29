@@ -106,8 +106,26 @@ export async function mountMorseCode(
 
   // Zandbak-toestand
   let sandboxText = 'CQ DE PA3 <SOS>';
-  let sandboxWpm = 18;
+  let sandboxWpm = 10;
   let sandboxLampActive = false;
+
+  const SPEED_SCALES = [0.6, 0.8, 1.0, 1.25, 1.5];
+
+  function getSpeedScale() {
+    const val = Number(progress.settings?.speedScale);
+    return Number.isFinite(val) && val >= 0.4 && val <= 2.0 ? val : 1.0;
+  }
+
+  function cycleSpeedScale() {
+    const cur = getSpeedScale();
+    const idx = SPEED_SCALES.findIndex((s) => Math.abs(s - cur) < 0.05);
+    const next = SPEED_SCALES[(idx + 1) % SPEED_SCALES.length];
+    progress = storage.save({
+      ...progress,
+      settings: { ...progress.settings, speedScale: next },
+    });
+    render();
+  }
 
   function clearKeyerTimers() {
     if (commitTimer) {
@@ -183,9 +201,10 @@ export async function mountMorseCode(
       session = markExtraAudioReplay(session);
     }
     const lvl = session.level;
+    const scale = getSpeedScale();
     const timeline = buildSignalTimeline(step.target, {
-      charWpm: lvl.charWpm || 18,
-      farnsworthWpm: lvl.farnsworthWpm || 10,
+      charWpm: (lvl.charWpm || 10) * scale,
+      farnsworthWpm: (lvl.farnsworthWpm || 6) * scale,
       leadInMs: 60,
     });
     const isOpticalOnly = Boolean(step.lampOnly || lvl.lampMode === 'optical_only');
@@ -479,6 +498,20 @@ export async function mountMorseCode(
 
         <label class="mc-setting-row">
           <div>
+            <strong>Afspeeltempo (Morse-snelheid)</strong>
+            <div class="mc-muted">Vertraag of versnel alle ontvangen tonen en lichtflitsen</div>
+          </div>
+          <select id="mc-set-speed" class="mc-select">
+            <option value="0.6" ${getSpeedScale() === 0.6 ? 'selected' : ''}>0.6× Extra rustig</option>
+            <option value="0.8" ${getSpeedScale() === 0.8 ? 'selected' : ''}>0.8× Rustig</option>
+            <option value="1" ${getSpeedScale() === 1.0 ? 'selected' : ''}>1.0× Standaard (9–14 WPM)</option>
+            <option value="1.25" ${getSpeedScale() === 1.25 ? 'selected' : ''}>1.25× Vlot</option>
+            <option value="1.5" ${getSpeedScale() === 1.5 ? 'selected' : ''}>1.5× Snel</option>
+          </select>
+        </label>
+
+        <label class="mc-setting-row">
+          <div>
             <strong>Straight Key Tolerantie</strong>
             <div class="mc-muted">Bepaalt hoe ruim de dit/dah-grens staat tijdens het seinen</div>
           </div>
@@ -531,6 +564,14 @@ export async function mountMorseCode(
       progress = storage.save({
         ...progress,
         settings: { ...progress.settings, toneHz: hz },
+      });
+    });
+
+    card.querySelector('#mc-set-speed').addEventListener('change', (ev) => {
+      const sc = Number(ev.target.value) || 1.0;
+      progress = storage.save({
+        ...progress,
+        settings: { ...progress.settings, speedScale: sc },
       });
     });
 
@@ -596,7 +637,8 @@ export async function mountMorseCode(
   }
 
   function handlePreviewToken(tok) {
-    const timeline = buildSignalTimeline(tok, { charWpm: 18, farnsworthWpm: 18, leadInMs: 25 });
+    const wpm = 10 * getSpeedScale();
+    const timeline = buildSignalTimeline(tok, { charWpm: wpm, farnsworthWpm: wpm, leadInMs: 25 });
     audio.playSignalTimeline(timeline, { freqHz: audio.getToneHz() });
   }
 
@@ -775,6 +817,7 @@ export async function mountMorseCode(
       showInspector,
       audioMuted: audio.isMuted(),
       toneHz: audio.getToneHz(),
+      speedScale: getSpeedScale(),
       commitProgressPct,
       onBackToMap: () => {
         resetStepLocalState();
@@ -797,6 +840,13 @@ export async function mountMorseCode(
       onToggleInspector: () => {
         showInspector = !showInspector;
         render();
+      },
+      onCycleSpeedScale: () => {
+        cycleSpeedScale();
+        const st = getCurrentLessonStep(session);
+        if (st && (st.type === 'visual_read' || st.type === 'recognize' || st.type === 'translate') && !stepFeedback) {
+          playCurrentStepSignal({ countAsExtra: false });
+        }
       },
       onToggleAudio: () => {
         const m = audio.toggleMute();

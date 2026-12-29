@@ -45,7 +45,7 @@ function buildDossierSections(dictionary) {
           Luister naar het <em>gehele klankbeeld</em>, tel geen puntjes!
         </div>
         ${renderTokenChipsHtml(['K', 'M', 'U', 'R', 'E', 'S', 'O', '<SOS>'])}
-        <p class="mc-dossier-note">Klik op een tegel om direct het echte 18 WPM klankbeeld te horen. <strong>&lt;SOS&gt;</strong> wordt zonder letterpauzes aaneengesloten geseind.</p>
+        <p class="mc-dossier-note">Klik op een tegel om direct het klankbeeld te horen. <strong>&lt;SOS&gt;</strong> wordt zonder letterpauzes aaneengesloten geseind.</p>
       `,
     },
     {
