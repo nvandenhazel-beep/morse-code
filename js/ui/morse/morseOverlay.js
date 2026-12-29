@@ -16,6 +16,7 @@ import {
   createMorseStorageAdapter,
   diagnoseMorseMistake,
   encodeToMorse,
+  escapeMorseHtml,
   evaluateKeyedTarget,
   formatVisualMorse,
   generateEndlessMorseLevel,
@@ -44,7 +45,7 @@ import { createMorseAudio } from './morseAudio.js';
 import { renderLessonView } from './lessonView.js';
 import { renderSandboxView } from './sandboxView.js';
 import { renderSeindossierModal } from './seindossierView.js';
-import { renderMorseWorldMapView } from './worldMapView.js';
+import { redrawMorseWorldPaths, renderMorseWorldMapView } from './worldMapView.js';
 
 async function loadMorseJson(relativePath) {
   const url = new URL(relativePath, import.meta.url);
@@ -102,6 +103,8 @@ export async function mountMorseCode(
   let pendingStepCommit = null; // wachtend op klik "Doorgaan" na feedback
   let commitTimer = null;
   let wordSpaceTimer = null;
+  let autoPlayTimer = null;
+  let resizeTimer = null;
   let commitProgressPct = 0;
 
   // Zandbak-toestand
@@ -137,6 +140,13 @@ export async function mountMorseCode(
       wordSpaceTimer = null;
     }
     commitProgressPct = 0;
+  }
+
+  function clearAutoPlayTimer() {
+    if (autoPlayTimer) {
+      clearTimeout(autoPlayTimer);
+      autoPlayTimer = null;
+    }
   }
 
   function updateLampDomInPlace(lit, ev = null) {
@@ -180,6 +190,7 @@ export async function mountMorseCode(
 
   function resetStepLocalState() {
     clearKeyerTimers();
+    clearAutoPlayTimer();
     audio.stopPlayback();
     audio.stopKeyTone();
     keyerState = createKeyerState({ tolerance: progress.settings?.tolerance || 'normaal' });
@@ -197,6 +208,7 @@ export async function mountMorseCode(
     if (!session || session.phase === 'summary') return;
     const step = getCurrentLessonStep(session);
     if (!step) return;
+    clearAutoPlayTimer();
     if (countAsExtra) {
       session = markExtraAudioReplay(session);
     }
@@ -255,8 +267,9 @@ export async function mountMorseCode(
       firstStep &&
       (firstStep.type === 'visual_read' || firstStep.type === 'recognize' || firstStep.type === 'translate')
     ) {
-      setTimeout(() => {
-        if (view === 'lesson' && session?.level?.id === level.id) {
+      autoPlayTimer = setTimeout(() => {
+        autoPlayTimer = null;
+        if (view === 'lesson' && session?.level?.id === level.id && !stepFeedback && !showDossier) {
           playCurrentStepSignal({ countAsExtra: false });
         }
       }, 260);
@@ -288,9 +301,12 @@ export async function mountMorseCode(
     const step = getCurrentLessonStep(session);
     if (!step) return;
 
+    clearAutoPlayTimer();
     audio.stopPlayback();
     audio.stopKeyTone();
     clearKeyerTimers();
+    isPlayingSignal = false;
+    signalLit = false;
 
     const isCorrect = passedOverride !== null ? Boolean(passedOverride) : checkStepAnswer(step, answer);
 
@@ -379,8 +395,9 @@ export async function mountMorseCode(
       nextStep &&
       (nextStep.type === 'visual_read' || nextStep.type === 'recognize' || nextStep.type === 'translate')
     ) {
-      setTimeout(() => {
-        if (view === 'lesson' && session?.phase !== 'summary' && !stepFeedback) {
+      autoPlayTimer = setTimeout(() => {
+        autoPlayTimer = null;
+        if (view === 'lesson' && session?.phase !== 'summary' && !stepFeedback && !showDossier) {
           playCurrentStepSignal({ countAsExtra: false });
         }
       }, 220);
@@ -417,19 +434,18 @@ export async function mountMorseCode(
     const tolCfg = getToleranceConfig(keyerState.tolerance, keyerState.ditMs);
     const step = view === 'lesson' ? getCurrentLessonStep(session) : null;
     const target = String(step?.target || '');
+    const targetToks = tokenizeMorseText(target).filter((t) => t !== ' ');
     const isMultiCharLesson =
       view === 'lesson' &&
       step?.type === 'key_send' &&
-      !target.startsWith('<') &&
-      target.length > 1;
+      targetToks.length > 1;
     const lessonHasWordSpace = isMultiCharLesson && target.includes(' ');
 
     // Auto-commit teken na letterpauze in Sandbox en bij meer-letterige woorden in les
     if (view === 'sandbox' || isMultiCharLesson) {
       commitTimer = setTimeout(() => {
-        const expectedToks = target.match(/<[A-Z]+>|[^\s]/g) || [];
         const nextIdx = keyerState.decodedTokens.filter((t) => t !== ' ').length;
-        keyerState = keyerCommitCurrent(keyerState, expectedToks[nextIdx] || null);
+        keyerState = keyerCommitCurrent(keyerState, targetToks[nextIdx] || null);
         commitTimer = null;
         render();
 
@@ -544,7 +560,7 @@ export async function mountMorseCode(
             <button type="button" class="mc-btn mc-btn-danger" id="mc-reset-all-btn">Voortgang wissen</button>
           </div>
           <input type="file" id="mc-import-file" accept=".json,application/json" style="display:none" />
-          ${settingsNotice ? `<div class="mc-settings-notice">${settingsNotice}</div>` : ''}
+          ${settingsNotice ? `<div class="mc-settings-notice">${escapeMorseHtml(settingsNotice)}</div>` : ''}
         </div>
       </div>
     `;
@@ -601,7 +617,7 @@ export async function mountMorseCode(
       a.href = url;
       a.download = 'morse-code-voortgang.json';
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       settingsNotice = 'Backup gedownload als morse-code-voortgang.json.';
       render();
     });
@@ -615,6 +631,9 @@ export async function mountMorseCode(
         const text = await file.text();
         progress = storage.importJson(text);
         audio.setToneHz(progress.settings?.toneHz || 620);
+        audio.setMuted(Boolean(progress.settings?.muted));
+        audio.setHaptics(progress.settings?.haptics !== false);
+        keyerState = createKeyerState({ tolerance: progress.settings?.tolerance || 'normaal' });
         settingsNotice = 'Voortgang succesvol hersteld!';
       } catch {
         settingsNotice = 'Kon JSON-bestand niet inlezen — controleer het bestand.';
@@ -627,7 +646,12 @@ export async function mountMorseCode(
         return;
       }
       progress = storage.clear();
+      audio.setToneHz(progress.settings?.toneHz || 620);
+      audio.setMuted(Boolean(progress.settings?.muted));
+      audio.setHaptics(progress.settings?.haptics !== false);
+      keyerState = createKeyerState({ tolerance: progress.settings?.tolerance || 'normaal' });
       showSettings = false;
+      settingsNotice = '';
       view = 'map';
       render();
     });
@@ -637,6 +661,9 @@ export async function mountMorseCode(
   }
 
   function handlePreviewToken(tok) {
+    clearAutoPlayTimer();
+    isPlayingSignal = false;
+    signalLit = false;
     const wpm = 10 * getSpeedScale();
     const timeline = buildSignalTimeline(tok, { charWpm: wpm, farnsworthWpm: wpm, leadInMs: 25 });
     audio.playSignalTimeline(timeline, { freqHz: audio.getToneHz() });
@@ -850,6 +877,10 @@ export async function mountMorseCode(
       },
       onToggleAudio: () => {
         const m = audio.toggleMute();
+        if (m) {
+          isPlayingSignal = false;
+          signalLit = false;
+        }
         progress = storage.save({ ...progress, settings: { ...progress.settings, muted: m } });
         render();
       },
@@ -903,7 +934,7 @@ export async function mountMorseCode(
       onKeyCommitChar: () => {
         clearKeyerTimers();
         const step = getCurrentLessonStep(session);
-        const expectedToks = String(step?.target || '').match(/<[A-Z]+>|[^\s]/g) || [];
+        const expectedToks = tokenizeMorseText(step?.target || '').filter((t) => t !== ' ');
         const idx = keyerState.decodedTokens.filter((t) => t !== ' ').length;
         keyerState = keyerCommitCurrent(keyerState, expectedToks[idx] || null);
         render();
@@ -911,7 +942,7 @@ export async function mountMorseCode(
       onKeyInsertSpace: () => {
         clearKeyerTimers();
         const step = getCurrentLessonStep(session);
-        const expectedToks = String(step?.target || '').match(/<[A-Z]+>|[^\s]/g) || [];
+        const expectedToks = tokenizeMorseText(step?.target || '').filter((t) => t !== ' ');
         const idx = keyerState.decodedTokens.filter((t) => t !== ' ').length;
         if (keyerGetCurrentPattern(keyerState)) {
           keyerState = keyerCommitCurrent(keyerState, expectedToks[idx] || null);
@@ -946,7 +977,7 @@ export async function mountMorseCode(
     }
   }
 
-  // Globale toetsenbord-sneltoetsen (Space voor Straight Key, R / Alt+R voor replay, 1-4 voor keuzes, Enter, Esc)
+  // Globale toetsenbord-sneltoetsen (Space voor Straight Key, R / Alt+R voor replay, 1-4 voor keuzes, . / - voor bouwen, Enter, Esc)
   function onWindowKeyDown(ev) {
     const tag = ev.target?.tagName;
     const isTypingInField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
@@ -954,6 +985,7 @@ export async function mountMorseCode(
     if (ev.key === 'Escape') {
       if (showSettings) {
         showSettings = false;
+        settingsNotice = '';
         render();
         return;
       }
@@ -987,6 +1019,34 @@ export async function mountMorseCode(
 
     const step = getCurrentLessonStep(session);
     if (!step || stepFeedback) return;
+
+    if (step.type === 'build_code' && !isTypingInField) {
+      if (ev.key === '.' || ev.key === ',') {
+        ev.preventDefault();
+        audio.playUiClick();
+        buildCodeDraft += '.';
+        render();
+        return;
+      }
+      if (ev.key === '-' || ev.key === '_') {
+        ev.preventDefault();
+        audio.playUiClick();
+        buildCodeDraft += '-';
+        render();
+        return;
+      }
+      if (ev.key === 'Backspace' && buildCodeDraft) {
+        ev.preventDefault();
+        buildCodeDraft = buildCodeDraft.slice(0, -1);
+        render();
+        return;
+      }
+      if (ev.key === 'Enter' && buildCodeDraft) {
+        ev.preventDefault();
+        finalizeAnswerEvaluation({ answer: buildCodeDraft, actualPattern: buildCodeDraft });
+        return;
+      }
+    }
 
     if (ev.key === 'Enter' && step.type === 'key_send' && !isTypingInField) {
       if (keyerGetCurrentPattern(keyerState) || keyerState.decodedTokens.length > 0) {
@@ -1034,9 +1094,30 @@ export async function mountMorseCode(
     }
   }
 
+  function onWindowBlur() {
+    if (keyerState.isDown) {
+      handleStraightKeyUp();
+    } else {
+      audio.stopKeyTone();
+    }
+  }
+
+  function onWindowResize() {
+    if (view !== 'map') return;
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeTimer = null;
+      if (view === 'map') {
+        redrawMorseWorldPaths(container);
+      }
+    }, 100);
+  }
+
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', onWindowKeyDown);
     window.addEventListener('keyup', onWindowKeyUp);
+    window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('resize', onWindowResize);
   }
 
   render();
@@ -1048,9 +1129,16 @@ export async function mountMorseCode(
       audio.stopPlayback();
       audio.stopKeyTone();
       clearKeyerTimers();
+      clearAutoPlayTimer();
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+        resizeTimer = null;
+      }
       if (typeof window !== 'undefined') {
         window.removeEventListener('keydown', onWindowKeyDown);
         window.removeEventListener('keyup', onWindowKeyUp);
+        window.removeEventListener('blur', onWindowBlur);
+        window.removeEventListener('resize', onWindowResize);
       }
       container.innerHTML = '';
     },

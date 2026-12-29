@@ -129,7 +129,7 @@ export function createMorseAudio({ muted = false, toneHz = 620, haptics = true }
     src.connect(filter);
     filter.connect(gain);
     gain.connect(audio.destination);
-    return src;
+    return { src, filter, gain };
   }
 
   /**
@@ -162,10 +162,10 @@ export function createMorseAudio({ muted = false, toneHz = 620, haptics = true }
       const totalSec = timeline.totalDurationMs / 1000;
 
       if (qrn > 0) {
-        const noiseNode = createQrnNoise(audio, totalSec, qrn, tone);
-        noiseNode.start(baseTime);
-        noiseNode.stop(baseTime + totalSec + 0.05);
-        activeNodes.push(noiseNode);
+        const qrnChain = createQrnNoise(audio, totalSec, qrn, tone);
+        qrnChain.src.start(baseTime);
+        qrnChain.src.stop(baseTime + totalSec + 0.05);
+        activeNodes.push(qrnChain.src, qrnChain.filter, qrnChain.gain);
       }
 
       const osc = audio.createOscillator();
@@ -179,13 +179,14 @@ export function createMorseAudio({ muted = false, toneHz = 620, haptics = true }
       timeline.events.forEach((ev, idx) => {
         const tStart = baseTime + ev.startMs / 1000;
         const tEnd = baseTime + ev.endMs / 1000;
+        const r = Math.min(rampSec, Math.max(0.001, (tEnd - tStart) * 0.3));
         // Optionele QSB fading (wisselend volume per golf)
         const qsbWave = qsb > 0 ? 1 - qsb * (0.5 + 0.5 * Math.sin(idx * 1.15)) : 1;
         const peak = Math.max(0.035, 0.16 * qsbWave);
 
         gain.gain.setValueAtTime(0.0001, tStart);
-        gain.gain.linearRampToValueAtTime(peak, tStart + Math.min(rampSec, (tEnd - tStart) * 0.3));
-        gain.gain.setValueAtTime(peak, Math.max(tStart + rampSec, tEnd - rampSec));
+        gain.gain.linearRampToValueAtTime(peak, tStart + r);
+        gain.gain.setValueAtTime(peak, Math.max(tStart + r, tEnd - r));
         gain.gain.linearRampToValueAtTime(0.0001, tEnd);
       });
 

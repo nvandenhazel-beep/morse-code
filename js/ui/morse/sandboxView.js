@@ -76,7 +76,7 @@ export function renderSandboxView({
     <input type="text" id="mc-sandbox-input" class="mc-text-input mc-mono" value="${escapeMorseHtml(sandboxText)}" maxlength="64" placeholder="Typ hier je bericht…" />
 
     <div class="mc-morse-readout" id="mc-sandbox-encoded">${encoded ? formatVisualMorse(encoded) : '<span class="mc-muted">Typ tekst om de ITU-morsecode te zien…</span>'}</div>
-    ${syllables ? `<div class="mc-syllables-line">${syllables}</div>` : ''}
+    <div class="mc-syllables-line">${syllables}</div>
 
     <div class="mc-sandbox-controls">
       <label class="mc-slider-label">

@@ -246,7 +246,9 @@ export function getConfusionNeighbors(token) {
 export function isSameMorseValue(a, b) {
   const na = String(a ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
   const nb = String(b ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
-  return na === nb;
+  if (na === nb) return true;
+  const eqs = MORSE_EQUIVALENTS[nb];
+  return Boolean(eqs && eqs.includes(na));
 }
 
 export function escapeMorseHtml(value) {

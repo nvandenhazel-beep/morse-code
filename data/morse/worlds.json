@@ -9,7 +9,7 @@
     "accent": "#f5a623",
     "accentSoft": "rgba(245, 166, 35, 0.14)",
     "endlessTitle": "Eindeloze Basisdienst",
-    "newTokens": ["K", "M", "U", "R", "E", "S", "O"],
+    "newTokens": ["K", "M", "U", "R", "E", "S", "O", "<SOS>"],
     "factTitle": "Immaterieel Cultureel Erfgoed",
     "factText": "Dankzij de Nederlandse radioamateurvereniging VERON staat morsecode als communicatiemiddel sinds 2014 op de Nationale Inventaris Immaterieel Cultureel Erfgoed.",
     "description": "Leer je eerste 7 letters op een rustig, duidelijk tempo (9 WPM) met ruime Farnsworth-pauzes, ontdek de handseinsleutel en beheers het echte <SOS>-ritme."

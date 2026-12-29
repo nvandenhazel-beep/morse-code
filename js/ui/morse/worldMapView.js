@@ -217,10 +217,10 @@ export function renderMorseWorldMapView({
       item.className = 'mc-mastery-item';
       item.innerHTML = `
         <div class="mc-mastery-head">
-          <span>${wm.title}</span>
+          <span>${escapeMorseHtml(wm.title)}</span>
           <span>${wm.earnedStars}/${wm.maxStars} ★</span>
         </div>
-        <div class="mc-mastery-sub">${wm.unitName} · ${wm.unitStatus.label} · ${wm.clearedCount}/${wm.totalLevels} levels · ∞ ${wm.endlessStats.solved} (reeks ${wm.endlessStats.bestStreak})</div>
+        <div class="mc-mastery-sub">${escapeMorseHtml(wm.unitName)} · ${escapeMorseHtml(wm.unitStatus.label)} · ${wm.clearedCount}/${wm.totalLevels} levels · ∞ ${wm.endlessStats.solved} (reeks ${wm.endlessStats.bestStreak})</div>
         <div class="mc-progress-track">
           <div class="mc-progress-fill" style="width:${wm.percent}%;background:${worldObj?.accent || '#f5a623'}"></div>
         </div>
@@ -270,6 +270,7 @@ export function renderMorseWorldMapView({
     const zone = document.createElement('section');
     zone.className = 'mc-world-zone';
     zone.id = `mc-zone-${world.id}`;
+    zone.dataset.accent = world.accent;
     zone.style.setProperty('--world-accent', world.accent);
 
     const header = document.createElement('div');
@@ -286,7 +287,7 @@ export function renderMorseWorldMapView({
       </div>
       <div class="mc-world-header-right">
         <span class="mc-unit-status-pill tone-${wm.unitStatus.tone}">
-          <span class="mc-unit-dot"></span>${wm.unitName} · ${wm.unitStatus.label}
+          <span class="mc-unit-dot"></span>${escapeMorseHtml(wm.unitName)} · ${escapeMorseHtml(wm.unitStatus.label)}
         </span>
         <div class="mc-stat-chip">
           <span class="mc-star-filled">★</span> ${wm.earnedStars} / ${wm.maxStars}
@@ -395,7 +396,7 @@ export function renderMorseWorldMapView({
     if (world.factTitle && world.factText) {
       const factBar = document.createElement('div');
       factBar.className = 'mc-world-fact';
-      factBar.innerHTML = `<span class="mc-fact-badge">Hedendaagse praktijk</span> <strong>${world.factTitle}:</strong> ${world.factText}`;
+      factBar.innerHTML = `<span class="mc-fact-badge">Hedendaagse praktijk</span> <strong>${escapeMorseHtml(world.factTitle)}:</strong> ${escapeMorseHtml(world.factText)}`;
       zone.appendChild(factBar);
     }
 
@@ -408,6 +409,18 @@ export function renderMorseWorldMapView({
 
   root.appendChild(main);
   return root;
+}
+
+export function redrawMorseWorldPaths(rootEl) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll('.mc-world-zone').forEach((zone) => {
+    const stage = zone.querySelector('.mc-world-path-stage');
+    const svg = zone.querySelector('.mc-path-svg');
+    const accent = zone.dataset.accent || '#f5a623';
+    if (stage && svg) {
+      drawMorseWorldPathLine(stage, svg, accent);
+    }
+  });
 }
 
 function drawMorseWorldPathLine(stage, svg, accentColor) {

@@ -52,5 +52,27 @@ test('state machine decodes K (-.-), supports backspace, and evaluates target wo
   const res = evaluateKeyedTarget(st, 'K');
   assert.equal(res.passed, true);
   assert.equal(res.decodedText, 'K');
+  assert.equal(st.allPulses.length, 3);
   assert.ok(res.quality.score >= 0.75);
 });
+
+test('keyerBackspace removes committed token pulses from allPulses and empty targets never pass', () => {
+  let st = createKeyerState({ tolerance: 'normaal' });
+  // Sein M (--) en commit
+  st = keyerPressDown(st, 100);
+  st = keyerReleaseUp(st, 380);
+  st = keyerPressDown(st, 450);
+  st = keyerReleaseUp(st, 730);
+  st = keyerCommitCurrent(st, 'M');
+  assert.equal(st.allPulses.length, 2);
+
+  // Backspace verwijdert hele M inclusief diens 2 pulsen
+  st = keyerBackspace(st);
+  assert.equal(st.decodedTokens.length, 0);
+  assert.equal(st.allPulses.length, 0);
+
+  // Lege target mag nooit slagen
+  const emptyRes = evaluateKeyedTarget(st, '');
+  assert.equal(emptyRes.passed, false);
+});
+

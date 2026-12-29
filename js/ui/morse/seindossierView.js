@@ -74,9 +74,9 @@ function buildDossierSections(dictionary) {
               .map(
                 (b) => `
                 <tr>
-                  <td><strong>${b.id}</strong></td>
-                  <td>${b.name}</td>
-                  <td class="mc-mono">${b.freq}</td>
+                  <td><strong>${escapeMorseHtml(b.id)}</strong></td>
+                  <td>${escapeMorseHtml(b.name)}</td>
+                  <td class="mc-mono">${escapeMorseHtml(b.freq)}</td>
                 </tr>`
               )
               .join('')}

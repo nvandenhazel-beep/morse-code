@@ -59,7 +59,7 @@ export function computeTimingProfile({ charWpm = 10, farnsworthWpm = charWpm } =
  * Bouwt een chronologische lijst van AAN-segmenten voor audio & lichtflitsen.
  * Retourneert { timing, events, totalDurationMs }.
  */
-export function buildSignalTimeline(text, { charWpm = 18, farnsworthWpm = charWpm, leadInMs = 40 } = {}) {
+export function buildSignalTimeline(text, { charWpm = 10, farnsworthWpm = charWpm, leadInMs = 40 } = {}) {
   const timing = computeTimingProfile({ charWpm, farnsworthWpm });
   const tokens = tokenizeMorseText(text);
   const events = [];

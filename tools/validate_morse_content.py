@@ -45,6 +45,7 @@ def main() -> int:
 
     world_ids = {w["id"] for w in worlds}
     seen_ids: set[str] = set()
+    seen_step_ids: set[str] = set()
     unlocked_tokens: set[str] = set()
     practiced_tokens: set[str] = set()
     token_variations: dict[str, set[str]] = {}
@@ -73,6 +74,9 @@ def main() -> int:
             if not lvl.get(req):
                 errors.append(f"{lid}: ontbrekend verplicht veld '{req}'")
 
+        if lvl.get("farnsworthWpm", 0) > lvl.get("charWpm", 0):
+            errors.append(f"{lid}: farnsworthWpm ({lvl.get('farnsworthWpm')}) mag niet hoger zijn dan charWpm ({lvl.get('charWpm')})")
+
         for tok in lvl.get("newTokens", []):
             if tok not in ITU_MORSE:
                 errors.append(f"{lid}: ongeldig ITU-teken in newTokens: {tok}")
@@ -84,6 +88,10 @@ def main() -> int:
 
         for s_idx, step in enumerate(steps):
             sid = step.get("id", f"{lid}-s{s_idx}")
+            if sid in seen_step_ids:
+                errors.append(f"Dubbel step-id: {sid}")
+            seen_step_ids.add(sid)
+
             stype = step.get("type")
             if stype not in ("recognize", "visual_read", "pattern_pick", "translate", "build_code", "key_send"):
                 errors.append(f"{sid}: ongeldig staptype {stype}")
@@ -106,11 +114,16 @@ def main() -> int:
                 choices = step.get("choices", [])
                 if len(choices) < 2:
                     errors.append(f"{sid}: {stype} vereist minstens 2 keuzes")
+                if len(set(choices)) != len(choices):
+                    errors.append(f"{sid}: dubbele keuzes in {choices}")
                 if step.get("answer", target) not in choices:
                     errors.append(f"{sid}: antwoord ontbreekt in choices")
                 for c in choices:
-                    if str(c).upper() not in ITU_MORSE and stype == "pattern_pick":
-                        errors.append(f"{sid}: ongeldige pattern_pick keuze '{c}'")
+                    cu = str(c).upper()
+                    if cu not in ITU_MORSE:
+                        errors.append(f"{sid}: ongeldige keuze '{c}'")
+                    elif cu not in unlocked_tokens:
+                        errors.append(f"{sid}: keuze '{c}' nog niet vrijgespeeld bij {lid}")
 
             if stype == "build_code":
                 exp = step.get("expectedMorse")

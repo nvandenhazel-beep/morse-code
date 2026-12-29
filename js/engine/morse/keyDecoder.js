@@ -165,6 +165,7 @@ export function createKeyerState({ tolerance = 'normaal', ditMs = null } = {}) {
     currentPulses: [], // pulsen van het lopende teken
     allPulses: [], // recente pulsen voor kwaliteitsmeting & CW-inspecteur
     committedPatterns: [], // lijst van afgeronde morse-patronen
+    committedPulseCounts: [], // aantal pulsen per afgerond teken (voor zuivere backspace)
     decodedTokens: [], // lijst van gedecodeerde tekens of ' '
   };
 }
@@ -208,10 +209,12 @@ export function keyerCommitCurrent(state, expectedToken = null) {
   if (state.currentPulses.length === 0) return state;
   const pattern = keyerGetCurrentPattern(state);
   const decoded = decodeMorsePattern(pattern, expectedToken) || '?';
+  const prevCounts = Array.isArray(state.committedPulseCounts) ? state.committedPulseCounts : [];
   return {
     ...state,
     currentPulses: [],
     committedPatterns: [...state.committedPatterns, pattern],
+    committedPulseCounts: [...prevCounts, state.currentPulses.length],
     decodedTokens: [...state.decodedTokens, decoded],
   };
 }
@@ -233,17 +236,26 @@ export function keyerBackspace(state) {
     return {
       ...state,
       currentPulses: state.currentPulses.slice(0, -1),
+      allPulses: state.allPulses.slice(0, -1),
     };
   }
   if (state.decodedTokens.length > 0) {
     const nextTokens = state.decodedTokens.slice(0, -1);
     const removedWasSpace = state.decodedTokens[state.decodedTokens.length - 1] === ' ';
+    const prevCounts = Array.isArray(state.committedPulseCounts) ? state.committedPulseCounts : [];
+    const removeCount = removedWasSpace
+      ? 0
+      : prevCounts.length > 0
+        ? prevCounts[prevCounts.length - 1]
+        : (state.committedPatterns[state.committedPatterns.length - 1] || '').length;
     return {
       ...state,
       decodedTokens: nextTokens,
       committedPatterns: removedWasSpace
         ? state.committedPatterns
         : state.committedPatterns.slice(0, -1),
+      committedPulseCounts: removedWasSpace ? prevCounts : prevCounts.slice(0, -1),
+      allPulses: removeCount > 0 ? state.allPulses.slice(0, Math.max(0, state.allPulses.length - removeCount)) : state.allPulses,
     };
   }
   return state;
@@ -275,8 +287,9 @@ export function evaluateKeyedTarget(state, targetText) {
   const actualPatterns = finalized.committedPatterns.map((p) => normalizeMorseSymbols(p));
 
   const exactMatch =
+    expectedPatterns.length > 0 &&
     expectedPatterns.length === actualPatterns.length &&
-    expectedPatterns.every((pat, idx) => pat === actualPatterns[idx]);
+    expectedPatterns.every((pat, idx) => Boolean(pat) && pat === actualPatterns[idx]);
 
   const quality = analyzeKeyingQuality(finalized.allPulses, {
     tolerance: finalized.tolerance,

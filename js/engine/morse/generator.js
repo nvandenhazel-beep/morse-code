@@ -4,7 +4,7 @@
  */
 
 import { createRng } from '../rng.js';
-import { getConfusionNeighbors, getMorsePattern } from './morseTable.js';
+import { getConfusionNeighbors, getMorsePattern, tokenizeMorseText } from './morseTable.js';
 import { pickWeakTokens } from './progress.js';
 
 const ENDLESS_WORLD_POOLS = Object.freeze({
@@ -14,7 +14,7 @@ const ENDLESS_WORLD_POOLS = Object.freeze({
     farnsworthWpm: 6,
     toneHz: null,
     mode: 'audio',
-    tokens: ['K', 'M', 'U', 'R', 'E', 'S', 'O'],
+    tokens: ['K', 'M', 'U', 'R', 'E', 'S', 'O', '<SOS>'],
     words: ['ROK', 'MES', 'OOR', 'SOM', 'KUS', 'REM', 'OOM', 'KURK', '<SOS>'],
     scenario: 'Korte herhaaloproep op de basispost: herken, vertaal en sein feilloos op rustig tempo.',
     completionEffect: 'Basisverbinding bevestigd met een loepzuiver ritme.',
@@ -27,7 +27,7 @@ const ENDLESS_WORLD_POOLS = Object.freeze({
     mode: 'audio',
     qsb: 0.2,
     tokens: ['N', 'A', 'P', 'T', 'L', 'W', 'I', 'K', 'M', 'U', 'R', 'E', 'S', 'O'],
-    words: ['WATER', 'LAMP', 'PAD', 'NOOD', 'POST', 'WIND', 'KAMP', 'PLAN', 'TOON'],
+    words: ['WATER', 'LAMP', 'ALARM', 'STORM', 'POST', 'TENT', 'KAMP', 'PLAN', 'TOON', 'WILT'],
     scenario: 'Off-grid veldbericht met lichte signaalvariatie: houd de hulplijn foutloos open.',
     completionEffect: 'Het veldteam heeft je noodcoördinatie zonder fouten ontvangen.',
   },
@@ -98,9 +98,13 @@ export function generateEndlessMorseLevel(worldId, seed = 1001, rngFactory = cre
   const t2 = tokenPool[1] || cfg.tokens[1 % cfg.tokens.length];
   const t3 = tokenPool[2] || cfg.tokens[2 % cfg.tokens.length];
   const w1 = wordPool[0] || 'SOS';
-  const w2 = wordPool[1] || wordPool[0] || 'CQ';
-  const w3 = wordPool[2] || w1;
-  const sendWord = w2.length <= 4 ? w2 : w3.slice(0, 3);
+  const shortWordCandidates = wordPool.filter(
+    (w) => w !== w1 && tokenizeMorseText(w).filter((tok) => tok !== ' ').length <= 4
+  );
+  const sendWord =
+    shortWordCandidates[0] ||
+    wordPool.find((w) => tokenizeMorseText(w).filter((tok) => tok !== ' ').length <= 4) ||
+    t3;
 
   const isLamp = cfg.mode === 'lamp';
 

@@ -4,18 +4,24 @@
  */
 
 import {
+  decodeMorsePattern,
   formatVisualMorse,
   getConfusionNeighbors,
   getMorsePattern,
   getTokenSoundSyllables,
   normalizeMorseSymbols,
+  tokenizeMorseText,
 } from './morseTable.js';
 
 export function diagnoseMorseMistake({ step, actualAnswer = '', actualPattern = '', keyingQuality = null }) {
   const expectedToken = String(step?.answer ?? step?.target ?? '').trim().toUpperCase();
-  const actualToken = String(actualAnswer ?? '').trim().toUpperCase();
+  const rawActual = String(actualAnswer ?? '').trim().toUpperCase();
   const expPattern = normalizeMorseSymbols(step?.expectedMorse || getMorsePattern(expectedToken) || '');
-  const gotPattern = normalizeMorseSymbols(actualPattern || getMorsePattern(actualToken) || '');
+  const gotPattern = normalizeMorseSymbols(actualPattern || getMorsePattern(rawActual) || '');
+  const actualToken =
+    step?.type === 'build_code' && gotPattern
+      ? decodeMorsePattern(gotPattern) || rawActual
+      : rawActual;
 
   // 1. Straight Key timing-probleem eerst herkennen
   if (step?.type === 'key_send' && keyingQuality) {
@@ -86,9 +92,12 @@ export function diagnoseMorseMistake({ step, actualAnswer = '', actualPattern = 
   // 4. Algemene duidelijke ritme-feedback
   const sound = getTokenSoundSyllables(expectedToken);
   if (sound) {
+    const isPatternOnly = step?.type === 'pattern_pick';
     return {
       code: 'RHYTHM_MISMATCH',
-      title: `Luister naar het ritme van ${expectedToken}`,
+      title: isPatternOnly
+        ? `Bekijk het patroon van ${expectedToken}`
+        : `Luister naar het ritme van ${expectedToken}`,
       text: `Het juiste antwoord is ${expectedToken} — klankbeeld: "${sound}" (${formatVisualMorse(expPattern)}). Deze komt in de herhaalronde direct terug!`,
     };
   }
@@ -112,9 +121,10 @@ export function computeProactiveHint(step) {
     const first = pat[0] === '-' ? 'een lange dah (—)' : 'een korte dit (·)';
     return `Dit teken bestaat uit ${pat.length} element${pat.length === 1 ? '' : 'en'} en begint met ${first}. Klankritme: ${getTokenSoundSyllables(expectedToken)}.`;
   }
-  const firstChar = expectedToken[0];
-  const firstPat = getMorsePattern(firstChar);
+  const toks = tokenizeMorseText(expectedToken).filter((t) => t !== ' ');
+  const firstTok = toks[0] || '';
+  const firstPat = getMorsePattern(firstTok);
   return firstPat
-    ? `Het bericht telt ${expectedToken.length} tekens en begint met "${firstChar}" (${getTokenSoundSyllables(firstChar)}).`
+    ? `Het bericht telt ${toks.length} tekens en begint met "${firstTok}" (${getTokenSoundSyllables(firstTok)}).`
     : `Focus op de pauzes tussen de letters: elk blokje vormt één teken.`;
 }

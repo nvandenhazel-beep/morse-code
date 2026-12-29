@@ -80,10 +80,15 @@ def build_html() -> str:
 (function bootMorseCodeStandalone() {
   const rootEl = document.getElementById('morse-code-root');
   mountMorseCode(rootEl).catch((err) => {
-    rootEl.innerHTML =
-      '<div style="padding:24px;font-family:sans-serif;color:#f87171;background:#0c1117;min-height:100vh"><h2>Kon Morse-Code niet starten</h2><pre>' +
-      String(err && err.stack ? err.stack : err) +
-      '</pre></div>';
+    rootEl.innerHTML = '';
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:24px;font-family:sans-serif;color:#f87171;background:#0c1117;min-height:100vh';
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Kon Morse-Code niet starten';
+    const pre = document.createElement('pre');
+    pre.textContent = String(err && err.stack ? err.stack : err);
+    box.append(h2, pre);
+    rootEl.appendChild(box);
   });
 })();
 """
@@ -97,7 +102,7 @@ def build_html() -> str:
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morse-Code — Studio &amp; Micro-Learning</title>
   <link
     rel="icon"

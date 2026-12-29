@@ -1,6 +1,6 @@
 /**
  * Studio-Werktafel voor micro-learning lessen (lessonView.js):
- * - Ondersteunt alle 4 opdrachtvormen: Herkennen (recognize), Vertalen (translate), Code-bouwer (build_code), Zelf Seinen (key_send)
+ * - Ondersteunt alle 6 opdrachtvormen: Morse Lezen (visual_read), Patroon Kiezen (pattern_pick), Herkennen (recognize), Vertalen (translate), Code-bouwer (build_code) en Zelf Seinen (key_send)
  * - Foutloze meesterschapsregel: fouten breken de les niet af, maar bouwen een Herhaalronde aan het eind
  * - Alleen bij 0 fouten haal je het level (1–3 kwaliteitssterren + qualityTips + completionEffect)
  * - Tactiele Straight Key, Aldis-seinlamp, Compact Seindossier en Live Signaal-Inspecteur (CW {})
@@ -580,7 +580,7 @@ export function renderLessonView({
       const currentPat = keyerGetCurrentPattern(keyerState);
       const decodedSoFar = keyerGetDecodedText(keyerState);
       const lastPulse = keyerState.allPulses[keyerState.allPulses.length - 1] || null;
-      const isSingleToken = !String(step.target).includes(' ') && (String(step.target).length === 1 || String(step.target).startsWith('<'));
+      const isSingleToken = tokenizeMorseText(step.target).filter((t) => t !== ' ').length <= 1;
       const hasWordSpaceTarget = String(step.target).includes(' ');
       const submittedDecoded = stepFeedback ? stepFeedback.actualAnswer || decodedSoFar : decodedSoFar;
 
@@ -749,9 +749,14 @@ export function renderLessonView({
 
   // Rechterpaneel: Live Signaal-Inspecteur (CW {})
   if (showInspector) {
+    const revealTargetInInspector =
+      showVisualAidForStep ||
+      step?.type === 'visual_read' ||
+      Boolean(step?.showGuide) ||
+      Boolean(stepFeedback);
     const inspector = renderSignalInspector({
       keyerState,
-      targetText: showVisualAidForStep || step?.type === 'build_code' ? step?.target || '' : '',
+      targetText: revealTargetInInspector ? step?.target || '' : '',
       charWpm: effCharWpm,
       farnsworthWpm: effFarnWpm,
       toneHz: effectiveToneHz,

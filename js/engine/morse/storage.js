@@ -14,26 +14,38 @@ function getSafeMorseStorage() {
   }
 }
 
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
 export function normalizeLoadedMorseProgress(parsed) {
   const base = createInitialMorseProgress();
-  if (!parsed || typeof parsed !== 'object') return base;
+  if (!isPlainObject(parsed)) return base;
+  const rawSettings = isPlainObject(parsed.settings) ? parsed.settings : {};
+  const toneNum = Number(rawSettings.toneHz);
+  const speedNum = Number(rawSettings.speedScale);
+  const validTolerances = ['ruim', 'normaal', 'strak'];
+
   return {
     ...base,
-    ...parsed,
-    completed: parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {},
-    endless: parsed.endless && typeof parsed.endless === 'object' ? parsed.endless : {},
-    charStats: parsed.charStats && typeof parsed.charStats === 'object' ? parsed.charStats : {},
-    worldLastPlayed:
-      parsed.worldLastPlayed && typeof parsed.worldLastPlayed === 'object'
-        ? parsed.worldLastPlayed
-        : {},
+    version: base.version,
+    completed: isPlainObject(parsed.completed) ? parsed.completed : {},
+    endless: isPlainObject(parsed.endless) ? parsed.endless : {},
+    charStats: isPlainObject(parsed.charStats) ? parsed.charStats : {},
+    worldLastPlayed: isPlainObject(parsed.worldLastPlayed) ? parsed.worldLastPlayed : {},
     streak: {
       ...base.streak,
-      ...(parsed.streak && typeof parsed.streak === 'object' ? parsed.streak : {}),
+      ...(isPlainObject(parsed.streak) ? parsed.streak : {}),
+      days: Number.isFinite(Number(parsed.streak?.days)) ? Math.max(0, Math.floor(Number(parsed.streak.days))) : 0,
     },
     settings: {
       ...base.settings,
-      ...(parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}),
+      ...rawSettings,
+      toneHz: Number.isFinite(toneNum) ? Math.max(400, Math.min(1200, Math.round(toneNum))) : base.settings.toneHz,
+      speedScale: Number.isFinite(speedNum) ? Math.max(0.4, Math.min(2.0, speedNum)) : base.settings.speedScale,
+      tolerance: validTolerances.includes(rawSettings.tolerance) ? rawSettings.tolerance : base.settings.tolerance,
+      haptics: rawSettings.haptics !== undefined ? Boolean(rawSettings.haptics) : base.settings.haptics,
+      muted: rawSettings.muted !== undefined ? Boolean(rawSettings.muted) : base.settings.muted,
     },
   };
 }
